@@ -5,6 +5,12 @@ import RfqForm from '../components/RfqForm';
 import NotFoundPage from './NotFoundPage';
 import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
+const getImageSize = (src = '') => {
+  if (src.includes('why-quality-lab')) return { width: 1774, height: 887 };
+  if (src.includes('product-range')) return { width: 1672, height: 941 };
+  return { width: 1254, height: 1254 };
+};
+
 export default function BlogDetailPage() {
   const { slug } = useParams();
   const article = blogArticles.find(a => a.slug === slug);
@@ -14,6 +20,7 @@ export default function BlogDetailPage() {
   }
 
   const featuredProduct = article.productId ? products.find(p => p.id === article.productId) : null;
+  const heroImgDims = getImageSize(article.image);
 
   return (
     <main>
@@ -24,9 +31,14 @@ export default function BlogDetailPage() {
           </Link>
           <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginBottom: '20px' }}>
             <span style={{ fontSize: '12.5px', color: 'var(--green)', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{article.category}</span>
-            <span style={{ fontSize: '13px', color: '#888' }}>{article.date}</span>
+            <span style={{ fontSize: '13px', color: 'var(--muted)' }}>{article.date}</span>
           </div>
-          <h1 style={{ lineHeight: '1.25', fontSize: 'clamp(28px, 4vw, 42px)', margin: '0 0 16px 0' }}>{article.title}</h1>
+          <h1 style={{ lineHeight: '1.25', fontSize: 'clamp(28px, 4vw, 42px)', margin: '0 0 14px 0' }}>{article.title}</h1>
+          {article.excerpt && (
+            <p className="blog-hero-lead" style={{ fontSize: '16.5px', lineHeight: '1.6', color: 'var(--muted)', margin: '0 0 18px 0' }}>
+              {article.excerpt}
+            </p>
+          )}
           <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '16px 0 0' }}>
             <a href="#blog-rfq" className="btn btn-primary" title="Request commercial quote for this mineral grade">
               Request Quote <span>↓</span>
@@ -47,10 +59,15 @@ export default function BlogDetailPage() {
       <section className="article-content" style={{ padding: '0 0 100px' }}>
         <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
           <div style={{ background: '#fbf9f6', borderRadius: '12px', border: '1px solid #ebdccb', padding: '20px', marginBottom: '40px', display: 'flex', justifyContent: 'center' }}>
-            <img 
-              src={article.image} 
+            <img
+              src={article.image}
               alt={article.imageAlt}
-              style={{ maxWidth: '100%', maxHeight: '420px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }} 
+              width={heroImgDims.width}
+              height={heroImgDims.height}
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+              style={{ maxWidth: '100%', maxHeight: '420px', width: 'auto', height: 'auto', objectFit: 'contain', display: 'block' }}
             />
           </div>
           
@@ -119,6 +136,10 @@ export default function BlogDetailPage() {
                   alt={featuredProduct.form === 'Granules'
                     ? `Bowl of ${featuredProduct.shortName || featuredProduct.name} attapulgite granules`
                     : `Bowl of ${featuredProduct.shortName || featuredProduct.name} attapulgite powder`}
+                  width="80"
+                  height="80"
+                  loading="lazy"
+                  decoding="async"
                   style={{ width: '80px', height: '80px', objectFit: 'cover', borderRadius: '10px', border: '1px solid #ebdccb', background: '#faf6f0' }}
                 />
                 <div>

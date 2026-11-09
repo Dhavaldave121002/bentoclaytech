@@ -68,13 +68,13 @@ export default function ProductsPage() {
               Request Quote <span>↗</span>
             </Link>
             <a
-              className="btn btn-secondary"
+              className="btn btn-whatsapp"
               href={getWhatsAppUrl(`Hello ${BRAND_NAME}, please send a quotation for your attapulgite grades.`)}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Direct WhatsApp Quote"
+              aria-label={`WhatsApp (${PHONE})`}
             >
-              WhatsApp ({PHONE})
+              WhatsApp <span>↗</span>
             </a>
           </div>
         </div>

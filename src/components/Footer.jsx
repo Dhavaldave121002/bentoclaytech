@@ -23,7 +23,9 @@ export default function Footer() {
               src="/assets/bentoclay-logo.webp"
               alt={`${BRAND_NAME} logo`}
               width="130"
-              height="44"
+              height="87"
+              loading="lazy"
+              decoding="async"
               style={{ height: 'auto' }}
             />
           </Link>

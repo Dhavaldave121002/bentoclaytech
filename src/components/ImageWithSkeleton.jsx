@@ -7,7 +7,7 @@ export default function ImageWithSkeleton({
   containerClassName = '',
   ...props
 }) {
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(true);
   const imgRef = useRef(null);
 
   // If already cached or immediately ready, don't show skeleton

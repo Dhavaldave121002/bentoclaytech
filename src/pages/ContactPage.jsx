@@ -32,6 +32,9 @@ export default function ContactPage() {
             </p>
 
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '16px 0 20px' }}>
+              <a href="#rfq" className="btn btn-primary" title={`Jump to ${BRAND_NAME} quote form`}>
+                Request Quote <span>↓</span>
+              </a>
               <a
                 href={getWhatsAppUrl(`Hello ${BRAND_NAME}, please send an attapulgite quote and data sheet.`)}
                 target="_blank"
@@ -39,10 +42,10 @@ export default function ContactPage() {
                 className="btn btn-whatsapp"
                 title={`Direct WhatsApp chat with ${BRAND_NAME} commercial desk`}
               >
-                Instant WhatsApp Quote ↗
+                WhatsApp <span>↗</span>
               </a>
-              <a href={TEL_URI} className="btn btn-primary" title={`Call ${BRAND_NAME} Bhavnagar Office`}>
-                Direct Call: {PHONE} ↗
+              <a href={TEL_URI} className="btn btn-secondary" title={`Call ${BRAND_NAME} Bhavnagar Office`}>
+                Call: {PHONE} <span>↗</span>
               </a>
             </div>
 
@@ -53,6 +56,7 @@ export default function ContactPage() {
                 className="contact-hero-img"
                 loading="eager"
                 decoding="async"
+                fetchpriority="high"
                 width="1672"
                 height="941"
               />

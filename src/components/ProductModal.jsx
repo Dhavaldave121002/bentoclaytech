@@ -53,24 +53,26 @@ export default function ProductModal({ product, onClose }) {
             </div>
           )}
 
-          <table className="spec-table">
-            <thead>
-              <tr>
-                <th>Controlled Parameter</th>
-                <th>Requirement / Specification Result</th>
-              </tr>
-            </thead>
-            <tbody>
-              {product.specs.map((spec, i) => (
-                <tr key={i}>
-                  <td>{spec[0]}</td>
-                  <td>
-                    <strong>{spec[1]}</strong>
-                  </td>
+          <div className="table-responsive">
+            <table className="spec-table">
+              <thead>
+                <tr>
+                  <th>Controlled Parameter</th>
+                  <th>Requirement / Specification Result</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {product.specs.map((spec, i) => (
+                  <tr key={i}>
+                    <td>{spec[0]}</td>
+                    <td>
+                      <strong>{spec[1]}</strong>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
           {product.specNote && (
             <p className="modal-spec-note">

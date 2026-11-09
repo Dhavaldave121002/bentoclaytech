@@ -61,16 +61,22 @@ export default function BentoclayHeroSlider() {
   const touchStartX = useRef(0);
   const touchEndX = useRef(0);
 
-  // Auto-slide every 5.5s with automatic restart on interaction
+  const prefersReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Auto-slide every 5.5s unless reduced motion or hovered
   const startAutoSlide = () => {
     if (timerRef.current) clearInterval(timerRef.current);
+    if (prefersReducedMotion()) return;
     timerRef.current = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
     }, 5500);
   };
 
   useEffect(() => {
-    if (!isHovered) {
+    if (!isHovered && !prefersReducedMotion()) {
       startAutoSlide();
     } else {
       if (timerRef.current) clearInterval(timerRef.current);

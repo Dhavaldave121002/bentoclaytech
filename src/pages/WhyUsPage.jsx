@@ -60,6 +60,11 @@ export default function WhyUsPage() {
             <img
               src="/assets/why-quality-lab.webp"
               alt="Attapulgite powder beside processing conveyors and storage silos"
+              width="1774"
+              height="887"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           </figure>
         </div>

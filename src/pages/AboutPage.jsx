@@ -67,6 +67,11 @@ export default function AboutPage() {
             <img
               src="/assets/about-processing-plant.webp"
               alt="Attapulgite powder beside mineral processing equipment"
+              width="1692"
+              height="930"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           </figure>
         </div>

@@ -17,8 +17,8 @@ export default function ProductCard({ product, index }) {
             alt={imageAlt}
             loading="lazy"
             decoding="async"
-            width="600"
-            height="400"
+            width="1254"
+            height="1254"
           />
         </div>
         <div className="product-content">

@@ -634,6 +634,7 @@ export default function GradeCustomizer({ product }) {
                     <div className="color-picker-tool-wrap" title="Click to pick custom color">
                       <input
                         type="color"
+                        aria-label="Pick custom color hex value"
                         className="native-color-picker-input"
                         value={customResolved.background.startsWith('#') ? customResolved.background : '#e53e3e'}
                         onChange={(e) => setCustomColorText(e.target.value)}
@@ -864,7 +865,9 @@ export default function GradeCustomizer({ product }) {
                     <h5 className="form-heading">Request Custom Quotation for {product.shortName}</h5>
 
                     <div className="form-row-single">
+                      <label htmlFor={`gc-name-${product.id}`} className="sr-only">Full Name</label>
                       <input
+                        id={`gc-name-${product.id}`}
                         type="text"
                         name="name"
                         placeholder="Your Full Name *"
@@ -875,7 +878,9 @@ export default function GradeCustomizer({ product }) {
                     </div>
 
                     <div className="form-row-single">
+                      <label htmlFor={`gc-company-${product.id}`} className="sr-only">Company or Laboratory Name</label>
                       <input
+                        id={`gc-company-${product.id}`}
                         type="text"
                         name="company"
                         placeholder="Company / Laboratory Name *"
@@ -886,7 +891,9 @@ export default function GradeCustomizer({ product }) {
                     </div>
 
                     <div className="form-row-split">
+                      <label htmlFor={`gc-email-${product.id}`} className="sr-only">Work Email</label>
                       <input
+                        id={`gc-email-${product.id}`}
                         type="email"
                         name="email"
                         placeholder="Work Email *"
@@ -894,7 +901,9 @@ export default function GradeCustomizer({ product }) {
                         onChange={handleInputChange}
                         required
                       />
+                      <label htmlFor={`gc-phone-${product.id}`} className="sr-only">Phone or WhatsApp</label>
                       <input
+                        id={`gc-phone-${product.id}`}
                         type="tel"
                         name="phone"
                         placeholder="Phone / WhatsApp *"
@@ -905,7 +914,9 @@ export default function GradeCustomizer({ product }) {
                     </div>
 
                     <div className="form-row-split">
+                      <label htmlFor={`gc-country-${product.id}`} className="sr-only">Destination Country</label>
                       <select
+                        id={`gc-country-${product.id}`}
                         name="country"
                         value={contact.country}
                         onChange={handleInputChange}
@@ -918,7 +929,9 @@ export default function GradeCustomizer({ product }) {
                           </option>
                         ))}
                       </select>
+                      <label htmlFor={`gc-dest-${product.id}`} className="sr-only">Discharge Port or City</label>
                       <input
+                        id={`gc-dest-${product.id}`}
                         type="text"
                         name="destination"
                         placeholder="Discharge Port / City *"
@@ -929,7 +942,9 @@ export default function GradeCustomizer({ product }) {
                     </div>
 
                     <div className="form-row-single">
+                      <label htmlFor={`gc-notes-${product.id}`} className="sr-only">Technical Notes</label>
                       <textarea
+                        id={`gc-notes-${product.id}`}
                         name="notes"
                         rows="2"
                         placeholder="Target slurry solids, required additive compatibility, or trial timeline..."

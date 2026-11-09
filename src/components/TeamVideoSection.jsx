@@ -44,7 +44,7 @@ const VIDEO_LIST = [
 
 export default function TeamVideoSection() {
   const [activeVideoId, setActiveVideoId] = useState('video2'); // Start with Stage 01
-  const [isPlaying, setIsPlaying] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const [activeVideoModal, setActiveVideoModal] = useState(null);
 
@@ -121,10 +121,10 @@ export default function TeamVideoSection() {
     bar.style.transform = `scaleX(${currentProg / 100})`;
   }, []);
 
-  // Smooth slide to selected card (only scrolls carousel container, never jumps page)
+  // Smooth slide to selected card (only scrolls carousel container, never auto-plays)
   const scrollToCard = useCallback((id) => {
     setActiveVideoId(id);
-    setIsPlaying(true);
+    setIsPlaying(false);
     const cardEl = cardRefs[id]?.current;
     const container = sliderRef.current;
     if (cardEl && container) {
@@ -253,7 +253,7 @@ export default function TeamVideoSection() {
                     ref={videoRefs[item.id]}
                     src={item.src}
                     playsInline
-                    preload={isActive && isSectionVisible ? 'auto' : 'none'}
+                    preload="none"
                     muted
                     defaultMuted
                     onTimeUpdate={() => handleTimeUpdate(item.id)}
@@ -390,7 +390,6 @@ export default function TeamVideoSection() {
               <video
                 src={activeVideoModal.src}
                 controls
-                autoPlay
                 muted
                 defaultMuted
                 playsInline

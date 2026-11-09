@@ -173,7 +173,7 @@ export default function ProductDetailPage() {
                   href="#product-rfq"
                   className="btn btn-primary"
                 >
-                  Request quote <span>↓</span>
+                  Request Quote <span>↓</span>
                 </a>
                 <a
                   href={whatsappUrl}
@@ -230,7 +230,7 @@ export default function ProductDetailPage() {
                     height="480"
                     loading="eager"
                     decoding="async"
-                    fetchPriority="high"
+                    fetchpriority="high"
                     className="product-main-photo"
                   />
                 </div>

@@ -45,6 +45,11 @@ export default function ApplicationsPage() {
             <img
               src="/assets/applications-industries.webp"
               alt="Attapulgite shown for drilling, foundry, coatings and agricultural applications"
+              width="1536"
+              height="1024"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
             />
           </figure>
         </div>

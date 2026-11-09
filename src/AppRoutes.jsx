@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import FloatingActions from './components/FloatingActions';
+import StickyMobileBar from './components/StickyMobileBar';
 import PageSEO from './components/PageSEO';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
@@ -40,6 +41,7 @@ export default function AppRoutes() {
       </Routes>
       <Footer />
       <FloatingActions />
+      <StickyMobileBar />
     </>
   );
 }

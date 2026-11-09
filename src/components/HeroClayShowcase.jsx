@@ -93,9 +93,13 @@ export default function HeroClayShowcase() {
 
   const activeGrade = showcaseGrades[activeIdx];
 
-  // Auto-rotate every 6.5s unless hovered or user interacts
+  // Auto-rotate every 6.5s unless hovered, paused, or reduced-motion preferred
   useEffect(() => {
-    if (isPaused) return;
+    const reduceMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isPaused || reduceMotion) return;
     const interval = setInterval(() => {
       setActiveIdx((prev) => (prev + 1) % showcaseGrades.length);
     }, 6500);
@@ -156,21 +160,20 @@ export default function HeroClayShowcase() {
             </p>
 
             <div className="hero-actions">
-              <a className="btn btn-primary" href="#products">
-                Explore the six grades <span>↓</span>
-              </a>
-              <Link className="btn btn-secondary" to="/contact" title="Get Quote for API 13A Attapulgite Powder">
-                Get Quote <span>↗</span>
+              <Link className="btn btn-primary" to="/contact#rfq" title="Request a commercial quote for attapulgite powder and granules">
+                Request Quote <span>↗</span>
               </Link>
               <a
-                className="btn btn-whatsapp-hero"
+                className="btn btn-whatsapp"
                 href={getWhatsAppUrl(`Hello ${BRAND_NAME}, please send a quotation for API 13A attapulgite powder.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Direct WhatsApp Quote"
-                style={{ backgroundColor: '#25D366', borderColor: '#20ba5a', color: '#10261a' }}
               >
-                💬 WhatsApp
+                WhatsApp <span>↗</span>
+              </a>
+              <a className="btn btn-secondary" href="#products">
+                Explore the six grades <span>↓</span>
               </a>
             </div>
 
@@ -225,7 +228,7 @@ export default function HeroClayShowcase() {
                     onClick={() => setViewMode('powder')}
                     title="View Mineral Sample"
                   >
-                    <span>🥣 {activeGrade.code === 'NG' ? 'Granules' : 'Powder'}</span>
+                    <span>🥣 {activeGrade.code === 'G15' ? 'Granules' : 'Powder'}</span>
                   </button>
                   <button
                     type="button"
@@ -252,7 +255,8 @@ export default function HeroClayShowcase() {
                       className="showcase-main-img floating-clay-anim"
                       width="540"
                       height="540"
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                     />
                     <div className="clay-ground-shadow" aria-hidden="true"></div>
                   </div>
@@ -264,7 +268,8 @@ export default function HeroClayShowcase() {
                       className="showcase-main-img floating-clay-anim bag-photo"
                       width="540"
                       height="540"
-                      loading="lazy"
+                      loading="eager"
+                      decoding="async"
                     />
                     <div className="clay-ground-shadow" aria-hidden="true"></div>
                   </div>

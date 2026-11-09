@@ -6,6 +6,12 @@ import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 const CATEGORIES = ['All Articles', 'Product Spotlight', 'Technical Guides', 'Company & Quality'];
 
+const getImageSize = (src = '') => {
+  if (src.includes('why-quality-lab')) return { width: 1774, height: 887 };
+  if (src.includes('product-range')) return { width: 1672, height: 941 };
+  return { width: 1254, height: 1254 };
+};
+
 export default function BlogPage() {
   const [activeCategory, setActiveCategory] = useState('All Articles');
 
@@ -107,6 +113,10 @@ export default function BlogPage() {
                   <img
                     src={article.image}
                     alt={article.imageAlt}
+                    width={getImageSize(article.image).width}
+                    height={getImageSize(article.image).height}
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: '100%',
                       height: '100%',
