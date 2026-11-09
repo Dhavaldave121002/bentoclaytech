@@ -2,10 +2,11 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { COUNTRIES } from '../data/countries';
 import { trackEvent } from '../utils/analytics';
 import { getAttributionData } from '../utils/utm';
+import { FORM_CONFIG, getDirectContactLinks } from '../config/formConfig';
 import {
   buildWhatsAppSummaryUrl,
   computeLeadGrade,
-  isFreeEmailDomain,
+  isValidEmailSyntax,
   mapSlugOrIdToRfqProduct,
   PRODUCT_PDS_LINKS,
   RFQ_APPLICATION_OPTIONS,
@@ -111,10 +112,10 @@ export default function RfqForm({
   };
 
   const handleEmailBlur = () => {
-    if (formData.email && isFreeEmailDomain(formData.email)) {
+    if (formData.email && !isValidEmailSyntax(formData.email)) {
       setFieldErrors((prev) => ({
         ...prev,
-        email: 'Please use a company email, or WhatsApp us'
+        email: 'Please enter a valid email address'
       }));
     }
   };
@@ -153,6 +154,10 @@ export default function RfqForm({
       turnstileToken
     };
 
+    let leadGrade = computeLeadGrade(formData);
+    let pdsUrl = PRODUCT_PDS_LINKS[formData.product] || PRODUCT_PDS_LINKS.Other;
+    let ownerEmailHandled = false;
+
     try {
       const response = await fetch('/api/rfq', {
         method: 'POST',
@@ -163,34 +168,98 @@ export default function RfqForm({
         body: JSON.stringify(payload)
       });
 
-      const result = await response.json().catch(() => ({}));
+      const contentType = response.headers.get('content-type') || '';
+      if (contentType.includes('application/json')) {
+        const result = await response.json().catch(() => ({}));
 
-      if (!response.ok || !result.ok) {
-        if (result.errors) setFieldErrors(result.errors);
-        setFormError(result.message || 'We could not send your request right now. Please try WhatsApp below.');
+        if (response.status >= 400 && response.status < 500 && !result.ok) {
+          if (result.errors) setFieldErrors(result.errors);
+          setFormError(result.message || 'We could not send your request right now. Please try WhatsApp below.');
+          setIsSubmitting(false);
+          return;
+        }
+
+        if (response.ok && result.ok) {
+          leadGrade = result.lead_grade || leadGrade;
+          pdsUrl = result.pdsUrl || pdsUrl;
+          if (result.ownerEmailStatus === 'sent_resend' || result.ownerEmailStatus === 'sent_web3forms') {
+            ownerEmailHandled = true;
+          }
+        }
+      }
+    } catch {
+      // /api/rfq unavailable locally; fall back cleanly to direct browser Web3Forms submission
+    }
+
+    if (!ownerEmailHandled) {
+      if (!FORM_CONFIG.accessKey || FORM_CONFIG.accessKey === 'YOUR_ACCESS_KEY_HERE') {
+        setFormError('Email form routing is unavailable right now. Please send details via WhatsApp below.');
         setIsSubmitting(false);
         return;
       }
 
-      const leadGrade = result.lead_grade || computeLeadGrade(formData);
-      const pdsUrl = result.pdsUrl || PRODUCT_PDS_LINKS[formData.product] || PRODUCT_PDS_LINKS.Other;
+      try {
+        const directLinks = getDirectContactLinks(formData.phone);
+        const wfBody = {
+          access_key: FORM_CONFIG.accessKey,
+          subject: `[${leadGrade}] Bentoclay Tech RFQ: ${formData.product} (${formData.quantity} ${formData.unit}) - ${formData.company}`,
+          from_name: 'Bentoclay Tech RFQ Form',
+          replyto: formData.email.trim(),
+          lead_grade: leadGrade,
+          name: formData.fullName.trim(),
+          company: formData.company.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          country: formData.country,
+          destination_port: formData.portOrCity.trim(),
+          product: formData.product,
+          application: formData.application,
+          quantity: `${formData.quantity} ${formData.unit}`,
+          timeline: formData.timeline,
+          need_sample: formData.needSample,
+          message: formData.message.trim() || 'None',
+          page_url: pageUrl,
+          ...(attribution.utm_source ? { utm_source: attribution.utm_source } : {}),
+          ...(attribution.utm_medium ? { utm_medium: attribution.utm_medium } : {}),
+          ...(attribution.utm_campaign ? { utm_campaign: attribution.utm_campaign } : {}),
+          ...(directLinks.callUrl ? { 'Click to Call': directLinks.callUrl } : {}),
+          ...(directLinks.whatsappUrl ? { 'Click to WhatsApp': directLinks.whatsappUrl } : {})
+        };
 
-      trackEvent('generate_lead', {
-        lead_grade: leadGrade,
-        product: formData.product,
-        country: formData.country
-      });
+        const wfRes = await fetch(FORM_CONFIG.apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(wfBody)
+        });
+        const wfResult = await wfRes.json().catch(() => ({}));
 
-      setSubmittedRecord({
-        ...formData,
-        lead_grade: leadGrade,
-        pdsUrl
-      });
-      setIsSubmitting(false);
-    } catch {
-      setFormError('Network error while submitting RFQ. Please retry or send details directly on WhatsApp.');
-      setIsSubmitting(false);
+        if (!wfRes.ok || !wfResult.success) {
+          setFormError(wfResult.message || 'We could not send your request right now. Please try WhatsApp below.');
+          setIsSubmitting(false);
+          return;
+        }
+      } catch {
+        setFormError('Network error while submitting RFQ. Please retry or send details directly on WhatsApp.');
+        setIsSubmitting(false);
+        return;
+      }
     }
+
+    trackEvent('generate_lead', {
+      lead_grade: leadGrade,
+      product: formData.product,
+      country: formData.country
+    });
+
+    setSubmittedRecord({
+      ...formData,
+      lead_grade: leadGrade,
+      pdsUrl
+    });
+    setIsSubmitting(false);
   };
 
   const whatsappDirectUrl = buildWhatsAppSummaryUrl(formData);
@@ -314,14 +383,14 @@ export default function RfqForm({
 
             <div className="rfq-field-row">
               <div className={`rfq-field ${fieldErrors.email ? 'has-error' : ''}`}>
-                <label htmlFor={`${uid}-email`}>Business email *</label>
+                <label htmlFor={`${uid}-email`}>Email address *</label>
                 <input
                   id={`${uid}-email`}
                   name="email"
                   type="email"
                   required
                   autoComplete="email"
-                  placeholder="procurement@company.com"
+                  placeholder="name@company.com or @gmail.com"
                   value={formData.email}
                   onChange={handleChange}
                   onBlur={handleEmailBlur}

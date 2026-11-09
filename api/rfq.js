@@ -46,7 +46,7 @@ function buildOwnerEmailHtml(record) {
         <tbody>
           <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">Full Name</td><td style="padding:8px 12px;border:1px solid #e6d7c8;">${escapeHtml(record.fullName)}</td></tr>
           <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">Company</td><td style="padding:8px 12px;border:1px solid #e6d7c8;">${escapeHtml(record.company)}</td></tr>
-          <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">Business Email</td><td style="padding:8px 12px;border:1px solid #e6d7c8;"><a href="mailto:${escapeHtml(record.email)}">${escapeHtml(record.email)}</a></td></tr>
+          <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">Email</td><td style="padding:8px 12px;border:1px solid #e6d7c8;"><a href="mailto:${escapeHtml(record.email)}">${escapeHtml(record.email)}</a></td></tr>
           <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">Phone / WhatsApp</td><td style="padding:8px 12px;border:1px solid #e6d7c8;">${escapeHtml(record.phone)} ${phoneLinks.whatsapp ? `(<a href="${phoneLinks.whatsapp}">WhatsApp</a> | <a href="${phoneLinks.tel}">Call</a>)` : ''}</td></tr>
           <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">Country</td><td style="padding:8px 12px;border:1px solid #e6d7c8;">${escapeHtml(record.country)}</td></tr>
           <tr><td style="padding:8px 12px;border:1px solid #e6d7c8;font-weight:700;">City / Destination Port</td><td style="padding:8px 12px;border:1px solid #e6d7c8;">${escapeHtml(record.portOrCity)}</td></tr>

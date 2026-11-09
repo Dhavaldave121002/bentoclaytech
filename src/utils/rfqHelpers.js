@@ -136,9 +136,7 @@ export function validateRfqPayload(data = {}) {
   }
 
   if (!data.email || !isValidEmailSyntax(data.email)) {
-    errors.email = 'Please enter a valid business email address';
-  } else if (isFreeEmailDomain(data.email)) {
-    errors.email = 'Please use a company email, or WhatsApp us';
+    errors.email = 'Please enter a valid email address';
   }
 
   const qty = Number(data.quantity);

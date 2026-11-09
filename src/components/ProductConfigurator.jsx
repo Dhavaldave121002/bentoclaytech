@@ -806,7 +806,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
                     <input
                       type="email"
                       name="email"
-                      placeholder="Work Email *"
+                      placeholder="Email Address *"
                       value={contact.email}
                       onChange={handleInputChange}
                       required

@@ -894,12 +894,12 @@ export default function GradeCustomizer({ product }) {
                     </div>
 
                     <div className="form-row-split">
-                      <label htmlFor={`gc-email-${product.id}`} className="sr-only">Work Email</label>
+                      <label htmlFor={`gc-email-${product.id}`} className="sr-only">Email Address</label>
                       <input
                         id={`gc-email-${product.id}`}
                         type="email"
                         name="email"
-                        placeholder="Work Email *"
+                        placeholder="Email Address *"
                         value={contact.email}
                         onChange={handleInputChange}
                         required
