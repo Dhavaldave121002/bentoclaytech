@@ -117,14 +117,9 @@ export default function Footer() {
       </div>
 
       <div className="footer-base">
-        <div className="container" style={{ display: 'flex', flexDirection: 'column', gap: '8px', alignItems: 'center', textAlign: 'center' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
-            <span>© 2026 {LEGAL_NAME} ({BRAND_NAME}). All rights reserved.</span>
-            <span className="footer-formula">Hydrated magnesium aluminium silicate · {CHEMICAL_FORMULA}</span>
-          </div>
-          <div style={{ fontSize: '13px', color: '#b9a598', letterSpacing: '0.2px', paddingTop: '4px' }}>
-            {BRAND_NAME} | Attapulgite Manufacturer &amp; Exporter | {ADDRESS.full}
-          </div>
+        <div className="container">
+          <span>© 2026 {LEGAL_NAME} ({BRAND_NAME}). All rights reserved.</span>
+          <span className="footer-formula">Hydrated magnesium aluminium silicate · {CHEMICAL_FORMULA}</span>
         </div>
       </div>
     </footer>

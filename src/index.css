@@ -12059,21 +12059,26 @@ summary:focus-visible,
   max-width: 75ch;
 }
 
-@media (min-width: 769px) and (max-width: 1460px) {
+@media (min-width: 901px) and (max-width: 1460px) {
   .works-card {
     padding-right: 76px;
   }
 
   .footer-base > .container {
-    padding-left: 76px;
+    padding-left: 0;
     padding-right: 76px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer-base > .container {
+    padding: 20px 64px 24px 16px !important;
   }
 }
 
 @media (max-width: 768px) {
-  .footer-base > .container {
-    padding: 20px 64px 28px !important;
-  }
 
   .floating-actions-container .call-direct-btn,
   .floating-actions-container .back-to-top-btn {
