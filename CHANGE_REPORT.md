@@ -33,7 +33,15 @@
 | `56b0db5` | **T9** | Fix broken blog-to-product slug links (`/products/api-13a` -> `/products/api-13a-section-12-attapulgite-powder`, etc.), add Homepage main-content links to all 6 products and key pages, standardize `/contact#rfq` & `#blog-rfq` anchors |
 | `d84c613` | **T10** | Restore mobile `StickyMobileBar` (Call / WhatsApp / Quote), disable video autoplay, fix WCAG AA contrast (`#65564c` muted ink, `#127a3e` WhatsApp CTA), add `:focus-visible` outlines, responsive table wrapper, `16px` base font & `75ch` prose width, intrinsic image dimensions & above-the-fold hero CTAs across all pages |
 | `2ffb474` | **T11** | Implement GA4 (`G-HXRECFVJ7G`) tracking for `whatsapp_click`, `phone_click`, `email_click`, `pds_download` (with resolved `product`), `scroll_75` (once per route visit), SPA `page_view` transitions, and `RfqForm`-only `generate_lead` |
-| `HEAD` | **T12** | Add `CHANGE_REPORT.md` with local verification results and open `TODO-CONFIRM` items |
+| `2470c30` | **T12** | Add `CHANGE_REPORT.md` with local verification results and open `TODO-CONFIRM` items |
+| `ef6f3b1` | **T12b** | Document T1 Step 0 live vs pre-rendered parity findings in `CHANGE_REPORT.md` |
+| `441d115` | **P1–P3, P8–P9** | Add single-hop `www`/trailing-slash `301`s (`vercel.json`, `.htaccess`), set `lang="en"` + `og:locale="en_US"`, clean RFQ unit options (`metric tons (MT)`), fix `llms-full.txt` FAQ loop, set PDF `Title`/`Author` metadata + HTTP `Link` canonical headers |
+| `7727e06` | **P4–P8** | Add unique GSC-targeted technical sections (`/` hero brand dual-form, `/products`, `/applications`, `/faq`, 4+ product pages, 4 blog guides + Salt Gel comparison), build 7 main-content inbound links to API 13A page, fix `BlogDetailPage.jsx` `### Heading\nParagraph` parsing, expand first-mention `metric tons (MT)` across all pages |
+| *Commit 3* | **P10** | Add Search Console performance baseline (`docs/gsc-baseline.md`) and update `CHANGE_REPORT.md` with Prompt 2 (`P1`–`P10`) results & post-deploy GSC validation steps |
+
+### Additional Files Added / Updated in Prompt 2 (`441d115` + `7727e06` + P10)
+- **Added (`1`):** `docs/gsc-baseline.md`
+- **Updated (`P1`–`P9`):** `vercel.json`, `public/.htaccess`, `index.html`, `scripts/generate-static-files.mjs`, `scripts/generate-pds-pdfs.mjs`, `public/pds/*.pdf` (and root `public/PDS-*.pdf` metadata synced via `pdf-lib`), `public/sitemap.xml`, `public/llms.txt`, `public/llms-full.txt`, `src/index.css`, `src/data/products.js`, `src/data/blogData.js`, `src/data/faqs.js`, `src/components/HeroClayShowcase.jsx`, `src/components/Navbar.jsx`, `src/components/RfqForm.jsx`, `src/pages/HomePage.jsx`, `src/pages/ProductsPage.jsx`, `src/pages/ProductDetailPage.jsx`, `src/pages/ApplicationsPage.jsx`, `src/pages/FAQPage.jsx`, `src/pages/BlogDetailPage.jsx`, `src/pages/AboutPage.jsx`, `src/pages/ContactPage.jsx`, `src/pages/TermsConditionsPage.jsx`, `CHANGE_REPORT.md`
 
 ### Complete File Inventory (`d166053..HEAD`)
 - **Added (`14`):**
@@ -86,7 +94,7 @@
 
 Verification was executed against a clean production build (`npm run build` -> `dist/`) through an ephemeral local Node HTTP server mirroring `vercel.json` clean-URL, `301` trailing-slash strip, legacy `/customize` `301`, and `404.html` routing, probed directly via `curl.exe -sI`, `curl.exe -sIL`, and `curl.exe -sL`.
 
-### All 23 Canonical Pages (`HTTP 200`, `robots: index, follow, max-image-preview:large`, Self-Canonical, Single `<h1>`, `lang="en-IN"`, Zero `<meta name="keywords">`)
+### All 23 Canonical Pages (`HTTP 200`, `robots: index, follow, max-image-preview:large`, Self-Canonical, Single `<h1>`, `lang="en"`, `og:locale="en_US"`, Zero `<meta name="keywords">`)
 
 | # | Route | HTTP | Title (`len`) | Desc (`len`) | H1 | JSON-LD `@type` Graph |
 |---|---|---|---|---|---|---|
@@ -127,26 +135,54 @@ Verification was executed against a clean production build (`npm run build` -> `
   - `/sitemap.xml` (`application/xml; charset=utf-8`, `12,844` bytes — `23` canonical `<loc>` URLs, `3` distinct git-backed `<lastmod>` dates, zero `<changefreq>`/`<priority>`, every `<image:loc>` verified present on disk & rendered page)
   - `/robots.txt` (`text/plain; charset=utf-8`, `901` bytes — `Disallow: /admin/`, `Disallow: /api/private/`, `Sitemap: https://bentoclayclaytech.com/sitemap.xml`)
   - `/llms.txt` (`6,883` bytes) & `/llms-full.txt` (`15,343` bytes)
-  - All 6 product data sheets (`/pds/PDS-Attapulgite-Salt-Gel-Grade-Bentoclay-Claytech.pdf`, `/pds/PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf`, `/pds/PDS-Natural-Attapulgite-Powder-Bentoclay-Claytech.pdf`, `/pds/PDS-Flux-Fine-200-Attapulgite-Bentoclay-Claytech.pdf`, `/pds/PDS-Premium-325-Attapulgite-Bentoclay-Claytech.pdf`, `/pds/PDS-Natural-Attapulgite-Granules-Bentoclay-Claytech.pdf`) -> `200 application/pdf`.
+  - All 6 product data sheets (`/pds/PDS-Attapulgite-Salt-Gel-Grade-Bentoclay-Claytech.pdf`, `/pds/PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf`, `/pds/PDS-Natural-Attapulgite-Powder-Bentoclay-Claytech.pdf`, `/pds/PDS-Flux-Fine-200-Attapulgite-Bentoclay-Claytech.pdf`, `/pds/PDS-Premium-325-Attapulgite-Bentoclay-Claytech.pdf`, `/pds/PDS-Natural-Attapulgite-Granules-Bentoclay-Claytech.pdf`) -> `200 application/pdf` with `Link: <https://bentoclayclaytech.com/pds/...pdf>; rel="canonical"` HTTP response header and `pdf-lib` metadata (`Title: <Product Name> | Bentoclay Tech`, `Author: Bentoclay Tech`).
+
+---
+
+## 2B. Google Search Console Remediations (`P1`–`P10` from Prompt 2)
+
+Implemented against the **15 Oct – 7 Nov 2026** Google Search Console export (`244` impressions, `2` clicks; baseline locked in [`docs/gsc-baseline.md`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/docs/gsc-baseline.md)). Where Prompt 2 conflicted with Prompt 1 (`lang` & `og:locale`), Prompt 2 rules took precedence.
+
+| Task | Finding Addressed | Implementation & Verification |
+|---|---|---|
+| **P1 / P2** | `G1` duplicate `www` + `G2` trailing-slash URLs split Search Console signals (`/products/` `95` impr vs `/products` `25`; `Granules`/`Salt Gel` indexed under `www`) | Added single-hop `www.bentoclayclaytech.com` (and `*.vercel.app`) + trailing-slash `301` consolidation to non-`www` non-trailing-slash `https://bentoclayclaytech.com` in [`vercel.json`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/vercel.json) and [`public/.htaccess`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/public/.htaccess) (zero multi-hop chains). |
+| **P3** | `G3` `157` Review snippet impressions flagged by GSC | Historical audit confirmed legacy `AggregateRating` / `reviewRating` markup originated in pre-`T6` commits (`93606ea`, `5063f80`) and was removed during `T6`. Verified **0 occurrences** of `AggregateRating`, `aggregateRating`, `reviewRating`, `ratingValue`, `reviewCount`, `itemReviewed`, `itemprop=`, `itemtype=`, or `vocab=` across `index.html`, `src/`, `api/`, and `dist/**/*.html`. |
+| **P4** | `G4` Brand query `bentoclay` (`31` impr, `2` clicks, pos `7.2`) vs two-word variations | Updated Homepage hero lead in [`HeroClayShowcase.jsx`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/components/HeroClayShowcase.jsx) to open directly with `"Bentoclay Tech (Bento Clay Tech) manufactures..."` (matching `/about`), and unified Navbar brand attributes to `Bentoclay Tech`. |
+| **P5** | `G5` Informative & commercial query gaps across core product/category pages (`0` clicks) | Added **8 unique 110–143 word sections** on `/` (`#home-mfg-heading`), `/products` (`#catalog-pricing-heading`), `/applications` (`#what-is-attapulgite-heading`), `/faq` (`#faq-mineral-chem-heading`), and 4 product detail pages (`api-13a`, `premium-325`, `natural-powder`, `granules`), plus **4 unique technical sections** + Salt Gel vs API 13A comparison in [`blogData.js`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/data/blogData.js). Also fixed a markdown parser bug in [`BlogDetailPage.jsx`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/pages/BlogDetailPage.jsx) where `### Heading\nParagraph` blocks without blank lines previously swallowed body prose and lists inside `<h3>`. |
+| **P6** | `G6` Money page (`/products/api-13a-section-12-attapulgite-powder`) had only `2` impressions (pos `73`) | Added exact match phrases (`API 13A`, `API 13 A`, `API Specification 13A Section 12`, `API 13A Section 12 attapulgite`), updated `specsHeading` to `API Specification 13A Section 12 Physical Specifications`, added the `attapulgite vs bentonite` drilling mud comparison section, and verified **7 main-content inbound links** to `/products/api-13a-section-12-attapulgite-powder` across `/`, `/products`, `/applications`, `/products/salt-gel-attapulgite-powder`, and 3 drilling/manufacturing blog posts. |
+| **P7** | `G7` `"attapulgite market"` (`35` impr) irrelevant for a mineral manufacturer | Dropped as a commercial target; verified **0 occurrences** of `"attapulgite market"` across `index.html`, `src/`, `api/`, `public/*.{xml,txt}`, and `dist/`. |
+| **P8** | `G8` US/UK (`189` impr) vs India (`24` impr, `2` clicks) + Mobile (`2` clicks, pos `30`) vs Desktop (`0` clicks, pos `67`) | Switched global `lang="en"` and `og:locale="en_US"` (no `hreflang`), expanded all first-mention `MT` references to `metric tons (MT)` / `1 metric ton (MT)` across all **24** built pages (`0` bare-`MT` first occurrences remaining) and [`RfqForm.jsx`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/components/RfqForm.jsx) unit selectors (`metric tons (MT)`, `containers (FCL)`), and verified local Mobile Chrome (`390x844`) CWV & sticky CTA usability. |
+| **P9** | `G9` PDF data sheets lacked SEO document properties & HTTP canonical headers | Patched all 6 `/pds/*.pdf` (and root `public/PDS-*.pdf` copies) via `pdf-lib` with `Title: <Product Name> | Bentoclay Tech` and `Author: Bentoclay Tech` without altering visual body content; synced defaults in [`generate-pds-pdfs.mjs`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/scripts/generate-pds-pdfs.mjs); added explicit `Link: <https://bentoclayclaytech.com/pds/...pdf>; rel="canonical"` HTTP response headers in `vercel.json` and `.htaccess`. |
+| **P10** | `G10` Need permanent baseline tracking before deploy | Created [`docs/gsc-baseline.md`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/docs/gsc-baseline.md) locking all Oct–Nov 2026 baseline numbers plus Day 30 / 60 / 90 comparison columns. |
 
 ---
 
 ## 4. Automated Regression Checks & Scope Boundaries
 
 ### Verified Locally on Built Artifacts (`dist/` & Codebase)
-- **`T1`–`T11` Automated Verification Suite:** Passed `11/11` checks (`T1` SSR/canonical/404, `T2` head length/uniqueness/no keywords, `T3` form pre-selection/lead-grade unit checks/handler payload & Resend+CRM mock test, `T4` 6/6 product 11-block structure, `T6` JSON-LD graph validity, `T7` zero risky claims across `index.html`, `src/`, `api/`, `dist/**/*.html`, `T8` sitemap/robots/llms checks, `T9` link crawl confirming `23/23` routes reachable from `/` within `max depth = 2` clicks and `0` broken/orphan pages, `T10` sticky mobile bar, `>=44px` tap targets, disabled video autoplay, WCAG contrast, image intrinsic dimensions+alt, above-fold CTAs, horizontal table wrappers & focus CSS, `T11` simulated DOM runtime verification for `whatsapp_click`, `phone_click`, `email_click`, `pds_download`, `scroll_75`, SPA `page_view`, and `generate_lead`).
+- **Prompt 1 + Prompt 2 Verification Suites (`verify_t1`–`verify_t12_http` + `verify_p2`):** Passed all local automated checks:
+  - **`verify_p2`:** Verified single-hop `www` + trailing-slash `301` rules, all `6` `/pds/*.pdf` `Link: rel="canonical"` headers + PDF `Title`/`Author` metadata, zero forbidden tokens (`AggregateRating`, `reviewRating`, `attapulgite market`, `hreflang`, `www.bentoclay`), `lang="en"` & `og:locale="en_US"` on all `24` HTML files, `/` & `/about` brand phrasing, **12 unique `P5` sections** (`110–143` words each, zero duplication), exact API 13A phrases, **7 main-content inbound links** to `/products/api-13a-section-12-attapulgite-powder`, `0` bare-`MT` first occurrences across all `24` built pages, and `docs/gsc-baseline.md`.
+  - **`T1`–`T11` Suite:** Verified `23/23` SSR/canonical/404 (`T1`), unique `<title>`/`<meta description>`/single `<h1>` (`T2`), RFQ lead grading + handler mock test (`T3`), `6/6` product 11-block structure (`T4`), valid JSON-LD graphs (`T6`), zero risky claims (`T7`), real `lastmod` `sitemap.xml` + `robots.txt` + `llms*.txt` (`T8`), `23/23` routes reachable at max depth 2 (`T9`), accessibility/contrast/sticky bar (`T10`), and GA4 events/UTM capture (`T11`).
+  - **`verify_t12_http` (`curl.exe` against ephemeral local HTTP server):** `23/23` canonical `200`, `5/5` trailing-slash/legacy `301`, `1` `404` unknown URL check, and `10/10` utilities/PDFs `200` (including all `6` PDF `Link: rel="canonical"` headers), `0` failures.
+  - **Mobile Chrome CDP Audit (`390x844` with scroll CWV capture):**
+    - `/` -> `FCP 280ms`, `LCP 280ms`, `CLS 0.0048`, `0px` horizontal overflow, sticky bar visible, `justify` prose verified, `0` JS errors.
+    - `/products` -> `FCP 136ms`, `LCP 136ms`, `CLS 0.0042`, `0px` overflow.
+    - `/products/api-13a-section-12-attapulgite-powder` -> `FCP 104ms`, `LCP 104ms`, `CLS 0.0042`, `0px` overflow.
+    - `/contact` -> `FCP 68ms`, `LCP 68ms`, `CLS 0.0047`, `0px` overflow.
+    - `/blog/api-spec-13a-section-12-attapulgite-standards` -> `FCP 64ms`, `LCP 68ms`, `CLS 0.0042`, `0px` overflow, clean separated `<h3>`/`<p>`/`<ul>` HTML (`longH3: 0` across all `8` blog articles).
 - **T1 Step 0 Parity Verification (Live Pre-Deploy Site vs. New Pre-Rendered Build):**
   - *Live `https://bentoclayclaytech.com` (before deploying this branch):* Standard `curl -sL` on `/about`, `/contact`, `/faq` returned the client-only homepage `/index.html` shell (`<title>Bento Clay Tech | API 13A Attapulgite Powder Manufacturer India</title>`, homepage canonical `https://bentoclayclaytech.com/`, empty `<h1>`), while headless Chrome DOM (`--dump-dom`) mutated `<title>`, `<link rel="canonical">`, and `<h1>` after JS execution (explaining why Googlebot JS rendering indexed `/applications`, `/faq`, `/about`, `/blog`, while non-JS/AI crawlers saw only the homepage shell; spoofing `-A "Googlebot"` from a non-Google IP returned edge WAF `403 Forbidden`).
-  - *New pre-rendered `dist/` build (`T1`–`T12`):* Preserves all existing canonical route paths without URL disruption while achieving **`23/23` exact parity** between raw `curl -sL -A "Googlebot"` HTML and rendered headless Chrome DOM (`--dump-dom`).
+  - *New pre-rendered `dist/` build (`T1`–`T12` + `P1`–`P10`):* Preserves all existing canonical route paths without URL disruption while achieving exact SSR/HTML-DOM parity before JS hydration.
 - **Repository Grep Checks:**
   - Zero occurrences of `<meta name="keywords">` in `index.html`, `src/`, `api/`, and `dist/**/*.html` (only a dormant string remains in legacy `scripts/clean-index-html.mjs`).
-  - Zero occurrences of `364060` or `364004` in `index.html`, `src/`, `api/`, `public/*.{txt,xml}`, and `dist/**/*.html` (only historical archives `index.original.html` and `scripts/generate-pds-pdfs.mjs` + existing `/pds/*.pdf` binaries still contain legacy PIN `364004`/`364060`).
+  - Zero occurrences of `AggregateRating`, `aggregateRating`, `reviewRating`, `ratingValue`, `reviewCount`, `itemReviewed`, or `"attapulgite market"` across `index.html`, `src/`, `api/`, and `dist/**/*.html`.
+  - Zero occurrences of `364060` or `364004` in `index.html`, `src/`, `api/`, `public/*.{txt,xml}`, and `dist/**/*.html` (only historical archives `index.original.html` and `scripts/generate-pds-pdfs.mjs` + legacy PDF body text still contain PIN `364004`/`364060`).
 
 ### Requires Live Post-Deployment Verification (Not Testable Against Local Build Alone)
-1. Production DNS, `http://` -> `https://` `301`, `www.bentoclayclaytech.com` -> `bentoclayclaytech.com` `301`, and edge headers on Vercel (`bentoclayclaytech.com`).
+1. Production DNS, `http://` -> `https://` `301`, single-hop `www.bentoclayclaytech.com` -> `bentoclayclaytech.com` `301` (including `/pds/*.pdf`), and HTTP `Link: rel="canonical"` headers on Vercel.
 2. Live `/api/rfq` delivery with real environment variables (`RESEND_API_KEY`, `GOOGLE_SHEET_WEBHOOK_URL`, Cloudflare Turnstile widget token verification).
-3. Google Rich Results Test, Schema.org Validator, and Chrome Mobile Lighthouse audit (`Performance >= 90`, `LCP < 2.5s`, `CLS < 0.1`, `INP < 200ms`) on live HTTPS URLs.
-4. Real GA4 DebugView event stream and Search Console / Bing Webmaster indexing submission.
+3. Google Rich Results Test, Schema.org Validator, and external PageSpeed Insights / Mobile Lighthouse run (`Performance >= 90`) on live throttled HTTPS.
+4. Real GA4 DebugView event stream and Search Console `Validate fix` submissions.
 
 ---
 
@@ -198,9 +234,17 @@ Please confirm the following items before publishing or updating the live enviro
    - `TURNSTILE_SECRET_KEY` and `VITE_TURNSTILE_SITE_KEY` *(Cloudflare Turnstile bot protection)*
    - `RFQ_REPLY_SLA` *(optional; defaults to `within 2 working hours`)*
 
+9. **`Premium 325` Waterproofing Formulation Validation (`P5`):**
+   - [`src/data/products.js`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/data/products.js) and [`src/data/blogData.js`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/data/blogData.js) state honestly that formulators evaluate `Premium 325` as a rheology/anti-sag thickener alongside binders and should run lab trial panels.
+   - *Action:* Confirm whether `Premium 325` is specifically lab-validated for commercial waterproofing membrane formulations (and share typical tested solids/dosage windows if you want dedicated formulation guidance added).
+
+10. **Off-Page Brand Consistency (`P4`):**
+    - Searchers typing `"bentoclay"` see mixed third-party directory names (`Bentoclay`, `Bento Clay Tech`, `Bento Clay`).
+    - *Action:* Update your **Google Business Profile**, **IndiaMART**, **TradeIndia**, and **LinkedIn** company titles, descriptions, and website links to use **Bentoclay Tech** (`bentoclayclaytech.com`) consistently (plus note secondary `Bento Clay Tech` legal style in profile description).
+
 ---
 
-## 6. Post-Deployment Verification & Owner Action Commands (`T12`)
+## 6. Post-Deployment Verification & Owner Action Commands (`T12` + `P1`–`P10`)
 
 After deploying to `https://bentoclayclaytech.com`, run these live checks:
 
@@ -238,15 +282,19 @@ for u in $(cat urls.txt); do
   curl -sL "$u" | grep -oiE '<link rel="canonical"[^>]*>|<title>[^<]*</title>|<h1[^>]*>[^<]*' | head -3
 done
 
-# 2. Verify http -> https, www -> non-www, trailing slash 301s, and unknown 404
+# 2. Verify http -> https, single-hop www -> non-www, trailing slash 301s, PDF Link canonical headers, and 404
 curl -sI http://bentoclayclaytech.com/ | grep -iE 'HTTP/|Location:'
-curl -sI https://www.bentoclayclaytech.com/products | grep -iE 'HTTP/|Location:'
+curl -sIL https://www.bentoclayclaytech.com/products/salt-gel-attapulgite-powder | grep -iE 'HTTP/|Location:'
 curl -sI https://bentoclayclaytech.com/about/ | grep -iE 'HTTP/|Location:'
+curl -sI https://bentoclayclaytech.com/pds/PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf | grep -iE 'HTTP/|Link:'
+curl -sI https://bentoclayclaytech.com/robots.txt | head -n 5
 curl -sI https://bentoclayclaytech.com/this-page-does-not-exist | head -1
 ```
 
-**Owner Console & Search Setup Checklist:**
-1. Verify domain in **Google Search Console** and **Bing Webmaster Tools**, submit `https://bentoclayclaytech.com/sitemap.xml`, and request indexing for all **23** canonical URLs.
-2. In **Google Analytics 4 (`G-HXRECFVJ7G`)**, mark `generate_lead` as a **Key Event / Conversion**.
-3. Run **Google Rich Results Test** on `/products/api-13a-section-12-attapulgite-powder` (`Product` + `FAQPage`) and `/faq` (`FAQPage`), and **Mobile Lighthouse** on `/`, `/products`, `/products/api-13a-section-12-attapulgite-powder`, and `/contact`.
-4. Submit one end-to-end live test RFQ on `/contact#rfq` after adding Vercel environment variables to confirm owner email, buyer auto-reply email, Google Sheet CRM row, and GA4 `generate_lead` event.
+**Owner Console & Search Setup Checklist (`P1`–`P10`):**
+1. Add a **Domain Property** (`bentoclayclaytech.com`) in **Google Search Console** so both `www` and non-`www` URLs track inside one unified property alongside **Bing Webmaster Tools**; submit `https://bentoclayclaytech.com/sitemap.xml` and request indexing on all **23** canonical URLs (prioritizing `/products/api-13a-section-12-attapulgite-powder`).
+2. In Search Console **Enhancements / Rich Results -> Review snippets**, inspect & trigger **Validate fix** (once live HTML replaces historical `AggregateRating` cache), and trigger **Validate fix** on any duplicate `www` / trailing-slash entries under **Indexing -> Pages**.
+3. Verify `https://bentoclayclaytech.com/robots.txt` returns `200 text/plain` (per `P8` live edge check) and run **PageSpeed Insights / Chrome Mobile Lighthouse** on `/`, `/products`, `/products/api-13a-section-12-attapulgite-powder`, and `/contact` (confirming `Performance >= 90` on throttled 4G mobile).
+4. In **Google Analytics 4 (`G-HXRECFVJ7G`)**, mark `generate_lead` as a **Key Event / Conversion**, and run **Google Rich Results Test** on `/products/api-13a-section-12-attapulgite-powder` and `/faq`.
+5. Submit one end-to-end live test RFQ on `/contact#rfq` after adding Vercel environment variables to confirm owner email, buyer auto-reply email, Google Sheet CRM row, and GA4 `generate_lead` event.
+6. Log Day 30 / Day 60 / Day 90 post-deploy metrics in [`docs/gsc-baseline.md`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/docs/gsc-baseline.md) against the 15 Oct – 7 Nov 2026 baseline.
