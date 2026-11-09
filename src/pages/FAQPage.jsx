@@ -13,8 +13,8 @@ export default function FAQPage() {
             Find answers to common technical, testing, and export container questions regarding Bento Clay Tech attapulgite mineral grades, API 13A Section 12 specifications, and bulk logistics via Mundra Port.
           </p>
           <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 0' }}>
-            <Link to="/contact" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
-              Get Quote <span>↗</span>
+            <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
+              Request Quote <span>↗</span>
             </Link>
             <a
               href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I have a technical question regarding your attapulgite grades.`)}
@@ -119,7 +119,7 @@ export default function FAQPage() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '18px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>STANDARD ATTAPULGITE PRODUCT GRADES</span>
-            <Link to="/contact" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Request Technical Dossier & Pricing ↗</Link>
+            <Link to="/contact#rfq" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Request Technical Dossier & Pricing ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link" title="Salt Gel Attapulgite Drilling Clay">Salt Gel Drilling Clay ↗</Link>
@@ -136,7 +136,7 @@ export default function FAQPage() {
         <div className="container">
           <h3 style={{ marginBottom: '16px' }}>Still have questions?</h3>
           <p style={{ color: 'var(--muted)', marginBottom: '32px' }}>Our technical team is ready to assist with detailed specifications or custom grade requirements.</p>
-          <Link to="/contact" className="btn btn-primary">
+          <Link to="/contact#rfq" className="btn btn-primary">
             Contact Support <span>↗</span>
           </Link>
         </div>

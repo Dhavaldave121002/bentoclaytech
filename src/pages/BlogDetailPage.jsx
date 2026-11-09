@@ -28,9 +28,9 @@ export default function BlogDetailPage() {
           </div>
           <h1 style={{ lineHeight: '1.25', fontSize: 'clamp(28px, 4vw, 42px)', margin: '0 0 16px 0' }}>{article.title}</h1>
           <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '16px 0 0' }}>
-            <Link to="/contact" className="btn btn-primary" title="Request commercial quote for this mineral grade">
-              Get Quote <span>↗</span>
-            </Link>
+            <a href="#blog-rfq" className="btn btn-primary" title="Request commercial quote for this mineral grade">
+              Request Quote <span>↓</span>
+            </a>
             <a
               href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I was reading your article "${article.title}" and would like to request technical specifications and quote.`)}
               target="_blank"
@@ -128,12 +128,12 @@ export default function BlogDetailPage() {
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-                <Link to={`/products/${featuredProduct.slug || featuredProduct.id}`} className="btn btn-primary" style={{ padding: '10px 18px', fontSize: '13.5px' }}>
-                  View Grade Specs <span>↗</span>
+                <Link to={`/products/${featuredProduct.slug}`} className="btn btn-primary" style={{ padding: '10px 18px', fontSize: '13.5px' }}>
+                  {featuredProduct.name} <span>↗</span>
                 </Link>
-                <Link to={`/products/${featuredProduct.slug || featuredProduct.id}#customizer-section`} className="btn btn-secondary" style={{ padding: '10px 18px', fontSize: '13.5px' }}>
-                  Customize Recipe <span>⚙</span>
-                </Link>
+                <a href="#blog-rfq" className="btn btn-secondary" style={{ padding: '10px 18px', fontSize: '13.5px' }}>
+                  Request Grade Quote <span>↓</span>
+                </a>
               </div>
             </div>
           )}
@@ -166,7 +166,7 @@ export default function BlogDetailPage() {
         <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '18px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>POPULAR ATTAPULGITE MINERAL GRADES</span>
-            <Link to="/contact" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Request Technical Support ↗</Link>
+            <Link to="/contact#rfq" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Request Technical Support ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
             <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link" title="Salt Gel Attapulgite Drilling Clay">Salt Gel Drilling Clay ↗</Link>

@@ -27,8 +27,8 @@ export default function ApplicationsPage() {
               From saline drilling mud to architectural coatings, attapulgite brings rheology control, absorption, binding and suspension stability to demanding industrial processes. Specialized drilling grades maintain viscosity in saturated brine formations, while micronised 325 mesh powder serves as a thixotrope in paints, Flux Fine-200 suspends foundry core washes, and screened 1–5 mm granules serve absorbents and pet care.
             </p>
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 24px' }}>
-              <Link to="/contact" className="btn btn-primary" title="Request commercial quote for industrial attapulgite applications">
-                Get Quote <span>↗</span>
+              <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quote for industrial attapulgite applications">
+                Request Quote <span>↗</span>
               </Link>
               <a
                 href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I would like to discuss attapulgite grades for our industrial application.`)}
@@ -154,7 +154,7 @@ export default function ApplicationsPage() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>RECOMMENDED ATTAPULGITE PRODUCT GRADES</span>
-            <Link to="/contact" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Contact Bento Clay Tech Technical Sales ↗</Link>
+            <Link to="/contact#rfq" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Contact Bento Clay Tech Technical Sales ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link" title="Salt Gel Attapulgite for Drilling Mud">Salt Gel Drilling Clay ↗</Link>
@@ -173,7 +173,7 @@ export default function ApplicationsPage() {
             <span>DIRECT TECHNICAL & COMMERCIAL INQUIRIES</span>
             <h2>Need grade recommendations for your application?</h2>
           </div>
-          <Link className="btn btn-white" to="/contact">
+          <Link className="btn btn-white" to="/contact#rfq">
             Request quotation <b>↗</b>
           </Link>
         </div>

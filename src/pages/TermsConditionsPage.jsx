@@ -107,7 +107,7 @@ export default function TermsConditionsPage() {
             <p style={{ color: 'var(--muted)', marginBottom: '20px' }}>
               Have specific contract terms, tender requirements, or compliance questions?
             </p>
-            <Link to="/contact" className="btn btn-primary">
+            <Link to="/contact#rfq" className="btn btn-primary">
               Contact Commercial Team <span>↗</span>
             </Link>
           </div>

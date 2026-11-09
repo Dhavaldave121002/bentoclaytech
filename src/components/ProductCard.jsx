@@ -59,7 +59,7 @@ export default function ProductCard({ product, index }) {
           </Link>
         </div>
         <Link
-          to={`/contact?grade=${encodeURIComponent(product.name)}`}
+          to={`/contact?grade=${encodeURIComponent(product.name)}#rfq`}
           className="card-quote-btn"
           title={`Get Quote for ${product.name}`}
           aria-label={`Get Quote for ${product.name}`}

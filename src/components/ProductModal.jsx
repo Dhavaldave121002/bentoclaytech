@@ -87,7 +87,7 @@ export default function ProductModal({ product, onClose }) {
 
           <div className="modal-action-row">
             <Link
-              to={`/contact?grade=${encodeURIComponent(product.shortName)}`}
+              to={`/contact?grade=${encodeURIComponent(product.shortName)}#rfq`}
               className="btn btn-primary"
               onClick={onClose}
             >

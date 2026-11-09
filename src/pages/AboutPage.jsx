@@ -276,7 +276,7 @@ export default function AboutPage() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>MANUFACTURED PRODUCT GRADES</span>
-            <Link to="/contact" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Contact Bento Clay Tech Bhavnagar Works ↗</Link>
+            <Link to="/contact#rfq" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Contact Bento Clay Tech Bhavnagar Works ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link" title="Salt Gel Attapulgite Drilling Clay">Salt Gel Drilling Clay ↗</Link>
@@ -296,7 +296,7 @@ export default function AboutPage() {
             <span>DIRECT TECHNICAL &amp; COMMERCIAL INQUIRIES</span>
             <h2>Connect with our Bhavnagar manufacturing team.</h2>
           </div>
-          <Link className="btn btn-white" to="/contact">
+          <Link className="btn btn-white" to="/contact#rfq">
             Request quotation <b>↗</b>
           </Link>
         </div>

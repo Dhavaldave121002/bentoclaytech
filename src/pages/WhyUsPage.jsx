@@ -21,8 +21,8 @@ export default function WhyUsPage() {
               Processing consists of drying and grinding clay to particle-size distributions and grade specifications for the intended use. Bento Clay Tech manufactures attapulgite grades in Bhavnagar, Gujarat; review the product data sheets and contact us to confirm specifications and delivery options.
             </p>
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 24px' }}>
-              <Link to="/contact" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
-                Get Quote <span>↗</span>
+              <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
+                Request Quote <span>↗</span>
               </Link>
               <a
                 href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I would like to request technical specifications and an export quotation.`)}
@@ -138,7 +138,7 @@ export default function WhyUsPage() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>RELATED ATTAPULGITE PRODUCTS</span>
-            <Link to="/contact" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Contact Bento Clay Tech Export Desk ↗</Link>
+            <Link to="/contact#rfq" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Contact Bento Clay Tech Export Desk ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link" title="Salt Gel Attapulgite Powder for Drilling Mud">Salt Gel Drilling Clay ↗</Link>
@@ -157,7 +157,7 @@ export default function WhyUsPage() {
             <span>PUT OUR QUALITY TO WORK</span>
             <h2>Discuss your target specifications with our team.</h2>
           </div>
-          <Link className="btn btn-white" to="/contact">
+          <Link className="btn btn-white" to="/contact#rfq">
             Contact technical team <b>↗</b>
           </Link>
         </div>

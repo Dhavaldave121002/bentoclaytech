@@ -64,8 +64,8 @@ export default function ProductsPage() {
             <span className="hero-grade-tag">🌾 NP Natural Agro Carrier</span>
           </div>
           <div className="hero-actions" style={{ marginTop: '24px', display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link className="btn btn-primary" to="/contact" title="Get Quote for Attapulgite Powder and Granules">
-              Get Quote <span>↗</span>
+            <Link className="btn btn-primary" to="/contact#rfq" title="Get Quote for Attapulgite Powder and Granules">
+              Request Quote <span>↗</span>
             </Link>
             <a
               className="btn btn-secondary"
@@ -152,7 +152,7 @@ export default function ProductsPage() {
             <span>NEED TECHNICAL GUIDANCE?</span>
             <h2>Let’s identify the right grade for your process.</h2>
           </div>
-          <Link className="btn btn-white" to="/contact">
+          <Link className="btn btn-white" to="/contact#rfq">
             Discuss your application <b>↗</b>
           </Link>
         </div>

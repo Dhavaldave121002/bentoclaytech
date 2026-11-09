@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogArticles } from '../data/blogData';
+import { products } from '../data/products';
 import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 const CATEGORIES = ['All Articles', 'Product Spotlight', 'Technical Guides', 'Company & Quality'];
@@ -22,8 +23,8 @@ export default function BlogPage() {
             Explore technical deep dives into attapulgite mineralogy, dedicated grade spotlight guides for drilling, coatings, foundry, and agriculture, plus quality updates from our Bhavnagar manufacturing works. Find technical parameters for API 13A Section 12 attapulgite, 325 mesh paint thixotropes, and bulk export mineral specifications from Bhavnagar.
           </p>
           <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 0' }}>
-            <Link to="/contact" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
-              Get Quote <span>↗</span>
+            <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
+              Request Quote <span>↗</span>
             </Link>
             <a
               href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I am reading your technical guides and would like to request product specifications.`)}
@@ -191,19 +192,25 @@ export default function BlogPage() {
                     >
                       Read Article <span>→</span>
                     </Link>
-                    {article.productId && (
-                      <Link
-                        to={`/products/${article.productId}`}
-                        style={{
-                          fontSize: '12px',
-                          color: 'var(--green)',
-                          fontWeight: 600,
-                          textDecoration: 'none'
-                        }}
-                      >
-                        View Product PDS ↗
-                      </Link>
-                    )}
+                    {(() => {
+                      const matchedProd = article.productId
+                        ? products.find((p) => p.id === article.productId || p.slug === article.productId)
+                        : null;
+                      if (!matchedProd) return null;
+                      return (
+                        <Link
+                          to={`/products/${matchedProd.slug}`}
+                          style={{
+                            fontSize: '12px',
+                            color: 'var(--green)',
+                            fontWeight: 600,
+                            textDecoration: 'none'
+                          }}
+                        >
+                          {matchedProd.shortName} Specs &amp; PDS ↗
+                        </Link>
+                      );
+                    })()}
                   </div>
                 </div>
               </article>
@@ -216,7 +223,7 @@ export default function BlogPage() {
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
             <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>FEATURED ATTAPULGITE MINERAL GRADES</span>
-            <Link to="/contact" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Request Lab Samples & PDS ↗</Link>
+            <Link to="/contact#rfq" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Request Lab Samples & PDS ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
             <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link" title="Salt Gel Attapulgite Drilling Clay">Salt Gel Drilling Clay ↗</Link>

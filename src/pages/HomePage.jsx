@@ -66,7 +66,7 @@ export default function HomePage() {
               Attapulgite is a naturally occurring hydrated aluminium magnesium silicate. Unlike plate-structured swelling clays such as bentonite, its rod-like crystals can build viscosity through mechanical entanglement. Bento Clay Tech is an attapulgite powder manufacturer in India and a Bhavnagar-based supplier of palygorskite clay grades for industrial applications.
             </p>
             <p>
-              Attapulgite is used in saline drilling fluids as well as in selected industrial applications. Explore our Salt Gel and API 13A Section 12 drilling grades, and review each product data sheet for its stated requirements and specifications.
+              Attapulgite is used in saline drilling fluids as well as in selected industrial applications. Explore our <Link to="/products/salt-gel-attapulgite-powder" className="seo-keyword-link">Salt Gel</Link> and <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12</Link> drilling grades, read about our <Link to="/about" className="seo-keyword-link">Kardej, Bhavnagar processing works</Link>, and review each product data sheet for its stated requirements.
             </p>
           </div>
         </div>
@@ -143,6 +143,12 @@ export default function HomePage() {
               })
             )}
           </div>
+
+          <div style={{ textAlign: 'center', marginTop: '32px' }}>
+            <Link className="text-link" to="/products" style={{ display: 'inline-flex', fontSize: '15px', fontWeight: 'bold' }}>
+              Explore all 6 attapulgite grades &amp; specifications catalog <span style={{ marginLeft: '8px' }}>→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -216,6 +222,15 @@ export default function HomePage() {
               <h3>Export-ready packing</h3>
               <p>Packed in 25 kg HDPE bags with PE inner liner or 1 MT bulk bags on request. Export shipments from Mundra, Pipavav and Nhava Sheva ports on request under EXW, FOB, CIF or CFR terms.</p>
             </article>
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', flexWrap: 'wrap', marginTop: '32px' }}>
+            <Link className="text-link" to="/why-us" style={{ color: '#e6be8a', fontWeight: 'bold' }}>
+              Explore quality testing &amp; supply process ↗
+            </Link>
+            <Link className="text-link" to="/blog" style={{ color: '#e6be8a', fontWeight: 'bold' }}>
+              Read attapulgite technical articles ↗
+            </Link>
           </div>
         </div>
       </section>
