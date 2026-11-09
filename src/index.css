@@ -12048,89 +12048,12 @@ summary:focus-visible,
   max-width: 75ch;
 }
 
-/* Sticky Mobile Bottom Bar (Hidden on desktop, fixed on <= 768px) */
-.sticky-mobile-cta-bar {
-  display: none;
-}
-
 @media (max-width: 768px) {
-  body {
-    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
-  }
-
-  .floating-actions-container {
-    right: 12px !important;
-    bottom: 78px !important;
-    gap: 8px !important;
-  }
-
-  /* Avoid duplicate mobile buttons since StickyMobileBar provides Call & WhatsApp */
   .floating-actions-container .call-direct-btn,
-  .floating-actions-container .whatsapp-direct-btn {
-    display: none !important;
-  }
-
   .floating-actions-container .back-to-top-btn {
     width: 44px !important;
     height: 44px !important;
     margin-right: 0;
-  }
-
-  .sticky-mobile-cta-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 99990;
-    background: rgba(255, 253, 249, 0.98);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-top: 1px solid rgba(56, 37, 29, 0.14);
-    box-shadow: 0 -4px 20px rgba(56, 37, 29, 0.1);
-  }
-
-  .mobile-cta-btn {
-    flex: 1 1 0;
-    min-width: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 46px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: transform 0.15s ease, background-color 0.15s ease;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .mobile-cta-btn:active {
-    transform: scale(0.97);
-  }
-
-  .mobile-cta-call {
-    background-color: #f3ece3;
-    color: var(--ink);
-    border: 1px solid rgba(56, 37, 29, 0.18);
-  }
-
-  .mobile-cta-whatsapp {
-    background-color: #127a3e;
-    color: #ffffff;
-    border: 1px solid #0e6231;
-  }
-
-  .mobile-cta-quote {
-    background-color: var(--green);
-    color: #ffffff;
-    border: 1px solid var(--green2);
   }
 
   /* Enforce >= 44px touch targets on interactive pills and filters on mobile */
