@@ -1,4 +1,4 @@
-import { EMAIL, PHONE } from './site.config';
+import { EMAIL, PHONE } from './site.config.js';
 
 export const faqs = [
   {

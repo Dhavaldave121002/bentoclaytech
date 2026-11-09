@@ -23,12 +23,18 @@ function escapeHtmlText(val = '') {
     .replace(/>/g, '&gt;');
 }
 
-function injectHeadAndApp(template, { appHtml, meta, urlPath }) {
+function injectHeadAndApp(template, { appHtml, meta, urlPath, jsonLd }) {
   let html = template;
 
   // Replace root markup and strip crawler-redundant <noscript> block once pre-rendered
   html = html.replace(/<div id="root"><\/div>/, `<div id="root">${appHtml}</div>`);
   html = html.replace(/<!-- Fallback for Crawlers Without JavaScript -->[\s\S]*?<\/noscript>\s*/i, '');
+
+  // Replace server-rendered JSON-LD placeholder
+  const jsonLdScript = jsonLd
+    ? `<script id="dynamic-page-jsonld" type="application/ld+json">${jsonLd}</script>`
+    : '';
+  html = html.replace(/<!--PAGE_JSONLD-->/, jsonLdScript);
 
   // Replace <title>
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(meta.title)}</title>`);
@@ -131,6 +137,9 @@ async function run() {
   const { CANONICAL_ROUTES, getRouteMeta } = await import(
     pathToFileURL(path.resolve(rootDir, 'src/utils/routeMeta.js')).href
   );
+  const { buildPageJsonLdString } = await import(
+    pathToFileURL(path.resolve(rootDir, 'src/utils/schemaBuilder.js')).href
+  );
 
   const routesToRender = [...CANONICAL_ROUTES, '/404'];
   let count = 0;
@@ -138,7 +147,8 @@ async function run() {
   for (const urlPath of routesToRender) {
     const appHtml = render(urlPath);
     const meta = getRouteMeta(urlPath);
-    const fullHtml = injectHeadAndApp(template, { appHtml, meta, urlPath });
+    const jsonLd = urlPath === '/404' ? '' : buildPageJsonLdString(urlPath);
+    const fullHtml = injectHeadAndApp(template, { appHtml, meta, urlPath, jsonLd });
 
     let outFile;
     if (urlPath === '/') {
