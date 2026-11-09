@@ -162,7 +162,7 @@ export default function Footer() {
 
       <div className="footer-base">
         <div className="container">
-          <span>© 2026 {LEGAL_NAME} ({BRAND_NAME}). All rights reserved.</span>
+          <span>© 2026 {LEGAL_NAME}. All rights reserved.</span>
           <span className="footer-formula">Hydrated magnesium aluminium silicate · {CHEMICAL_FORMULA}</span>
         </div>
       </div>
