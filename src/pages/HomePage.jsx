@@ -144,6 +144,22 @@ export default function HomePage() {
             )}
           </div>
 
+          <div className="p5-editorial-card prose-content" style={{ marginTop: '36px' }} aria-labelledby="home-mfg-heading">
+            <span className="section-number">DIRECT PLANT SUPPLY &amp; QUOTATION</span>
+            <h2 id="home-mfg-heading">Attapulgite clay powder from a Bhavnagar manufacturer</h2>
+            <p>
+              As a primary attapulgite supplier based in Kardej, Bhavnagar, Gujarat, Bentoclay Tech processes raw palygorskite mineral in-house into six industrial attapulgite clay powder and granular grades — including{' '}
+              <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12 attapulgite powder</Link>,{' '}
+              <Link to="/products/salt-gel-attapulgite-powder" className="seo-keyword-link">Salt Gel drilling clay</Link>,{' '}
+              <Link to="/products/premium-325-attapulgite-powder" className="seo-keyword-link">Premium 325 mesh coatings powder</Link>,{' '}
+              <Link to="/products/flux-fine-200-attapulgite-powder" className="seo-keyword-link">Flux Fine-200 foundry binder</Link>,{' '}
+              <Link to="/products/attapulgite-natural-powder" className="seo-keyword-link">Natural 200 mesh powder</Link>, and{' '}
+              <Link to="/products/attapulgite-natural-granules-1-5mm" className="seo-keyword-link">1–5 mm absorbent granules</Link>. Unlike brokered or multi-tier attapulgite clay suppliers, direct purchasing from our Bhavnagar processing works provides lot traceability and open laboratory data sheets. Attapulgite clay price is quoted against grade, packing format (25 kg HDPE liner bags or 1 metric ton (MT) jumbo bags), order volume in metric tons (MT), and agreed Incoterms (EXW, FOB, CIF, or CFR). Review our complete{' '}
+              <Link to="/products" className="seo-keyword-link">attapulgite products portfolio</Link> or{' '}
+              <Link to="/contact#rfq" className="seo-keyword-link">request a commercial quotation</Link>.
+            </p>
+          </div>
+
           <div style={{ textAlign: 'center', marginTop: '32px' }}>
             <Link className="text-link" to="/products" style={{ display: 'inline-flex', fontSize: '15px', fontWeight: 'bold' }}>
               Explore all 6 attapulgite grades &amp; specifications catalog <span style={{ marginLeft: '8px' }}>→</span>
@@ -220,7 +236,7 @@ export default function HomePage() {
               <b>04</b>
               <span className="value-icon">↗</span>
               <h3>Export-ready packing</h3>
-              <p>Packed in 25 kg HDPE bags with PE inner liner or 1 MT bulk bags on request. Export shipments from Mundra, Pipavav and Nhava Sheva ports on request under EXW, FOB, CIF or CFR terms.</p>
+              <p>Packed in 25 kg HDPE bags with PE inner liner or 1 metric ton (MT) bulk bags on request. Export shipments from Mundra, Pipavav and Nhava Sheva ports on request under EXW, FOB, CIF or CFR terms.</p>
             </article>
           </div>
 

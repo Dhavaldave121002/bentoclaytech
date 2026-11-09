@@ -256,7 +256,9 @@ export default function ProductDetailPage() {
           <div className="product-main-col">
             {/* 4. Specification Table */}
             <section id="specs" className="tech-specs-block" aria-labelledby="specs-heading">
-              <h2 id="specs-heading">{product.shortName} Physical &amp; Chemical Specifications</h2>
+              <h2 id="specs-heading">
+                {product.specsHeading || `${product.shortName} Physical & Chemical Specifications`}
+              </h2>
 
               {product.inShort && (
                 <div className="in-short-box">
@@ -323,6 +325,39 @@ export default function ProductDetailPage() {
                   <h3>Mineralogy &amp; Processing Overview</h3>
                   {product.overview.map((para, i) => (
                     <p key={i}>{para}</p>
+                  ))}
+                </div>
+              )}
+
+              {product.technicalSections && product.technicalSections.length > 0 && (
+                <div className="tech-technical-block">
+                  {product.technicalSections.map((sec) => (
+                    <div
+                      key={sec.id}
+                      id={sec.id}
+                      className="p5-editorial-card prose-content"
+                    >
+                      <h2 id={`${sec.id}-heading`}>{sec.heading}</h2>
+                      {sec.paragraphs.map((parts, pIdx) => (
+                        <p key={pIdx}>
+                          {parts.map((seg, sIdx) => {
+                            if (typeof seg === 'string') return seg;
+                            if (seg.to && seg.to.startsWith('#')) {
+                              return (
+                                <a key={sIdx} href={seg.to} className="seo-keyword-link">
+                                  {seg.label}
+                                </a>
+                              );
+                            }
+                            return (
+                              <Link key={sIdx} to={seg.to} className="seo-keyword-link">
+                                {seg.label}
+                              </Link>
+                            );
+                          })}
+                        </p>
+                      ))}
+                    </div>
                   ))}
                 </div>
               )}

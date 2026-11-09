@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { blogArticles } from '../data/blogData';
 import { products } from '../data/products';
@@ -76,55 +77,84 @@ export default function BlogDetailPage() {
               const trimmed = block.trim();
               if (!trimmed) return null;
 
-              if (trimmed.startsWith('### ')) {
-                return (
-                  <h3 key={i} style={{ fontSize: '22px', fontWeight: '700', color: 'var(--green)', margin: '36px 0 16px', fontFamily: 'Manrope, sans-serif' }}>
-                    {trimmed.replace(/^###\s+/, '')}
-                  </h3>
-                );
-              }
-
               const parseFormatting = (text) => {
                 return text
                   .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                   .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" class="seo-keyword-link" title="$1">$1</a>');
               };
 
-              if (trimmed.startsWith('- ')) {
-                const items = trimmed.split('\n').filter(line => line.trim().startsWith('- '));
+              const renderBodyBlock = (bodyText, keyPrefix) => {
+                const bodyTrimmed = bodyText.trim();
+                if (!bodyTrimmed) return null;
+
+                const groups = [];
+                for (const rawLine of bodyTrimmed.split('\n')) {
+                  const line = rawLine.trim();
+                  if (!line) continue;
+                  const type = line.startsWith('- ')
+                    ? 'ul'
+                    : /^\d+\.\s+/.test(line)
+                      ? 'ol'
+                      : 'p';
+                  const last = groups[groups.length - 1];
+                  if (last && last.type === type) {
+                    last.lines.push(line);
+                  } else {
+                    groups.push({ type, lines: [line] });
+                  }
+                }
+
+                return groups.map((group, gIdx) => {
+                  const key = `${keyPrefix}-${gIdx}`;
+                  if (group.type === 'ul') {
+                    return (
+                      <ul key={key} style={{ paddingLeft: '24px', marginBottom: '24px', color: 'var(--ink)' }}>
+                        {group.lines.map((item, j) => (
+                          <li key={j} style={{ marginBottom: '10px' }}>
+                            <span dangerouslySetInnerHTML={{ __html: parseFormatting(item.replace(/^-\s+/, '')) }} />
+                          </li>
+                        ))}
+                      </ul>
+                    );
+                  }
+                  if (group.type === 'ol') {
+                    return (
+                      <ol key={key} style={{ paddingLeft: '24px', marginBottom: '24px', color: 'var(--ink)' }}>
+                        {group.lines.map((item, j) => (
+                          <li key={j} style={{ marginBottom: '10px' }}>
+                            <span dangerouslySetInnerHTML={{ __html: parseFormatting(item.replace(/^\d+\.\s+/, '')) }} />
+                          </li>
+                        ))}
+                      </ol>
+                    );
+                  }
+                  return (
+                    <p
+                      key={key}
+                      style={{ marginBottom: '22px' }}
+                      dangerouslySetInnerHTML={{ __html: parseFormatting(group.lines.join(' ')) }}
+                    />
+                  );
+                });
+              };
+
+              if (trimmed.startsWith('### ')) {
+                const newlineIdx = trimmed.indexOf('\n');
+                const headingText = (newlineIdx === -1 ? trimmed : trimmed.slice(0, newlineIdx))
+                  .replace(/^###\s+/, '')
+                  .trim();
+                const restText = newlineIdx === -1 ? '' : trimmed.slice(newlineIdx + 1).trim();
                 return (
-                  <ul key={i} style={{ paddingLeft: '24px', marginBottom: '24px', color: 'var(--ink)' }}>
-                    {items.map((item, j) => {
-                      const cleanItem = item.replace(/^-\s+/, '');
-                      return (
-                        <li key={j} style={{ marginBottom: '10px' }}>
-                          <span dangerouslySetInnerHTML={{ __html: parseFormatting(cleanItem) }} />
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  <Fragment key={i}>
+                    <h3 style={{ fontSize: '22px', fontWeight: '700', color: 'var(--green)', margin: '36px 0 16px', fontFamily: 'Manrope, sans-serif' }}>
+                      {headingText}
+                    </h3>
+                    {restText ? renderBodyBlock(restText, `${i}-body`) : null}
+                  </Fragment>
                 );
               }
 
-              if (/^\d+\.\s+/.test(trimmed)) {
-                const items = trimmed.split('\n').filter(line => /^\d+\.\s+/.test(line.trim()));
-                return (
-                  <ol key={i} style={{ paddingLeft: '24px', marginBottom: '24px', color: 'var(--ink)' }}>
-                    {items.map((item, j) => {
-                      const cleanItem = item.replace(/^\d+\.\s+/, '');
-                      return (
-                        <li key={j} style={{ marginBottom: '10px' }}>
-                          <span dangerouslySetInnerHTML={{ __html: parseFormatting(cleanItem) }} />
-                        </li>
-                      );
-                    })}
-                  </ol>
-                );
-              }
-
-              return (
-                <p key={i} style={{ marginBottom: '22px' }} dangerouslySetInnerHTML={{ __html: parseFormatting(trimmed) }} />
-              );
+              return renderBodyBlock(trimmed, `${i}`);
             })}
           </div>
 

@@ -28,7 +28,7 @@ export default function ContactPage() {
               <em>Quote</em>
             </h1>
             <p>
-              Tell us your attapulgite grade, required quantity and destination city or port. Our Bhavnagar technical and export sales team replies with pricing, 25 kg or 1 MT jumbo bag packing options, lot-wise COA details and dispatch schedules.
+              Tell us your attapulgite grade, required quantity and destination city or port. Our Bhavnagar technical and export sales team replies with pricing, 25 kg or 1 metric ton (MT) jumbo bag packing options, lot-wise COA details and dispatch schedules.
             </p>
 
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '16px 0 20px' }}>

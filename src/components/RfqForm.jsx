@@ -205,7 +205,7 @@ export default function RfqForm({
             <p className="rfq-subtitle">{subheading}</p>
           </div>
           <div className="rfq-head-badges">
-            <span>25 kg HDPE + 1 MT Jumbo Bags</span>
+            <span>25 kg HDPE + 1 metric ton (MT) Jumbo Bags</span>
             <span>Batch COA Available</span>
           </div>
         </div>

@@ -86,7 +86,7 @@ export default function AboutPage() {
           </div>
           <div className="about-metric-card">
             <strong>25 kg</strong>
-            <span>HDPE Bags With PE Liner<br />&amp; 1 MT Bulk Sacks</span>
+            <span>HDPE Bags With PE Liner<br />&amp; 1 metric ton (MT) Bulk Sacks</span>
           </div>
           <div className="about-metric-card">
             <strong>03</strong>

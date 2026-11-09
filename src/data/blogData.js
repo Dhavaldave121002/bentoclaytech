@@ -26,11 +26,14 @@ Salt Gel attapulgite utilizes needle-like magnesium aluminium silicate (palygors
 3. **Geothermal & Hot Boreholes:** High-temperature wells where inorganic lattice gelling remains stable.
 4. **Water Well & Civil Slurries:** Coastal borehole and brackish groundwater drilling programmes.
 
+### Comparing Salt Gel vs API 13A Section 12 Requirements
+Both Salt Gel and [API 13A Section 12 attapulgite powder](/products/api-13a-section-12-attapulgite-powder) share the same non-swelling palygorskite mineralogy, while Salt Gel tightens target viscosity from 30 cps to 35 cps minimum and halves maximum screen residue to 4.0% for high-salinity drilling programmes.
+
 ### Published Salt Gel Parameters & RFQ
 - **600 rpm Viscosity Reading:** Min 35 cps
 - **Wet Sieve Residue (> 75 μm / 200 Mesh):** Max 4.0%
 - **Moisture / Free Swell:** Max 8.0% / Min 14 ml
-- **Packaging & Ports:** 25 kg HDPE bags with PE inner liner or 1 MT bulk bags on request; export shipments via Mundra, Pipavav and Nhava Sheva ports on request. You can review the [Salt Gel product page](/products/salt-gel-attapulgite-powder) or [request a commercial quotation](#blog-rfq) below.`
+- **Packaging & Ports:** 25 kg HDPE bags with PE inner liner or 1 metric ton (MT) bulk bags on request; export shipments via Mundra, Pipavav and Nhava Sheva ports on request. You can review the [Salt Gel product page](/products/salt-gel-attapulgite-powder) or [request a commercial quotation](#blog-rfq) below.`
   },
   {
     slug: "api-spec-13a-section-12-attapulgite-standards",
@@ -51,13 +54,16 @@ Composite samples representing at most one day of production are evaluated in ou
 - **Moisture Control:** API 13A specifies max 16.0% while our published data sheet states max 10.0%; lot moisture values are reported cleanly on the batch Certificate of Analysis (COA).
 - **Daily Composite Sampling:** Every shipment batch can be accompanied by lot COA documentation upon order confirmation.
 
+### What API Specification 13A Covers for Salt-Contaminated Drilling Muds
+In rotary drilling engineering, API Specification 13A establishes standardized physical acceptance limits for mineral viscosifiers and weighting agents used in wellbore fluids. Whereas Section 9 specifies bentonite for freshwater muds — which flocculates once dissolved chlorides surpass electrolyte thresholds — Section 12 defines drilling-grade attapulgite for brackish, seawater and saturated brine formations. Testing under API RP 13B-1 evaluates suspension build in saturated sodium chloride brine using a 600 rpm Fann Model 35 viscometer reading (minimum 30 cps) alongside wet sieve residue control above 75 μm (maximum 8.0%). Meeting these parameters verifies that the needle-like fibres disperse rapidly through a mud hopper to lift drill cuttings safely. Compare technical limits on our [API 13A Section 12 attapulgite powder](/products/api-13a-section-12-attapulgite-powder) grade page or [submit an export enquiry](/contact#rfq).
+
 ### Practical Role in Saline & Offshore Drilling
 - **Saltwater Suspension:** Needle-like fibre entanglement maintains cutting carrying capacity in brines where swelling sodium bentonite flocculates.
 - **Rapid Gel Recovery:** Builds suspension gel when mud pumps pause so drill cuttings stay suspended rather than settling around the bottom-hole assembly.
 - **Fluid Compatibility:** Formulates cleanly alongside fluid-loss additives, barite weighting material and salts across [oilfield and civil drilling applications](/applications). For higher viscosity limits (min 35 cps), see our [Salt Gel Attapulgite Powder](/products/salt-gel-attapulgite-powder).
 
 ### Packing & Port Logistics
-Standard supply includes 25 kg HDPE bags with inner PE liners or 1 MT bulk bags, with ISPM-15 export pallets where required. Export shipments from Mundra, Pipavav and Nhava Sheva ports are arranged on request. [Request an API 13A batch quotation](#blog-rfq) or download the open PDS on the product page.`
+Standard supply includes 25 kg HDPE bags with inner PE liners or 1 metric ton (MT) bulk bags, with ISPM-15 export pallets where required. Export shipments from Mundra, Pipavav and Nhava Sheva ports are arranged on request. [Request an API 13A batch quotation](#blog-rfq) or download the open PDS on the product page.`
   },
   {
     slug: "premium-325-mesh-paint-thixotrope-guide",
@@ -76,6 +82,9 @@ Standard supply includes 25 kg HDPE bags with inner PE liners or 1 MT bulk bags,
 - **Brookfield Viscosity (1200–1600 cP):** Measured at 7% concentration in water at 50 rpm per the published Premium 325 data sheet, delivering predictable shear-thinning viscosity.
 - **Anti-Settling & Syneresis Control:** Forms an open three-dimensional gel network at rest that minimizes pigment hard-settling and top-layer liquid separation in storage cans.
 - **Inorganic Microbial Stability:** Unlike organic cellulosic thickeners (HEC, HPMC), inorganic magnesium aluminium silicate is not broken down by bacterial or fungal enzymes.
+
+### Evaluating Attapulgite Thickeners in Adhesives, Sealants and Waterproofing Coatings
+Formulators developing structural adhesives, acrylic joint sealants and heavy-bodied exterior coatings rely on inorganic thixotropes that maintain high viscosity at rest while yielding smoothly during trowel extrusion or spray atomization. With 325 mesh classification below 44 μm, 1200–1600 cP Brookfield viscosity and 100 ml/100 g oil absorption on the published PDS, ultrafine attapulgite particles weave into an open crystal scaffold that inhibits settling of heavy calcium carbonate, barytes and titanium dioxide fillers in storage cans. Paint and mastic developers evaluating elastomeric sealants or waterproofing coating bases test attapulgite alongside primary polymers to control sag on vertical substrates (formulators should verify optimal dosage and binder compatibility through laboratory panel testing). Inspect complete specs on [Premium 325 mesh attapulgite powder](/products/premium-325-attapulgite-powder) or [request formulation test samples](#blog-rfq).
 
 ### Typical Coatings & Construction End Uses
 1. **Waterborne Emulsion Paints:** Architectural interior and exterior latex paints requiring sag control and reduced roller splatter.
@@ -129,6 +138,9 @@ Manufactured at our [Kardej, Bhavnagar works](/about) with 200 mesh wet sizing (
 - **Non-Swelling Sorptive Structure:** Unlike swelling bentonite, natural attapulgite retains micropore absorption channels for pesticides, herbicides and fungicides while keeping blended wettable powders flowable.
 - **Fertilizer Conditioning & Feed Binding:** Useful as an inert anti-caking dust coating on granular fertilizers and as a pelleting and mycotoxin-binding mineral carrier in [agricultural and feed applications](/applications).
 
+### How Attapulgite Acts as a Fertilizer Anti-Caking and Binding Agent
+Granular fertilizers such as urea-NPK blends and water-soluble micronutrient formulations absorb ambient humidity during monsoon storage and maritime container transit, forming hard crystal bridges between prills that block applicators. Dust-coating or granulating with 200 mesh natural attapulgite creates an inert physical barrier around each fertilizer prill while wicking surface moisture film into internal capillary micropores. Because our natural powder reports a near-neutral pH of 7.6 and consists of unmodified hydrated magnesium aluminium silicate, it stabilizes physical handling without chemically decomposing active nutrients or active pesticides. In extruded animal feed rations, the same needle-crystal cohesion lubricates pellet dies and reinforces dry pellet durability. Explore full laboratory metrics on [Natural Attapulgite Powder](/products/attapulgite-natural-powder) or [request a bulk carrier quotation](#blog-rfq).
+
 ### Published Physical & Chemical Assay
 Reported parameters on the published Natural Powder data sheet include moisture 10.4% (8–12% spec), specific gravity 2.39, SiO2 40.2%, MgO 8.42% and Al2O3 6.2%. Review full table values on the [Natural Attapulgite Powder page](/products/attapulgite-natural-powder) or [submit a sample and pricing enquiry](#blog-rfq).`
   },
@@ -164,6 +176,9 @@ Available in standard 25 kg HDPE PE-lined bags, with 20 kg bags or 1000 kg bulk 
     imageAlt: "Attapulgite powder beside processing conveyors and storage silos",
     content: `Operating from Kardej, Bhavnagar in Gujarat, [Bentoclay Tech](/about) processes [attapulgite (palygorskite) mineral grades](/products) tailored to drilling fluids, architectural paints, foundries, agrochemicals and industrial absorbents.
 
+### Attapulgite (Palygorskite): Composition, Structure, Properties and Processing
+Chemically classified as hydrated magnesium aluminium phyllosilicate ((Mg, Al)₅Si₈O₂₂(OH)₄, CAS 12174-11-7), attapulgite possesses an inverted tetrahedral chain structure that produces elongated lath crystals containing nanometre-scale zeolitic channels. Controlled attapulgite processing preserves those hollow crystal pores and needle aspect ratios while removing excess quarry water: thermal profiles must lower moisture accurately (6–8% for micronised coatings vs max 8.0% for high-viscosity Salt Gel) without over-calcining active dispersion sites, followed by precision impact milling and air classification to hit target 200 mesh or sub-44 μm 325 mesh cuts. Every grade from [API 13A Section 12 attapulgite powder](/products/api-13a-section-12-attapulgite-powder) to [Premium 325 mesh powder](/products/premium-325-attapulgite-powder) undergoes wet sieve and viscometer checks before bulk bagging. For tonnage pricing in metric tons (MT), [contact our Kardej processing plant](/contact#rfq).
+
 ### Core Processing & Laboratory Workflow
 1. **Raw Mineral Selection & Sorting:** Incoming attapulgite lumps are sorted by mineral shade (off-white vs cream/tan fractions) and batch characteristics prior to drying.
 2. **Controlled Rotary Drying:** Moisture reduction targets grade limits (from 6–8% for micronised coatings powder and max 8.0% for Salt Gel down to 5.6% reported for natural granules) without destroying needle-crystal structure.
@@ -189,7 +204,7 @@ Browse all [six attapulgite grades](/products) or [request technical documentati
 - **Sieve Cuts & Particle Sizing:** Classifier settings support coarse 100 mesh carriers, 200 mesh powders (such as [Natural Powder](/products/attapulgite-natural-powder) and [Flux Fine-200](/products/flux-fine-200-attapulgite-powder)), micronised 325 mesh coatings powder ([Premium 325](/products/premium-325-attapulgite-powder)) and screened 1–5 mm granules.
 - **Moisture Control Ranges:** Natural drying targets for aqueous dispersion grades or tighter moisture drying for moisture-sensitive sealants and solvent systems.
 - **Mineral Tone Sorting & Blending:** Raw material selection from off-white fractions for coatings or cream/tan tones for drilling fluids and metallurgical fluxes, matched against buyer target brightness where feasible.
-- **Packaging & Logistics Options:** Standard 25 kg HDPE bags with inner PE liners, with 50 kg bags, 1 MT FIBC jumbo sacks or ISPM-15 pallets arranged on order. Export shipments via Mundra, Pipavav and Nhava Sheva ports on request.
+- **Packaging & Logistics Options:** Standard 25 kg HDPE bags with inner PE liners, with 50 kg bags, 1 metric ton (MT) FIBC jumbo sacks or ISPM-15 pallets arranged on order. Export shipments via Mundra, Pipavav and Nhava Sheva ports on request.
 
 Explore our [API 13A Section 12](/products/api-13a-section-12-attapulgite-powder) and [Salt Gel](/products/salt-gel-attapulgite-powder) specifications, or submit custom parameters directly in the [RFQ form below](#blog-rfq).`
   }

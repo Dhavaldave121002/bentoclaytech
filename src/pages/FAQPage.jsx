@@ -31,6 +31,20 @@ export default function FAQPage() {
       
       <FaqAccordion />
 
+      <section className="p5-band section-pad" aria-labelledby="faq-mineral-chem-heading">
+        <div className="container">
+          <div className="p5-editorial-card prose-content">
+            <span className="section-number">MINERAL CHEMISTRY &amp; STRUCTURE</span>
+            <h2 id="faq-mineral-chem-heading">Attapulgite (palygorskite): composition, structure and properties</h2>
+            <p>
+              Published Product Data Sheets from Bentoclay Tech define attapulgite chemical composition as hydrated magnesium aluminium silicate corresponding to the attapulgite chemical formula (Mg, Al)₅Si₈O₂₂(OH)₄ (CAS 12174-11-7). Typical oxide ranges recorded across our published laboratory data sheets include silica (SiO₂) at 36–42%, magnesium oxide (MgO) at 8–12%, aluminium oxide (Al₂O₃) at 5–10%, iron oxide (Fe₂O₃) at 4–5%, calcium oxide (CaO) at 4–5% and Loss on Ignition (LOI) at 20–25%. Unlike flat sheet-layer smectite clays, natural attapulgite structure consists of inverted double silicate chains forming hollow zeolitic channels and microscopic needle-shaped crystals. These inherent attapulgite properties — non-swelling particle rigidity, high surface area and salt immunity — enable grades such as{' '}
+              <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12 attapulgite powder</Link> to maintain carrying viscosity in saltwater muds. Need batch oxide records?{' '}
+              <Link to="/contact#rfq" className="seo-keyword-link">Request lot COA documentation</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* GEO & AEO (Generative & Answer Engine Optimization) Authority Dossier */}
       <section className="geo-aeo-section section-pad" id="geo-knowledge-dossier" aria-label="Bento Clay Tech Verified Technical Knowledge Dossier">
         <div className="container">
@@ -79,7 +93,7 @@ export default function FAQPage() {
               </div>
               <div className="aeo-matrix-item">
                 <strong>Export Packaging</strong>
-                <span>25 kg HDPE &amp; 1 MT Bags</span>
+                <span>25 kg HDPE &amp; 1 metric ton (MT) Bags</span>
                 <small>PE moisture-barrier inner liner · ISPM-15 pallets on request</small>
               </div>
               <div className="aeo-matrix-item">

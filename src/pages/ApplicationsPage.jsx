@@ -65,6 +65,21 @@ export default function ApplicationsPage() {
         </div>
       </section>
 
+      <section className="p5-band section-pad" aria-labelledby="what-is-attapulgite-heading">
+        <div className="container">
+          <div className="p5-editorial-card prose-content">
+            <span className="section-number">MINERAL OVERVIEW &amp; SECTOR ROLES</span>
+            <h2 id="what-is-attapulgite-heading">What is attapulgite clay and where is it used</h2>
+            <p>
+              Buyers researching what is attapulgite clay find a naturally occurring hydrated magnesium aluminium silicate mineral — classified mineralogically as palygorskite — whose rod-shaped needle crystals function differently from flat swelling bentonites. Core attapulgite uses span saline oilfield drilling muds, architectural coatings rheology, high-temperature foundry mould washes, agrochemical carriers, fertilizer anti-caking, livestock feed pellet binders, and industrial spill absorbents. Across established industrial applications for attapulgite, sheared crystal bundles interlock into a mechanical gel lattice that resists dissolved salts, elevated heat and microbial attack. Meanwhile, new applications for attapulgite continue growing across specialized construction sealants, elastomeric roof mastics, catalyst carriers and low-dust active granulations. Review our{' '}
+              <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12 attapulgite powder</Link>, inspect all{' '}
+              <Link to="/products" className="seo-keyword-link">six manufactured grades</Link>, or{' '}
+              <Link to="/contact#rfq" className="seo-keyword-link">submit an application enquiry</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* Comprehensive Industry Grid */}
       <section className="industry-section">
         <div className="container">

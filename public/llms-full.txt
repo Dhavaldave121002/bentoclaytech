@@ -35,7 +35,7 @@
   - Free swell: Min 14 ml
 - Specification Note: Values match the published Bentoclay Tech Salt Gel technical specification. Tested on composite production samples; lot-wise Certificate of Analysis (COA) issued on order.
 - Applications: Saltwater, seawater and saturated brine oil well drilling muds; Coastal and offshore workover and completion fluids; Water well and civil diaphragm-wall slurry drilling in brackish water; Geothermal and high-temperature well drilling; High-viscosity petrochemical and construction chemical suspensions; Binder for powder granulation and industrial detergents
-- Packaging: 25 kg HDPE bags with inner PE moisture liner; 1 MT jumbo bags on request; ISPM-15 palletization available for container loads.
+- Packaging: 25 kg HDPE bags with inner PE moisture liner; 1 metric ton (MT) jumbo bags on request; ISPM-15 palletization available for container loads.
 - MOQ & Lead Time: Confirmed per destination and bag format during quotation (both export containers and domestic full-truckload enquiries accepted). Lead time: Confirmed upon order scheduling from Kardej, Bhavnagar plant.
 - Ports & Incoterms: Mundra, Pipavav and Nhava Sheva ports on request for export dispatches. Terms: EXW Bhavnagar, FOB, CIF and CFR terms agreed per order.
 
@@ -51,7 +51,7 @@
   - Moisture: Confirmed per batch COA
 - Specification Note: Manufactured to meet API Specification 13A, Section 12 physical requirements and tested per API RP 13B-1 on daily composite production samples. Moisture limit (10% vs 16% specification window) is confirmed with lot COA during quotation.
 - Applications: Saltwater-based oil and gas well drilling muds; Water well and directional drilling in saline strata; Brine workover fluids and cementing spacer slurries; High-viscosity civil foundation and piling slurries
-- Packaging: 25 kg HDPE bags with inner liner; 1 MT jumbo bags on request; ISPM-15 heat-treated pallets for containerized export.
+- Packaging: 25 kg HDPE bags with inner liner; 1 metric ton (MT) jumbo bags on request; ISPM-15 heat-treated pallets for containerized export.
 - MOQ & Lead Time: Confirmed per grade, packing and destination via RFQ (containerized FCL and domestic full-truckload enquiries accepted). Lead time: Confirmed on order scheduling at Kardej, Bhavnagar plant.
 - Ports & Incoterms: Export shipments from Mundra, Pipavav and Nhava Sheva ports on request. Terms: EXW Bhavnagar, FOB, CIF and CFR commercial terms quoted on request.
 
@@ -76,7 +76,7 @@
   - LOI: 20–25% (PDS reported: 24.2%)
 - Specification Note: Requirements and reported chemical/physical values reproduce the published Natural Attapulgite Powder PDS alongside the 200 mesh (75 μm) fineness specification.
 - Applications: Agrochemical wettable powder (WP) carriers; Fertilizer anti-caking and granule conditioning; Animal feed pellet binders and mineral carriers; Industrial floor absorbents and sweeping compounds; Drilling and civil slurry base formulations
-- Packaging: 25 kg HDPE bags with inner liner; 1 MT bulk bags arranged on commercial request.
+- Packaging: 25 kg HDPE bags with inner liner; 1 metric ton (MT) bulk bags arranged on commercial request.
 - MOQ & Lead Time: Confirmed per grade, packing and destination via RFQ (export container and domestic truckload enquiries accepted). Lead time: Confirmed on order confirmation at Kardej, Bhavnagar facility.
 - Ports & Incoterms: Export shipments from Mundra, Pipavav and Nhava Sheva ports on request. Terms: EXW Bhavnagar, FOB, CIF and CFR commercial terms quoted on enquiry.
 
@@ -103,7 +103,7 @@
   - LOI: 20–25%
 - Specification Note: Physical/chemical values from the published Flux Fine-200 Product Data Sheet and Section 5 owner specifications.
 - Applications: Foundry mould and core wash slurry suspension; Continuous casting flux and refractory wash blends; Sand casting inorganic binder systems; Abrasive slurry and metal-drawing lubricant suspension; Construction chemicals and fertilizer formulations
-- Packaging: 25 kg HDPE bags with inner liner; 1 MT bulk bags arranged on request.
+- Packaging: 25 kg HDPE bags with inner liner; 1 metric ton (MT) bulk bags arranged on request.
 - MOQ & Lead Time: Confirmed per foundry requirement and delivery location during quotation. Lead time: Confirmed upon scheduling from Kardej, Bhavnagar plant.
 - Ports & Incoterms: Export shipments from Mundra, Pipavav and Nhava Sheva ports on request. Terms: EXW Bhavnagar, FOB, CIF and CFR commercial terms agreed per order.
 
@@ -131,7 +131,7 @@
   - LOI: 20–25%
 - Specification Note: Requirements are reproduced directly from the published Premium 325 Product Data Sheet.
 - Applications: Architectural emulsion and industrial protective paints; Anti-sag textured coatings and elastomeric roof mastics; Structural adhesives and joint sealants; Drywall tape joint compounds and liquid suspensions; Ceramics, construction chemicals and detergent formulations
-- Packaging: 25 kg HDPE bags with inner moisture liner; 1 MT jumbo bags and export pallets available on request.
+- Packaging: 25 kg HDPE bags with inner moisture liner; 1 metric ton (MT) jumbo bags and export pallets available on request.
 - MOQ & Lead Time: Confirmed per formulation order and destination port or city via RFQ. Lead time: Confirmed on order scheduling from Kardej, Bhavnagar plant.
 - Ports & Incoterms: Export dispatches via Mundra, Pipavav and Nhava Sheva ports on request. Terms: EXW Bhavnagar, FOB, CIF and CFR commercial terms quoted on request.
 
@@ -182,7 +182,7 @@
 - Q5: How is API Specification 13A Section 12 tested on production lots?
   A: Production lots are manufactured to meet API Specification 13A Section 12 physical requirements and tested in-house per API RP 13B-1 on composite daily production samples. Describing a grade as meeting specification does not imply an API Monogram license. Fann 35 Rheometer Reading: Dial reading at 600 rpm tested in saline suspension against the minimum 30 cps requirement.; Wet Screen Residue: Material retained on > 75 μm (200 mesh) wet sieve tested against the maximum 8.0% requirement.; Moisture Window (F7 Note): Site specification notes max 16.0% while the printed PDS lists max 10.0%; batch moisture is confirmed on the lot COA.; Composite Daily Sampling: Tested on daily production composite samples, with lot-wise COA prepared for orders.
 - Q6: What packaging and containerization options are available?
-  A: Standard supply uses heavy-duty moisture-barrier bags suited for domestic truckload transport and maritime container shipping on request: 25 kg / 50 kg HDPE Bags: Woven HDPE bags fitted with an inner polyethylene (PE) moisture-barrier liner.; 1,000 kg (1 MT) Bulk Bags: FIBC jumbo sacks with lifting loops arranged per buyer handling setup.; ISPM-15 Pallets: Heat-treated ISPM-15 export pallets with stretch-wrap available on request.; Container Loading: Standard 20ft FCL containers load approximately 20 to 22 MT depending on packing format and port limits.
+  A: Standard supply uses heavy-duty moisture-barrier bags suited for domestic truckload transport and maritime container shipping on request: 25 kg / 50 kg HDPE Bags: Woven HDPE bags fitted with an inner polyethylene (PE) moisture-barrier liner.; 1 metric ton (MT) (1,000 kg) Bulk Bags: FIBC jumbo sacks with lifting loops arranged per buyer handling setup.; ISPM-15 Pallets: Heat-treated ISPM-15 export pallets with stretch-wrap available on request.; Container Loading: Standard 20ft FCL containers load approximately 20 to 22 MT depending on packing format and port limits.
 - Q7: Which export ports and Incoterms does Bentoclay Tech support?
   A: From our Kardej, Bhavnagar processing works in Gujarat, domestic orders move by truckload and export shipments are arranged from Mundra, Pipavav and Nhava Sheva ports on request. Export Gateway Ports: Export containers dispatched via Mundra, Pipavav and Nhava Sheva ports on request.; Lead Time & Scheduling: Dispatch schedules depend on grade, bag format and order quantity, and are confirmed upon quotation.; Commercial Incoterms: EXW Bhavnagar, FOB, CIF and CFR terms agreed per order.
 - Q8: How does Premium 325 mesh attapulgite perform in paints and coatings?

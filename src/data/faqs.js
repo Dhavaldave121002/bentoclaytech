@@ -74,7 +74,7 @@ export const faqs = [
     summary: 'Standard supply uses heavy-duty moisture-barrier bags suited for domestic truckload transport and maritime container shipping on request:',
     points: [
       { title: '25 kg / 50 kg HDPE Bags', desc: 'Woven HDPE bags fitted with an inner polyethylene (PE) moisture-barrier liner.' },
-      { title: '1,000 kg (1 MT) Bulk Bags', desc: 'FIBC jumbo sacks with lifting loops arranged per buyer handling setup.' },
+      { title: '1 metric ton (MT) (1,000 kg) Bulk Bags', desc: 'FIBC jumbo sacks with lifting loops arranged per buyer handling setup.' },
       { title: 'ISPM-15 Pallets', desc: 'Heat-treated ISPM-15 export pallets with stretch-wrap available on request.' },
       { title: 'Container Loading', desc: 'Standard 20ft FCL containers load approximately 20 to 22 MT depending on packing format and port limits.' }
     ],

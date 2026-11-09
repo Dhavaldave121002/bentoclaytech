@@ -71,7 +71,7 @@ export default function TermsConditionsPage() {
 
           <h3 style={{ marginTop: '36px' }}>4. Export Packaging, Palletization & Containerization</h3>
           <p style={{ marginBottom: '16px' }}>
-            Standard packaging consists of 25 kg woven HDPE bags with inner polyethylene (PE) moisture-barrier liners, or 1 MT bulk bags as confirmed on quotation.
+            Standard packaging consists of 25 kg woven HDPE bags with inner polyethylene (PE) moisture-barrier liners, or 1 metric ton (MT) bulk bags as confirmed on quotation.
           </p>
           <ul style={{ paddingLeft: '20px', marginBottom: '24px', color: 'var(--muted)' }}>
             <li><strong>ISPM-15 Pallets:</strong> Heat-treated ISPM-15 palletization with stretch film and corner protection is arranged where specified in the sales contract.</li>

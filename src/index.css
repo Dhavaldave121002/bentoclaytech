@@ -11914,6 +11914,57 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
   justify-content: center;
 }
 
+/* Editorial Prompt 2 technical sections (clean justified prose card matching site palette) */
+.p5-band {
+  padding-top: 32px;
+  padding-bottom: 36px;
+}
+
+.p5-editorial-card {
+  background: #fdfbf7;
+  border: 1px solid #e4d3bf;
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: 0 6px 20px rgba(71, 43, 28, 0.05);
+}
+
+.p5-editorial-card .section-number {
+  margin-bottom: 8px;
+}
+
+.p5-editorial-card h2 {
+  font-size: clamp(22px, 2.5vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+.p5-editorial-card p {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.tech-technical-block {
+  margin-top: 28px;
+}
+
+.tech-technical-block h3,
+.tech-technical-block h2 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.tech-technical-block .p5-editorial-card p + p {
+  margin-top: 12px;
+}
+
 @media (max-width: 960px) {
   .product-trust-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

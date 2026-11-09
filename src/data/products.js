@@ -24,6 +24,21 @@ export const products = [
       'Salt gel attapulgite is a hydrous magnesium aluminium silicate with needle-like crystals that form a random mechanical suspension network in fresh water, seawater and heavy brines. Unlike sodium bentonite (covered under API 13A Section 9), attapulgite does not rely on osmotic platelet swelling and maintains carrying capacity in high-electrolyte mud systems.',
       'Compared against standard API 13A Section 12 attapulgite, Salt Gel is processed to tighter screen-residue (max 4.0% above 75 μm) and higher dial reading (min 35 cps at 600 rpm) requirements for offshore, coastal and deep salt-formation drilling.'
     ],
+    technicalSections: [
+      {
+        id: 'salt-gel-api-13a-comparison',
+        heading: 'Comparing Salt Gel and API 13A Section 12 drilling grades',
+        paragraphs: [
+          [
+            'Both Salt Gel and our ',
+            { label: 'API 13A Section 12 attapulgite powder', to: '/products/api-13a-section-12-attapulgite-powder' },
+            ' thicken freshwater, seawater and saturated brine muds through needle-crystal mechanical suspension where swelling bentonite flocculates. Specify Salt Gel when well programmes require a higher 35 cps minimum dial reading at 600 rpm and finer 4.0% maximum screen residue above 75 μm; select API 13A Section 12 when tender specifications call for standard 30 cps / 8.0% API RP 13B-1 tolerances. Orders are packed in 25 kg HDPE bags or 1 metric ton (MT) jumbo bags and quoted via our ',
+            { label: 'commercial RFQ desk', to: '/contact#rfq' },
+            '.'
+          ]
+        ]
+      }
+    ],
     specs: [
       { parameter: 'Suspension properties — 600 rpm reading', requirement: 'Min 35 cps', result: null },
       { parameter: 'Wet screen residue > 75 μm (200 mesh)', requirement: 'Max 4.0%', result: null },
@@ -46,9 +61,9 @@ export const products = [
       'Petrochemical',
       'Construction Chemicals'
     ],
-    packing: '25 kg HDPE bags with inner PE liner; 1 MT jumbo bags and ISPM-15 export pallets on request.',
+    packing: '25 kg HDPE bags with inner PE liner; 1 metric ton (MT) jumbo bags and ISPM-15 export pallets on request.',
     packagingDetails: {
-      packing: '25 kg HDPE bags with inner PE moisture liner; 1 MT jumbo bags on request; ISPM-15 palletization available for container loads.',
+      packing: '25 kg HDPE bags with inner PE moisture liner; 1 metric ton (MT) jumbo bags on request; ISPM-15 palletization available for container loads.',
       moq: 'Confirmed per destination and bag format during quotation (both export containers and domestic full-truckload enquiries accepted).',
       leadTime: 'Confirmed upon order scheduling from Kardej, Bhavnagar plant.',
       ports: 'Mundra, Pipavav and Nhava Sheva ports on request for export dispatches.',
@@ -93,6 +108,7 @@ export const products = [
     id: 'api-13a',
     slug: 'api-13a-section-12-attapulgite-powder',
     h1: 'API 13A Section 12 Attapulgite Powder',
+    specsHeading: 'API Specification 13A Section 12 Physical Specifications',
     name: 'Attapulgite Powder API-13A Section 12 Grade',
     shortName: 'API-13A Sec 12',
     eyebrow: 'API 13 Sec-12 / API 13A Section 12 Drilling Clay',
@@ -102,7 +118,7 @@ export const products = [
     categories: ['drilling'],
     image: '/assets/product-images/Attapulgite Powder API-13A Section 12 Grade.webp',
     desc: 'Attapulgite API 13A drilling grade manufactured to meet API Specification 13A Section 12 physical requirements for saline drilling muds.',
-    tagline: 'Drilling-grade attapulgite (also referenced as API 13 Sec-12) manufactured to meet API Specification 13A Section 12 physical limits for saline mud systems.',
+    tagline: 'Drilling-grade API 13A Section 12 attapulgite (also referenced as API 13 A or API Specification 13A Section 12) manufactured to meet physical viscosity and residue limits for saline mud systems.',
     specChips: [
       { label: 'Fann 35 @ 600 rpm', value: 'Min 30 cps' },
       { label: 'Residue > 75 μm', value: 'Max 8.0%' },
@@ -112,6 +128,23 @@ export const products = [
     overview: [
       'API 13A Section 12 covers drilling-grade attapulgite for saltwater-based muds, whereas Section 9 covers sodium bentonite. Attapulgite builds suspension viscosity by needle-like fibre entanglement and is not collapsed by dissolved salt the way swelling bentonite is.',
       'Each production lot is controlled on Fann 35 rheology and wet screen residue on a composite sample representing no more than one day of production. Associated accessory minerals naturally include quartz, feldspar and calcite. Describing this product as manufactured to meet API 13A Section 12 physical requirements does not imply an API Monogram license.'
+    ],
+    technicalSections: [
+      {
+        id: 'attapulgite-vs-bentonite-api13a',
+        heading: 'Attapulgite vs bentonite in salt-contaminated drilling fluids (API 13A)',
+        paragraphs: [
+          [
+            'Comparing attapulgite vs bentonite clarifies why mud engineers specify API 13A Section 12 attapulgite (commonly queried as API 13 A or API Specification 13A Section 12) whenever boreholes penetrate saltwater aquifers, coastal strata or evaporite zones. Sodium bentonite covered under Section 9 relies on electrostatic platelet swelling and flocculates when electrolytes enter the fluid. In attapulgite salt-contaminated drilling programmes, an attapulgite clay drilling mud maintains carrying viscosity because rigid palygorskite needles disperse mechanically into a brush-heap lattice unaffected by dissolved salts. To match the API 13A specification for drilling materials, production batches target min 30 cps at 600 rpm (Fann 35) and max 8.0% wet residue > 75 μm per API RP 13B-1. For tighter 35 cps viscosity, see our ',
+            { label: 'Salt Gel attapulgite powder', to: '/products/salt-gel-attapulgite-powder' },
+            ', submit tonnage in metric tons (MT) in the ',
+            { label: 'RFQ form below', to: '#product-rfq' },
+            ', or ',
+            { label: 'contact our export desk', to: '/contact#rfq' },
+            '.'
+          ]
+        ]
+      }
     ],
     specs: [
       { parameter: 'Viscometer reading at 600 rpm (Fann 35)', requirement: 'Min 30 cps', result: null },
@@ -131,9 +164,9 @@ export const products = [
       'Petrochemical',
       'Geothermal Drilling'
     ],
-    packing: '25 kg HDPE bags with inner liner; 1 MT jumbo bags on request; ISPM-15 pallets where required.',
+    packing: '25 kg HDPE bags with inner liner; 1 metric ton (MT) jumbo bags on request; ISPM-15 pallets where required.',
     packagingDetails: {
-      packing: '25 kg HDPE bags with inner liner; 1 MT jumbo bags on request; ISPM-15 heat-treated pallets for containerized export.',
+      packing: '25 kg HDPE bags with inner liner; 1 metric ton (MT) jumbo bags on request; ISPM-15 heat-treated pallets for containerized export.',
       moq: 'Confirmed per grade, packing and destination via RFQ (containerized FCL and domestic full-truckload enquiries accepted).',
       leadTime: 'Confirmed on order scheduling at Kardej, Bhavnagar plant.',
       ports: 'Export shipments from Mundra, Pipavav and Nhava Sheva ports on request.',
@@ -202,6 +235,21 @@ export const products = [
       'Produced by controlled drying and classification to 200 mesh (75 μm), Natural Attapulgite Powder retains natural internal micro-channels and needle-like particle morphology without synthetic surface modifiers.',
       'Its chemical compatibility and non-swelling behaviour support dry formulation flow, liquid active absorption, pellet binding and anti-caking barriers across agricultural and chemical processing.'
     ],
+    technicalSections: [
+      {
+        id: 'fertilizer-anticaking-binding',
+        heading: 'Attapulgite as fertilizer anti-caking and binding agent',
+        paragraphs: [
+          [
+            'Fertilizer plants and agrochemical blenders use an inorganic attapulgite binding agent for fertilizer conditioning and granulation when hygroscopic NPK prills, urea-phosphate blends or micronutrient mixes lump in humid storage. Recording a near-neutral reported pH of 7.6 (6.5–8.5 spec) and fine 200 mesh classification (minimum 95% passing 75 μm), Natural Attapulgite Powder coats fertilizer grains evenly without triggering acid-base reactions or premature nitrogen volatilization. Its non-swelling, microporous palygorskite needles simultaneously absorb trace surface moisture and excess liquid phases while improving hopper flowability across prilling drums and bagging lines. Feed formulators also apply this grade as a mineral pellet binder. Compare screened ',
+            { label: '1–5 mm Natural Attapulgite Granules', to: '/products/attapulgite-natural-granules-1-5mm' },
+            ' or ',
+            { label: 'request bulk tonnage pricing', to: '/contact#rfq' },
+            '.'
+          ]
+        ]
+      }
+    ],
     specs: [
       { parameter: 'Particle fineness — 200 mesh (75 μm)', requirement: 'Min 95% passing', result: null },
       { parameter: 'Moisture', requirement: '8–12%', result: '10.4%' },
@@ -230,9 +278,9 @@ export const products = [
       'Fertilizers',
       'Industrial Absorbents'
     ],
-    packing: '25 kg HDPE bags with inner PE liner; 1 MT jumbo bulk bags on request.',
+    packing: '25 kg HDPE bags with inner PE liner; 1 metric ton (MT) jumbo bulk bags on request.',
     packagingDetails: {
-      packing: '25 kg HDPE bags with inner liner; 1 MT bulk bags arranged on commercial request.',
+      packing: '25 kg HDPE bags with inner liner; 1 metric ton (MT) bulk bags arranged on commercial request.',
       moq: 'Confirmed per grade, packing and destination via RFQ (export container and domestic truckload enquiries accepted).',
       leadTime: 'Confirmed on order confirmation at Kardej, Bhavnagar facility.',
       ports: 'Export shipments from Mundra, Pipavav and Nhava Sheva ports on request.',
@@ -327,9 +375,9 @@ export const products = [
       'Abrasives & Polishes',
       'Construction Chemicals'
     ],
-    packing: '25 kg HDPE bags with inner PE liner; 1 MT jumbo bags on request.',
+    packing: '25 kg HDPE bags with inner PE liner; 1 metric ton (MT) jumbo bags on request.',
     packagingDetails: {
-      packing: '25 kg HDPE bags with inner liner; 1 MT bulk bags arranged on request.',
+      packing: '25 kg HDPE bags with inner liner; 1 metric ton (MT) bulk bags arranged on request.',
       moq: 'Confirmed per foundry requirement and delivery location during quotation.',
       leadTime: 'Confirmed upon scheduling from Kardej, Bhavnagar plant.',
       ports: 'Export shipments from Mundra, Pipavav and Nhava Sheva ports on request.',
@@ -394,6 +442,21 @@ export const products = [
       'Fine needle-like attapulgite particles disperse into an inorganic gel network that resists pigment settling in can storage while shearing smoothly under brush, roller or spray application and recovering viscosity immediately afterward.',
       'Unlike organic cellulosic thickeners, inorganic attapulgite is not degraded by enzymatic or microbial attack, supporting consistent shelf stability across emulsion paints, textured coatings, tape joint compounds and sealants.'
     ],
+    technicalSections: [
+      {
+        id: 'adhesives-sealants-coatings-thickener',
+        heading: 'Attapulgite as a thickener in adhesives, sealants and coating systems',
+        paragraphs: [
+          [
+            'Coatings chemists and mastic producers incorporate attapulgite based adhesives, industrial sealants and architectural coating systems when organic cellulosic thickeners experience syneresis, sagging or microbial enzyme thinning. Controlled below 44 μm (325 mesh wet 98.5% max) with 1200–1600 cP Brookfield viscosity (7% in water at 50 rpm) and 210 m²/g ±10% BET surface area per the published data sheet, Premium 325 establishes a shear-thinning needle-crystal network that thins under trowel, brush or spray shear and recovers yield stress rapidly at rest. Formulators developing elastomeric mastics and attapulgite waterproofing coating bases also evaluate its inorganic thixotropy for pigment and filler suspension (application-specific waterproofing formulation performance should be confirmed via lab trials). Compare our ',
+            { label: 'Flux Fine-200 foundry binder', to: '/products/flux-fine-200-attapulgite-powder' },
+            ' or ',
+            { label: 'request evaluation samples', to: '/contact#rfq' },
+            '.'
+          ]
+        ]
+      }
+    ],
     specs: [
       { parameter: 'Particle size — 325 mesh (wet, < 44 μm)', requirement: '98.5% max', result: null },
       { parameter: 'Brookfield viscosity (7% water & 50 rpm)', requirement: '1200–1600 cP', result: null },
@@ -425,9 +488,9 @@ export const products = [
       'Construction Chemicals',
       'Ceramics & Refractories'
     ],
-    packing: '25 kg HDPE bags with inner PE liner; 1 MT jumbo bags on request.',
+    packing: '25 kg HDPE bags with inner PE liner; 1 metric ton (MT) jumbo bags on request.',
     packagingDetails: {
-      packing: '25 kg HDPE bags with inner moisture liner; 1 MT jumbo bags and export pallets available on request.',
+      packing: '25 kg HDPE bags with inner moisture liner; 1 metric ton (MT) jumbo bags and export pallets available on request.',
       moq: 'Confirmed per formulation order and destination port or city via RFQ.',
       leadTime: 'Confirmed on order scheduling from Kardej, Bhavnagar plant.',
       ports: 'Export dispatches via Mundra, Pipavav and Nhava Sheva ports on request.',
@@ -491,6 +554,21 @@ export const products = [
     overview: [
       'Screened to a uniform 1.0 to 5.0 mm granular spectrum with tight control on fines and oversize (reported 2.6% against a 5% specification), attapulgite granules retain mechanical firmness even after absorbing liquids.',
       'Unlike swelling clays that collapse into slippery mud when wet, non-swelling magnesium aluminium silicate granules stay rigid on industrial workshop floors, in spill kits and in pet care trays.'
+    ],
+    technicalSections: [
+      {
+        id: 'granules-spill-pet-care-performance',
+        heading: 'Screened 1–5 mm attapulgite granules for industrial spill control and pet care',
+        paragraphs: [
+          [
+            'Unlike swelling sodium bentonite that softens into slippery mud once saturated, screened 1.0–5.0 mm attapulgite ball granules preserve structural hardness across factory maintenance bays, containment floors and pet litter trays. Laboratory PDS results record low free moisture (5.6% against a 5–10% specification), low under/oversize fines (2.6% vs 5% max) and neutral 7.6 pH. Because absorption acts through internal capillary micro-channels within rigid, fibrous magnesium aluminium silicate grains, industrial lubricants, coolants, fuels and aqueous spills wick directly inside the granule core without breaking down under forklift wheels or foot traffic. Agricultural formulators also deploy 1–5 mm fractions as granular pesticide and slow-release turf carriers. Compare our ',
+            { label: '200 mesh Natural Attapulgite Powder', to: '/products/attapulgite-natural-powder' },
+            ' or ',
+            { label: 'request bulk bag pricing', to: '/contact#rfq' },
+            '.'
+          ]
+        ]
+      }
     ],
     specs: [
       { parameter: 'Granule size range', requirement: '1.0–5.0 mm', result: 'Balls granules 1–5 mm' },
