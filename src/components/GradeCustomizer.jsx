@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { FORM_CONFIG, getDirectContactLinks } from '../config/formConfig';
 import { BRAND_NAME, getWhatsAppUrl, PHONE, TEL_URI } from '../data/site.config.js';
 import { COUNTRIES } from '../data/countries.js';
+import { trackWhatsAppClick } from '../utils/analytics';
 
 const GRADE_CUSTOMIZATION_CONFIGS = {
   'salt-gel': {
@@ -445,7 +446,9 @@ export default function GradeCustomizer({ product }) {
   };
 
   const handleWhatsApp = () => {
-    window.open(getWhatsAppUrl(getStructuredSpecText()), '_blank', 'noopener,noreferrer');
+    const waUrl = getWhatsAppUrl(getStructuredSpecText());
+    trackWhatsAppClick(product?.slug || product?.shortName || '', waUrl);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { COUNTRIES } from '../data/countries';
+import { trackEvent } from '../utils/analytics';
 import { getAttributionData } from '../utils/utm';
 import {
   buildWhatsAppSummaryUrl,
@@ -174,13 +175,11 @@ export default function RfqForm({
       const leadGrade = result.lead_grade || computeLeadGrade(formData);
       const pdsUrl = result.pdsUrl || PRODUCT_PDS_LINKS[formData.product] || PRODUCT_PDS_LINKS.Other;
 
-      if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', {
-          lead_grade: leadGrade,
-          product: formData.product,
-          country: formData.country
-        });
-      }
+      trackEvent('generate_lead', {
+        lead_grade: leadGrade,
+        product: formData.product,
+        country: formData.country
+      });
 
       setSubmittedRecord({
         ...formData,
@@ -234,6 +233,7 @@ export default function RfqForm({
                   href={submittedRecord.pdsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-product={submittedRecord.product}
                   className="btn btn-secondary"
                 >
                   Open {submittedRecord.product} PDS ↓

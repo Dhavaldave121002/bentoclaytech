@@ -101,6 +101,7 @@ export default function ProductModal({ product, onClose }) {
                 download={product.pdsName}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-product={product.slug}
                 className="pds-badge pds-link-btn"
                 title={`Download ${product.name} Published PDS (PDF)`}
               >
