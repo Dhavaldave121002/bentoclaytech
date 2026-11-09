@@ -560,7 +560,7 @@ export default function ProductDetailPage() {
             </div>
             <div className="product-trust-card">
               <strong>Manufacturing Plant</strong>
-              <p>Processed and packed at {BRAND_NAME} works in {ADDRESS.full}.</p>
+              <p>Processed and packed at {BRAND_NAME} works: {ADDRESS.full}.</p>
             </div>
             <div className="product-trust-card">
               <strong>Evaluation Samples</strong>

@@ -81,7 +81,7 @@
 | **F3** | Trailing-slash `/products/<slug>/` served vs non-trailing canonical & sitemap | **Fixed (T1):** Standardized everywhere on **non-trailing-slash** URLs (`/` excepted). Trailing-slash requests `301`-redirect cleanly in `vercel.json` and `public/.htaccess`. |
 | **F4** | Stuffed `<meta name="keywords">`, `geo.*`, and `ICBM` meta tags | **Fixed (T2):** Removed completely from `index.html`, `PageSEO.jsx`, and all pre-rendered HTML files. |
 | **F5** | Product pages lacked specs, packing/MOQ, FAQ, and supply copy | **Fixed (T4):** All 6 product pages render the standardized 11-block layout using verified data & owner-spec tables. |
-| **F6** | Conflicting factory addresses (`Plot 12/A ... 364004` vs `L.S. 341/P-2 ... 364060`) | **Mitigated (T5):** Active website, metadata, footer, schema, `llms*.txt`, and built `dist/` show verified common locality `Kardej, Bhavnagar, Gujarat, India`. Specific street/PIN kept open as `TODO-CONFIRM` (`src/data/site.config.js`); historical PDFs remain unchanged for owner regeneration. |
+| **F6** | Conflicting factory addresses (`Plot 12/A ... 364004` vs `L.S. 341/P-2 ... 364060`) | **Confirmed & Unified (9 Nov 2026):** Owner confirmed `L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar - 364060, Gujarat, India` as the single official factory address. Applied to [`src/data/site.config.js`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/data/site.config.js) (`ADDRESS.full`, `streetAddress`, `postalCode`, `mapsUrl`), footer, Contact, About, Terms, Product trust card, `PostalAddress` JSON-LD schema, `llms*.txt`, and regenerated all 6 PDS PDFs (`npm run generate-pds`). |
 | **F7** | API 13A moisture mismatch (`16.0%` page vs `10.0%` PDS) | **Mitigated (T4/T5/T7):** Active product spec table states `Confirmed per batch COA` and explicitly notes the `10% vs 16%` specification window pending lab SOP confirmation; flagged under `TODO-CONFIRM`. |
 | **F8** | Unverified `"OFFICIAL"` / `"Certified"` API Spec 13A wording | **Fixed on Site (T7):** Replaced with `"Manufactured to meet API Specification 13A, Section 12 requirements. Tested per API RP 13B-1."` plus explicit clarification that it does not imply an API Monogram license. Historical PDF still carries `"Certified"` (`TODO-CONFIRM`). |
 | **F9** | 6 brand name variations; domain vs email mismatch | **Standardized (T5):** Brand unified to **Bentoclay Tech** (`legalName`: `Bento Clay Tech`, listed `alternateName` strictly in About copy & `Organization` JSON-LD). Email centralized in `site.config.js` (`dipak@bentoclay.com` / `bentoclayclaytech@gmail.com`), with `@bentoclayclaytech.com` domain mailbox recommended under `TODO-CONFIRM`. |
@@ -177,7 +177,7 @@ Implemented against the **15 Oct – 7 Nov 2026** Google Search Console export (
 - **Repository Grep Checks:**
   - Zero occurrences of `<meta name="keywords">` in `index.html`, `src/`, `api/`, and `dist/**/*.html` (only a dormant string remains in legacy `scripts/clean-index-html.mjs`).
   - Zero occurrences of `AggregateRating`, `aggregateRating`, `reviewRating`, `ratingValue`, `reviewCount`, `itemReviewed`, or `"attapulgite market"` across `index.html`, `src/`, `api/`, and `dist/**/*.html`.
-  - Zero occurrences of `364060` or `364004` in `index.html`, `src/`, `api/`, `public/*.{txt,xml}`, and `dist/**/*.html` (only historical archives `index.original.html` and `scripts/generate-pds-pdfs.mjs` + legacy PDF body text still contain PIN `364004`/`364060`).
+  - Zero occurrences of competing unconfirmed PIN `364004` or `Plot No. 12` in `index.html`, `src/`, `api/`, `public/*.{txt,xml}`, and `dist/**/*.html` (all active references unified on owner-confirmed `L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar - 364060, Gujarat, India`).
 
 ### Requires Live Post-Deployment Verification (Not Testable Against Local Build Alone)
 1. Production DNS, `http://` -> `https://` `301`, single-hop `www.bentoclayclaytech.com` -> `bentoclayclaytech.com` `301` (including `/pds/*.pdf`), and HTTP `Link: rel="canonical"` headers on Vercel.
@@ -191,11 +191,9 @@ Implemented against the **15 Oct – 7 Nov 2026** Google Search Console export (
 
 Please confirm the following items before publishing or updating the live environment:
 
-1. **Confirmed Single Factory Address & PIN (`F6` — Critical):**
-   - Two conflicting addresses existed:
-     - *(A)* `Plot No. 12/A, GIDC Kardej, Bhavnagar, Gujarat 364004` (previously on website)
-     - *(B)* `L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar – 364060, Gujarat, India` (inside `scripts/generate-pds-pdfs.mjs` & generated PDS PDFs)
-   - *Action:* Confirm the single official factory address and PIN; update `ADDRESS.streetAddress`, `ADDRESS.postalCode`, and `ADDRESS.full` in [`src/data/site.config.js`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/data/site.config.js) and line 531 of [`scripts/generate-pds-pdfs.mjs`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/scripts/generate-pds-pdfs.mjs).
+1. ~~**Confirmed Single Factory Address & PIN (`F6` — Resolved 9 Nov 2026):**~~
+   - **Confirmed by Owner:** `L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar - 364060, Gujarat, India`.
+   - Updated in [`src/data/site.config.js`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/data/site.config.js), [`src/pages/AboutPage.jsx`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/pages/AboutPage.jsx), [`src/pages/ProductDetailPage.jsx`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/src/pages/ProductDetailPage.jsx), [`scripts/generate-pds-pdfs.mjs`](file:///c:/Users/Dhaval/Downloads/BENTOCLAY-Website-main%20(1)/BENTOCLAY-Website-main/scripts/generate-pds-pdfs.mjs), Footer, Contact, Terms, `PostalAddress` JSON-LD, `llms*.txt`, and all 6 PDS PDFs.
 
 2. **API Spec 13A Moisture Limit (`F7`):**
    - Website copy listed `max 16.0%` (`10–14%` tested range) while `PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf` lists `10.0% maximum`.

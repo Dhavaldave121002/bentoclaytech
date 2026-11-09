@@ -1,11 +1,11 @@
 # Bentoclay Tech — Complete Factual Reference (llms-full.txt)
-> Source-of-truth technical reference for Bentoclay Tech (Bento Clay Tech), attapulgite (palygorskite) mineral manufacturer in Kardej, Bhavnagar, Gujarat, India.
+> Source-of-truth technical reference for Bentoclay Tech (Bento Clay Tech), attapulgite (palygorskite) mineral manufacturer in L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar - 364060, Gujarat, India.
 
 ## 1. Corporate Identity & Logistics
 - Public Brand Name: Bentoclay Tech
 - Legal Entity: Bento Clay Tech
 - Alternate Entity Strings: Bento Clay Tech, Bentoclay, Bentoclaytech, Bentoclay Claytech
-- Processing Location: Kardej, Bhavnagar, Gujarat, India
+- Processing Location: L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar - 364060, Gujarat, India
 - Website URL: https://bentoclayclaytech.com/
 - Phone / WhatsApp: +91-7435818628 (https://wa.me/917435818628)
 - Email Contacts: dipak@bentoclay.com, bentoclayclaytech@gmail.com

@@ -12059,7 +12059,22 @@ summary:focus-visible,
   max-width: 75ch;
 }
 
+@media (min-width: 769px) and (max-width: 1460px) {
+  .works-card {
+    padding-right: 76px;
+  }
+
+  .footer-base > .container {
+    padding-left: 76px;
+    padding-right: 76px;
+  }
+}
+
 @media (max-width: 768px) {
+  .footer-base > .container {
+    padding: 20px 64px 28px !important;
+  }
+
   .floating-actions-container .call-direct-btn,
   .floating-actions-container .back-to-top-btn {
     width: 44px !important;

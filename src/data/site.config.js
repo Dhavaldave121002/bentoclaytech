@@ -7,18 +7,19 @@ export const ALT_NAMES = ['Bento Clay Tech', 'Bentoclay', 'Bentoclaytech', 'Bent
 export const DOMAIN = 'bentoclayclaytech.com';
 export const BASE_URL = 'https://bentoclayclaytech.com';
 
-// F6 / CONFIRM: Street address and PIN remain open TODO-CONFIRM until confirmed by owner.
+// Confirmed single official manufacturing works address (F6 resolved by owner on 9 Nov 2026)
 export const ADDRESS = {
-  full: 'Kardej, Bhavnagar, Gujarat, India',
+  full: 'L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar - 364060, Gujarat, India',
   short: 'Kardej, Bhavnagar, Gujarat',
   locality: 'Kardej',
   city: 'Bhavnagar',
   region: 'Gujarat',
   countryName: 'India',
   countryCode: 'IN',
-  streetAddress: null,
-  postalCode: null,
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kardej+Bhavnagar+Gujarat+India'
+  streetAddress: 'L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej',
+  postalCode: '364060',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=L.S.+341%2FP-2%2C+Behind+Manpasand+Dhaba%2C+Vallabhipur+Highway%2C+Kardej%2C+Bhavnagar+364060%2C+Gujarat%2C+India'
 };
 
 export const PHONE = '+91 74358 18628';

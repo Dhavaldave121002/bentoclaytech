@@ -1,6 +1,7 @@
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
 import fs from 'fs';
 import path from 'path';
+import { ADDRESS } from '../src/data/site.config.js';
 
 const PDS_DATA = [
   {
@@ -532,7 +533,7 @@ async function createPDS(data) {
     color: rgb(0.85, 0.85, 0.85)
   });
 
-  page.drawText('Manufacturing Works: L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar – 364060, Gujarat, India', {
+  page.drawText(`Manufacturing Works: ${ADDRESS.full}`, {
     x: 45,
     y: footerY + 11,
     size: 7.8,
