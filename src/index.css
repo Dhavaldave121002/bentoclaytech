@@ -11725,3 +11725,194 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==========================================================================
+   PRODUCT PAGE TEMPLATE T4 BLOCKS (3 SPEC CHIPS, LOGISTICS GRID, SUPPLY BOX,
+   VISIBLE FAQ CARDS, TRUST ROW)
+   ========================================================================== */
+.product-spec-chips {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.product-spec-chip {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #dfd0bd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.product-spec-chip .chip-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+
+.product-spec-chip .chip-value {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.tech-overview-inline {
+  margin-top: 26px;
+}
+
+.tech-overview-inline h3 {
+  font-size: 20px;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.apps-cross-link {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.apps-cross-link a,
+.sidebar-guide-link a {
+  color: var(--green);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.tech-logistics-block,
+.tech-supply-block {
+  margin-bottom: 50px;
+}
+
+.tech-logistics-block h2,
+.product-supply-box h2 {
+  font-size: 26px;
+  letter-spacing: -0.8px;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.product-logistics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+}
+
+.logistics-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.logistics-item-full {
+  grid-column: 1 / -1;
+}
+
+.logistics-item dt {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.logistics-item dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.product-supply-box {
+  background: #f9f3eb;
+  border: 1px solid #e4d3bf;
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+
+.product-supply-box p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.grade-faq-visible .grade-faq-item-open {
+  padding: 18px 20px;
+  border-left: 3px solid var(--gold);
+}
+
+.grade-faq-q-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--green);
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+
+.product-trust-row-section {
+  background: #f7efe5;
+  border-top: 1px solid #e5d6c3;
+  padding: 36px 0 42px;
+}
+
+.product-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.product-trust-card {
+  background: #ffffff;
+  border: 1px solid #e3d3c0;
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.product-trust-card strong {
+  display: block;
+  font-size: 14.5px;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+
+.product-trust-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.customizer-disclosure-bar {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 960px) {
+  .product-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .product-spec-chips,
+  .product-logistics-grid,
+  .product-trust-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { products } from '../data/products';
+import { blogArticles } from '../data/blogData';
 import ProductCard from '../components/ProductCard';
 import ProductDetailSkeleton from '../components/ProductDetailSkeleton';
-import ImageWithSkeleton from '../components/ImageWithSkeleton';
 import GradeCustomizer from '../components/GradeCustomizer';
 import RfqForm from '../components/RfqForm';
 import NotFoundPage from './NotFoundPage';
@@ -14,7 +14,9 @@ export default function ProductDetailPage() {
   const location = useLocation();
   const prevSlugRef = useRef(slug);
   const [isLoading, setIsLoading] = useState(false);
-  const [openFaq, setOpenFaq] = useState(0);
+  const [showCustomizer, setShowCustomizer] = useState(
+    location.hash === '#customizer-section'
+  );
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const [isZooming, setIsZooming] = useState(false);
   const [cardTilt, setCardTilt] = useState({ x: 0, y: 0 });
@@ -35,40 +37,40 @@ export default function ProductDetailPage() {
     setCardTilt({ x: 0, y: 0 });
   };
 
-  // Hook for GPU-accelerated scroll reveal
   useScrollReveal([slug, isLoading]);
 
   // Find product by slug or id
-  const product = products.find(
-    (p) => p.slug === slug || p.id === slug
-  );
+  const product = products.find((p) => p.slug === slug || p.id === slug);
 
-  const scrollToCustomizer = (e) => {
+  const openAndScrollToCustomizer = (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    const el = document.getElementById('customizer-section');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      el.classList.add('highlight-pulse');
-      setTimeout(() => el.classList.remove('highlight-pulse'), 2000);
-    }
+    setShowCustomizer(true);
+    setTimeout(() => {
+      const el = document.getElementById('customizer-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 80);
   };
 
   useEffect(() => {
-    setOpenFaq(0);
     if (prevSlugRef.current === slug) return;
     prevSlugRef.current = slug;
+    setShowCustomizer(location.hash === '#customizer-section');
     setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 180);
+    }, 150);
     return () => clearTimeout(timer);
-  }, [slug]);
+  }, [slug, location.hash]);
 
   useEffect(() => {
     if (location.hash === '#customizer-section' && !isLoading) {
+      setShowCustomizer(true);
       const t = setTimeout(() => {
-        scrollToCustomizer();
-      }, 250);
+        const el = document.getElementById('customizer-section');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 220);
       return () => clearTimeout(t);
     }
   }, [location.hash, slug, isLoading]);
@@ -81,16 +83,31 @@ export default function ProductDetailPage() {
     return <ProductDetailSkeleton />;
   }
 
-  // Find related products
+  // Strictly 2 related products per T4 / T9
   const relatedProducts = (product.related || [])
     .map((relSlug) => products.find((p) => p.slug === relSlug || p.id === relSlug))
-    .filter(Boolean);
+    .filter(Boolean)
+    .slice(0, 2);
 
+  const matchingArticle = blogArticles.find((b) => b.slug === product.blogSlug);
   const hasResults = product.specs.some((s) => s.result);
+  const pdsHref = `/pds/${product.pdsName || `PDS-${product.id}.pdf`}`;
+  const whatsappUrl = `https://wa.me/917435818628?text=${encodeURIComponent(
+    `Hello Bentoclay Tech, I would like a quotation and specification details for ${product.name} (${product.shortName}).`
+  )}`;
+  const packagingDetails = product.packagingDetails || {
+    packing: product.packing || '25 kg HDPE bags with inner PE liner; 1 MT jumbo bags on request.',
+    moq: 'Confirmed per destination and bag format during quotation.',
+    leadTime: 'Confirmed on order scheduling from Kardej, Bhavnagar plant.',
+    ports: 'Export shipments from Mundra, Pipavav and Nhava Sheva ports on request.',
+    incoterms: 'EXW Bhavnagar, FOB, CIF and CFR commercial terms agreed per order.'
+  };
 
   return (
     <main className="product-detail-page">
-      {/* Hero Section with Creative Mineral Backdrop */}
+      {/* ================================================================
+          BLOCKS 1, 2 & 3: BREADCRUMB, H1 & ABOVE-THE-FOLD SUMMARY
+          ================================================================ */}
       <section className="product-detail-hero">
         <div className="product-hero-backdrop" aria-hidden="true">
           <div
@@ -102,7 +119,7 @@ export default function ProductDetailPage() {
         </div>
 
         <div className="container product-hero-content-relative">
-          {/* Breadcrumb & Mineral Identification Strip */}
+          {/* 1. Breadcrumb (Home > Products > Product) */}
           <div className="product-hero-top-meta">
             <nav aria-label="Breadcrumb" className="breadcrumb">
               <Link to="/">Home</Link>
@@ -112,7 +129,7 @@ export default function ProductDetailPage() {
               <span className="breadcrumb-current">{product.shortName}</span>
             </nav>
 
-            <div className="mineral-cas-strip" aria-label="Mineral Specification">
+            <div className="mineral-cas-strip" aria-label="Mineral Identification">
               <span className="cas-tag">CAS: 12174-11-7</span>
               <span className="cas-tag">HS CODE: 25084000</span>
               <span className="cas-tag">PALYGORSKITE</span>
@@ -122,68 +139,60 @@ export default function ProductDetailPage() {
           <div className="product-hero-grid">
             <div className="product-hero-copy">
               <span className="eyebrow">{product.eyebrow}</span>
+              {/* 2. H1 */}
               <h1>{product.h1 || product.name}</h1>
               <div className="hairline"></div>
+
+              {/* 3a. One-sentence value statement */}
               <p className="product-hero-tagline">{product.tagline}</p>
 
+              {/* 3b. 3 Key Spec Chips */}
+              {product.specChips && product.specChips.length > 0 && (
+                <ul className="product-spec-chips" aria-label="Key technical specifications">
+                  {product.specChips.slice(0, 3).map((chip, idx) => (
+                    <li key={idx} className="product-spec-chip">
+                      <span className="chip-label">{chip.label}</span>
+                      <strong className="chip-value">{chip.value}</strong>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {/* 3c. Action Buttons: Request quote (#product-rfq), WhatsApp RFQ, Download PDS */}
               <div className="product-hero-actions">
-                <Link
-                  to={`/contact?grade=${encodeURIComponent(product.shortName)}`}
+                <a
+                  href="#product-rfq"
                   className="btn btn-primary"
                 >
-                  Request price & sample <span>↗</span>
-                </Link>
+                  Request quote <span>↓</span>
+                </a>
                 <a
-                  href={`https://wa.me/917435818628?text=${encodeURIComponent(
-                    `Hello Bento Clay Tech, I would like to request price quote and sample specifications for ${product.name}.`
-                  )}`}
+                  href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-whatsapp"
-                  title={`Direct WhatsApp quote for ${product.name}`}
+                  title={`Direct WhatsApp RFQ for ${product.name}`}
                 >
-                  WhatsApp Quote <span>↗</span>
+                  WhatsApp RFQ <span>↗</span>
                 </a>
-                <button
-                  type="button"
-                  onClick={scrollToCustomizer}
-                  className="btn btn-secondary btn-customize-hero"
-                >
-                  Customize this Grade <span>⚙</span>
-                </button>
                 <a
-                  href={`/pds/${product.pdsName || 'PDS-' + product.id + '.pdf'}`}
+                  href={pdsHref}
                   download={product.pdsName || `${product.slug}-pds.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-outline-light"
-                  title={`Download Official ${product.name} Published Product Data Sheet (PDF)`}
+                  data-product={product.slug}
+                  title={`Download ${product.name} Product Data Sheet (PDF)`}
                 >
-                  Download PDS <span>↓</span>
+                  Download PDS (PDF) <span>↓</span>
                 </a>
-              </div>
-
-              {/* Highlights definition list */}
-              <dl className="hero-param-grid">
-                {product.highlights.map((h, i) => (
-                  <div key={i} className="hero-param-item">
-                    <dt>{h.label}</dt>
-                    <dd>{h.value}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              {/* Packaging & Supply Modes Strip matching bentoclay.com export specs */}
-              <div className="hero-supply-strip" aria-label="Export Supply Modes">
-                <span className="supply-pill">📦 25 kg HDPE w/ Liner</span>
-                <span className="supply-pill">📦 50 kg & 1 MT Jumbo</span>
-                <span className="supply-pill">🚢 Mundra Port Direct FTL / FOB</span>
               </div>
             </div>
 
+            {/* Product Hero Media */}
             <div className="product-hero-media">
               <div
-                className={`product-image-card ${isZooming ? 'is-zoomed' : 'floating-card-anim'}`}
+                className={`product-image-card ${isZooming ? 'is-zoomed' : ''}`}
                 onMouseEnter={() => setIsZooming(true)}
                 onMouseMove={handleZoomMove}
                 onMouseLeave={handleZoomLeave}
@@ -191,72 +200,38 @@ export default function ProductDetailPage() {
                 style={{
                   transform: isZooming
                     ? `perspective(1000px) rotateX(${cardTilt.x.toFixed(2)}deg) rotateY(${cardTilt.y.toFixed(2)}deg)`
-                    : undefined,
+                    : undefined
                 }}
               >
                 <div
                   className="zoom-image-wrapper"
                   style={{
                     transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
-                    transform: isZooming ? 'scale(1.42)' : 'scale(1)',
+                    transform: isZooming ? 'scale(1.38)' : 'scale(1)'
                   }}
                 >
-                  <div className="detail-media-fade">
-                    <ImageWithSkeleton
-                      src={product.image}
-                      alt={product.form === 'Granules'
-                        ? `Bowl of ${product.shortName || product.name} attapulgite granules`
-                        : `Bowl of ${product.shortName || product.name} attapulgite powder`}
-                      className="product-main-photo"
-                    />
-                  </div>
+                  <img
+                    src={product.image}
+                    alt={
+                      product.form === 'Granules'
+                        ? `${product.name} attapulgite granules sample`
+                        : `${product.name} attapulgite powder sample`
+                    }
+                    width="480"
+                    height="480"
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority="high"
+                    className="product-main-photo"
+                  />
                 </div>
 
-                {/* Anchored Bottom Photo Caption Badge */}
                 <div className="photo-caption-badge">
                   <span>{product.type.toUpperCase()}</span> · <b>{product.form.toUpperCase()}</b>
                 </div>
 
-                {/* Interactive Zoom Lens Indicator Badge (bentoclay if-zoom style) */}
                 <div className={`zoom-lens-hint ${isZooming ? 'active' : ''}`} aria-hidden="true">
-                  <span>{isZooming ? '🔍 Zoom 142% Inspecting' : '🔍 Hover to Zoom'}</span>
-                </div>
-
-                {/* Luxury Golden Corner Fold Badge */}
-                <div className="card-golden-corner-fold" aria-hidden="true">
-                  <img
-                    src="/assets/gold-corner-curl.png"
-                    alt=""
-                    className="gold-corner-curl-img"
-                    width="58"
-                    height="58"
-                    loading="eager"
-                  />
-                </div>
-              </div>
-
-              {/* Merchant Store Trust Badges */}
-              <div className="merchant-trust-badges">
-                <div className="merchant-badge-item">
-                  <span className="badge-icon">⭐</span>
-                  <div className="badge-text">
-                    <strong>Top Quality Store & Direct Manufacturer</strong>
-                    <span>ISO 9001:2015 Standards & Quality Laboratory Tested Meeting API-13A Section 12 Specification</span>
-                  </div>
-                </div>
-                <div className="merchant-badge-item">
-                  <span className="badge-icon">🚢</span>
-                  <div className="badge-text">
-                    <strong>Worldwide Container Export</strong>
-                    <span>Direct dispatch from Mundra & Pipavav Ports (FOB/CIF)</span>
-                  </div>
-                </div>
-                <div className="merchant-badge-item">
-                  <span className="badge-icon">🛡️</span>
-                  <div className="badge-text">
-                    <strong>100% Quality Assurance Guarantee</strong>
-                    <span>Full Certificate of Analysis (COA) issued with every lot</span>
-                  </div>
+                  <span>{isZooming ? 'Inspecting 138%' : 'Hover to Zoom'}</span>
                 </div>
               </div>
             </div>
@@ -264,41 +239,30 @@ export default function ProductDetailPage() {
         </div>
       </section>
 
-      {/* Main Content & Sticky Sidebar */}
+      {/* ================================================================
+          BLOCKS 4 TO 8: SPECS, APPLICATIONS, PACKAGING, SUPPLY AREAS, FAQ
+          ================================================================ */}
       <section className="product-body-section section-pad">
         <div className="container product-body-grid">
-          {/* Main Column */}
           <div className="product-main-col">
-            {/* In Short AEO Answer Box */}
-            {product.inShort && (
-              <div className="in-short-box aeo-answer-block">
-                <span className="in-short-eyebrow">DIRECT SPECIFICATION SUMMARY</span>
-                <p><strong>{product.name}</strong>: {product.inShort}</p>
-              </div>
-            )}
+            {/* 4. Specification Table */}
+            <section id="specs" className="tech-specs-block" aria-labelledby="specs-heading">
+              <h2 id="specs-heading">{product.shortName} Physical &amp; Chemical Specifications</h2>
 
-            {/* Technical Overview */}
-            {product.overview && product.overview.length > 0 && (
-              <div className="tech-overview-block">
-                <h2>{product.name} Technical Overview & Mineralogy</h2>
-                <div className="prose-content">
-                  {product.overview.map((para, i) => (
-                    <p key={i}>{para}</p>
-                  ))}
+              {product.inShort && (
+                <div className="in-short-box">
+                  <span className="in-short-eyebrow">TECHNICAL SUMMARY</span>
+                  <p>{product.inShort}</p>
                 </div>
-              </div>
-            )}
+              )}
 
-            {/* Physical & Chemical Parameters */}
-            <div className="tech-specs-block">
-              <h2>{product.name} Physical Parameters & Specification Requirements</h2>
               <div className="table-responsive">
                 <table className="spec-table-detail">
                   <thead>
                     <tr>
                       <th>Parameter</th>
-                      <th>Requirement</th>
-                      {hasResults && <th>Tested Result</th>}
+                      <th>Specification Requirement</th>
+                      {hasResults && <th>Reported PDS Result</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -316,121 +280,149 @@ export default function ProductDetailPage() {
                   </tbody>
                 </table>
               </div>
+
               {product.specNote && (
                 <p className="spec-footnote">
                   <em>Standard Note:</em> {product.specNote}
                 </p>
               )}
 
-              {/* Official PDS PDF Download Banner */}
+              {/* Direct Un-gated PDS Banner */}
               <div className="pds-download-card">
                 <div className="pds-download-info">
-                  <span className="pds-icon">📄</span>
+                  <span className="pds-icon" aria-hidden="true">📄</span>
                   <div>
-                    <strong>Official Published Product Data Sheet (PDS)</strong>
-                    <span>Verified laboratory parameters, chemical composition & packaging specs</span>
+                    <strong>Published Product Data Sheet (PDF)</strong>
+                    <span>Laboratory physical parameters, chemical ranges and packing summary</span>
                   </div>
                 </div>
                 <a
-                  href={`/pds/${product.pdsName || 'PDS-' + product.id + '.pdf'}`}
+                  href={pdsHref}
                   download={product.pdsName || `${product.slug}-pds.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-product={product.slug}
                   className="btn btn-primary btn-sm"
-                  title={`Download Official ${product.name} PDF Data Sheet`}
+                  title={`Download ${product.name} Product Data Sheet`}
                 >
-                  Download {product.shortName} PDS (PDF) ↓
+                  Download {product.shortName} PDS ↓
                 </a>
               </div>
-            </div>
 
-            {/* Typical Applications */}
+              {product.overview && product.overview.length > 0 && (
+                <div className="tech-overview-inline prose-content">
+                  <h3>Mineralogy &amp; Processing Overview</h3>
+                  {product.overview.map((para, i) => (
+                    <p key={i}>{para}</p>
+                  ))}
+                </div>
+              )}
+            </section>
+
+            {/* 5. Applications */}
             {product.apps && product.apps.length > 0 && (
-              <div className="tech-apps-block">
-                <h2>Applications</h2>
+              <section id="applications" className="tech-apps-block" aria-labelledby="apps-heading">
+                <h2 id="apps-heading">Applications</h2>
                 <ul className="apps-detail-grid">
                   {product.apps.map((app, i) => (
                     <li key={i} className="app-card">
-                      <span className="app-dot"></span>
+                      <span className="app-dot" aria-hidden="true"></span>
                       <span>{app}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+                <p className="apps-cross-link">
+                  Compare sector formulations across all grades on our{' '}
+                  <Link to="/applications">Attapulgite Applications by Industry</Link> guide
+                  {matchingArticle && (
+                    <>
+                      {' '}
+                      or read our technical guide:{' '}
+                      <Link to={`/blog/${matchingArticle.slug}`}>{matchingArticle.title}</Link>.
+                    </>
+                  )}
+                </p>
+              </section>
             )}
 
-            {/* Grade-specific FAQs */}
-            {product.faqs && product.faqs.length > 0 && (
-              <div className="tech-faqs-block">
-                <h2>Frequently asked questions</h2>
-                <div className="grade-faq-list">
-                  {product.faqs.map((faq, i) => {
-                    const isOpen = openFaq === i;
-                    return (
-                      <div
-                        key={i}
-                        className={`grade-faq-item ${isOpen ? 'active' : ''}`}
-                      >
-                        <button
-                          type="button"
-                          className="grade-faq-q"
-                          onClick={() => setOpenFaq(isOpen ? -1 : i)}
-                          aria-expanded={isOpen}
-                        >
-                          <span className="grade-faq-q-text">{faq.q}</span>
-                          <span className={`faq-toggle-icon grade-faq-toggle ${isOpen ? 'is-open' : ''}`} aria-hidden="true">
-                            <svg
-                              viewBox="0 0 24 24"
-                              width="15"
-                              height="15"
-                              stroke="currentColor"
-                              strokeWidth="2.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              fill="none"
-                              className="toggle-svg"
-                            >
-                              <line x1="12" y1="5" x2="12" y2="19" className="vert-line" />
-                              <line x1="5" y1="12" x2="19" y2="12" />
-                            </svg>
-                          </span>
-                        </button>
-                        <div className="faq-answer-wrapper" aria-hidden={!isOpen}>
-                          <div className="faq-answer-inner">
-                            <div className="grade-faq-a">
-                              <div className="grade-faq-card">
-                                <div className="grade-faq-header">
-                                  <span className="grade-faq-badge">TECHNICAL SPECIFICATION ANSWER</span>
-                                </div>
-                                <p className="grade-faq-text">{faq.a}</p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
+            {/* 6. Packaging, MOQ, Lead Time, Ports & Incoterms */}
+            <section id="packaging" className="tech-logistics-block" aria-labelledby="logistics-heading">
+              <h2 id="logistics-heading">Packaging, MOQ, Lead Time, Ports &amp; Incoterms</h2>
+              <dl className="product-logistics-grid">
+                <div className="logistics-item">
+                  <dt>Standard Packing</dt>
+                  <dd>{packagingDetails.packing}</dd>
                 </div>
-              </div>
+                <div className="logistics-item">
+                  <dt>Minimum Order Quantity (MOQ)</dt>
+                  <dd>{packagingDetails.moq}</dd>
+                </div>
+                <div className="logistics-item">
+                  <dt>Production Lead Time</dt>
+                  <dd>{packagingDetails.leadTime}</dd>
+                </div>
+                <div className="logistics-item">
+                  <dt>Dispatch Ports</dt>
+                  <dd>{packagingDetails.ports}</dd>
+                </div>
+                <div className="logistics-item logistics-item-full">
+                  <dt>Commercial Incoterms</dt>
+                  <dd>{packagingDetails.incoterms}</dd>
+                </div>
+              </dl>
+            </section>
+
+            {/* 7. Supply Areas (unique per product page) */}
+            {product.supplyAreas && (
+              <section id="supply-areas" className="tech-supply-block" aria-labelledby="supply-heading">
+                <div className="product-supply-box">
+                  <h2 id="supply-heading">Supply Areas &amp; Dispatch Routes</h2>
+                  <p>{product.supplyAreas}</p>
+                </div>
+              </section>
+            )}
+
+            {/* 8. FAQ (3 to 5 Q&As, visible on page for users & crawlers) */}
+            {product.faqs && product.faqs.length > 0 && (
+              <section id="faq" className="tech-faqs-block" aria-labelledby="faq-heading">
+                <h2 id="faq-heading">Frequently Asked Questions</h2>
+                <div className="grade-faq-list grade-faq-visible">
+                  {product.faqs.map((faq, i) => (
+                    <article key={i} className="grade-faq-item grade-faq-item-open">
+                      <h3 className="grade-faq-q-heading">{faq.q}</h3>
+                      <p className="grade-faq-text">{faq.a}</p>
+                    </article>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
 
-          {/* Sticky Sidebar */}
-          <aside className="product-sidebar">
+          {/* Sticky Technical Navigation & Direct Desk Sidebar */}
+          <aside className="product-sidebar" aria-label="Grade Quick Reference">
             <div className="sidebar-card">
-              <div className="sidebar-icon">📦</div>
-              <h3>Packing</h3>
+              <h3>Quick Grade Reference</h3>
               <p>{product.packing}</p>
 
               <div className="sidebar-divider"></div>
 
-              <h3>Mineral habit</h3>
-              <p>Hydrated aluminium magnesium silicate — (Mg,Al)₅Si₈O₂₂(OH)₄</p>
+              <h3>Mineral Formula</h3>
+              <p>Hydrated magnesium aluminium silicate — (Mg,Al)₅Si₈O₂₂(OH)₄</p>
+
+              {matchingArticle && (
+                <>
+                  <div className="sidebar-divider"></div>
+                  <h3>Technical Guide</h3>
+                  <p className="sidebar-guide-link">
+                    <Link to={`/blog/${matchingArticle.slug}`}>{matchingArticle.title} →</Link>
+                  </p>
+                </>
+              )}
 
               {product.industries && product.industries.length > 0 && (
                 <>
                   <div className="sidebar-divider"></div>
-                  <h3>Industries served</h3>
+                  <h3>Industries Served</h3>
                   <ul className="sidebar-industries">
                     {product.industries.map((ind, i) => (
                       <li key={i}>
@@ -443,48 +435,37 @@ export default function ProductDetailPage() {
             </div>
 
             <div className="sidebar-card enquiry-card">
-              <h3>Technical enquiry</h3>
+              <h3>Direct Sales Desk</h3>
               <p>
-                Send your target parameter, mesh or volume; our Bhavnagar technical engineers confirm grade suitability.
+                Send your required mesh, viscosity target and destination port for formal quotation.
               </p>
               <a
-                href={`mailto:bentoclayclaytech@gmail.com?subject=Technical%20Enquiry%3A%20${encodeURIComponent(product.name)}`}
+                href={`mailto:dipak@bentoclay.com?subject=Technical%20Enquiry%3A%20${encodeURIComponent(product.name)}`}
                 className="sidebar-contact-link"
               >
-                ✉ bentoclayclaytech@gmail.com
+                ✉ dipak@bentoclay.com
               </a>
               <a href="tel:+917435818628" className="sidebar-phone-link">
                 📞 +91 74358 18628
               </a>
-              <Link
-                to={`/contact?grade=${encodeURIComponent(product.shortName)}`}
-                className="btn btn-primary btn-full mt-4"
-              >
-                Request Quotation <span>↗</span>
-              </Link>
-              <button
-                type="button"
-                onClick={scrollToCustomizer}
-                className="btn btn-secondary btn-full mt-2"
-              >
-                Customize Specification ⚙
-              </button>
+              <a href="#product-rfq" className="btn btn-primary btn-full mt-4">
+                Request Quotation ↓
+              </a>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Interactive In-Page Customizer for this Specific Product Grade */}
-      <GradeCustomizer key={product.id || product.slug} product={product} />
-
-      {/* Related Grades Section */}
+      {/* ================================================================
+          BLOCK 9: RELATED GRADES (2 related product links)
+          ================================================================ */}
       {relatedProducts.length > 0 && (
-        <section className="related-grades-section">
+        <section id="related-grades" className="related-grades-section" aria-labelledby="related-heading">
           <div className="container">
             <div className="section-head">
               <div>
-                <span className="section-number">COMPLEMENTARY MINERALS</span>
-                <h2>Related attapulgite grades</h2>
+                <span className="section-number">COMPLEMENTARY GRADES</span>
+                <h2 id="related-heading">Related attapulgite grades</h2>
               </div>
               <Link to="/products" className="text-link">
                 View all six grades <span>→</span>
@@ -507,38 +488,66 @@ export default function ProductDetailPage() {
         </section>
       )}
 
-      {/* Embedded RFQ Form for this Grade */}
-      <section className="rfq-band section-pad">
+      {/* ================================================================
+          BLOCK 10: RFQ FORM
+          ================================================================ */}
+      <section className="rfq-band section-pad" aria-label="Request a Quotation">
         <div className="container">
           <RfqForm
             id="product-rfq"
             defaultProduct={product.slug}
+            defaultApplication={product.defaultRfqApplication || ''}
             heading={`Request a Quote for ${product.shortName}`}
-            subheading={`Share your quantity and destination port for ${product.name}. Our Bhavnagar desk confirms pricing, packing and dispatch schedule.`}
+            subheading={`Share your quantity, packing preference and destination port for ${product.name}.`}
             sourceLabel={`/products/${product.slug}`}
           />
         </div>
       </section>
 
-      {/* Formulation CTA */}
-      <section className="page-cta">
+      {/* ================================================================
+          BLOCK 11: TRUST ROW (Verified owner facts only)
+          ================================================================ */}
+      <section id="trust-verification" className="product-trust-row-section" aria-label="Verification and Plant Details">
         <div className="container">
-          <div>
-            <span>FORMULATION & BULK SUPPLY</span>
-            <h2>Need a grade matched to your formulation?</h2>
-            <p className="mt-2 text-muted-light">
-              Share your viscosity, mesh or absorption target. Our technical team replies with matching grade recommendations, published PDS, and 25 kg export pricing.
-            </p>
+          <div className="product-trust-grid">
+            <div className="product-trust-card">
+              <strong>Lot COA Available</strong>
+              <p>Certificate of Analysis (COA) issued against production lot testing on order confirmation.</p>
+            </div>
+            <div className="product-trust-card">
+              <strong>Manufacturing Plant</strong>
+              <p>Processed and packed at Bentoclay Tech works in Kardej, Bhavnagar, Gujarat, India.</p>
+            </div>
+            <div className="product-trust-card">
+              <strong>Evaluation Samples</strong>
+              <p>Sample requests and commercial MOQ terms are confirmed against business RFQ submissions.</p>
+            </div>
+            <div className="product-trust-card">
+              <strong>Direct Un-gated PDS</strong>
+              <p>Published Product Data Sheets are openly downloadable in PDF format without gatekeeping.</p>
+            </div>
           </div>
-          <button
-            type="button"
-            onClick={scrollToCustomizer}
-            className="btn btn-white"
-          >
-            Customize this Grade <span>⚙</span>
-          </button>
+
+          <div className="customizer-disclosure-bar">
+            <button
+              type="button"
+              className="btn btn-outline-dark"
+              onClick={showCustomizer ? () => setShowCustomizer(false) : openAndScrollToCustomizer}
+              aria-expanded={showCustomizer}
+            >
+              {showCustomizer
+                ? 'Hide Optional Custom Shade & Pallet Calculator ▲'
+                : 'Need custom packing, colour shade or pallet estimator? Open Spec Tool ▼'}
+            </button>
+          </div>
         </div>
       </section>
+
+      <div id="customizer-section">
+        {showCustomizer && (
+          <GradeCustomizer key={product.id || product.slug} product={product} />
+        )}
+      </div>
     </main>
   );
 }
