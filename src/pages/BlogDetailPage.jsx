@@ -159,7 +159,7 @@ export default function BlogDetailPage() {
           </div>
 
           {featuredProduct && (
-            <div style={{ marginTop: '48px', padding: '24px 28px', background: '#ffffff', border: '2px solid #5e361f', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap', boxShadow: '0 6px 20px rgba(94, 54, 31, 0.08)' }}>
+            <div className="blog-featured-card" style={{ marginTop: '48px', padding: '24px 28px', background: '#ffffff', border: '2px solid #5e361f', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap', boxShadow: '0 6px 20px rgba(94, 54, 31, 0.08)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '18px', minWidth: '260px' }}>
                 <img
                   src={featuredProduct.image}

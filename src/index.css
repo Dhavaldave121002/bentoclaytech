@@ -11404,6 +11404,7 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
    ========================================================================== */
 .hero-copy > p,
 .hero-copy .hero-lead,
+.footer-grade-details p,
 .intro-text p,
 .section-head > p,
 .value-grid article p,
@@ -11423,15 +11424,23 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
 .capacity-band p,
 .reason-grid article p,
 .quality-copy,
+.quality-list p,
+.quality-list span,
 .industry-desc,
 .industry-benefit-box > div > span,
 .industry-quote p,
 .product-hero-tagline,
 .in-short-box p,
 .prose-content p,
+.p5-editorial-card p,
 .spec-footnote,
+.apps-detail-grid .app-card,
+.apps-detail-grid .app-card > span:not(.app-dot),
+.apps-cross-link,
+.logistics-item dd,
 .grade-faq-text,
-.sidebar-card.enquiry-card p,
+.product-trust-card p,
+.sidebar-card p:not(.sidebar-guide-link):not(.sidebar-formula-note),
 .customizer-header-bar p,
 .customizer-intro-banner p,
 .color-customization-callout .callout-text span,
@@ -11444,6 +11453,7 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
 .aeo-definition-box p,
 .aeo-qa-card p,
 .blog-card p,
+.blog-featured-card p,
 .blog-article-prose p,
 .blog-article-prose li,
 .legal-content > .container > p,
@@ -11456,7 +11466,8 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
 .faq-summary-banner .summary-content,
 .point-text-block,
 .industry-benefit-box > div,
-.color-customization-callout .callout-text {
+.color-customization-callout .callout-text,
+.apps-detail-grid .app-card > span:not(.app-dot) {
   flex: 1;
   min-width: 0;
 }

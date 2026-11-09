@@ -451,7 +451,7 @@ export default function ProductDetailPage() {
               <div className="sidebar-divider"></div>
 
               <h3>Mineral Formula</h3>
-              <p>Hydrated magnesium aluminium silicate — {CHEMICAL_FORMULA}</p>
+              <p className="sidebar-formula-note">Hydrated magnesium aluminium silicate — {CHEMICAL_FORMULA}</p>
 
               {matchingArticle && (
                 <>
