@@ -10533,24 +10533,26 @@ h2 span {
 /* Bottom Pagination Bullets matching bentoclay.com style */
 .banner-slider-bullets {
   position: absolute;
-  bottom: 24px;
+  bottom: 18px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.7);
-  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 5px 10px;
   border-radius: 999px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(56, 37, 29, 0.1);
+  box-shadow: 0 2px 10px rgba(56, 37, 29, 0.08);
 }
 
 .bullet-dot {
-  width: 24px;
-  height: 24px;
+  position: relative;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
   background: transparent;
   border: 0;
@@ -10561,21 +10563,28 @@ h2 span {
   justify-content: center;
 }
 
+.bullet-dot::after {
+  content: '';
+  position: absolute;
+  inset: -7px -4px;
+}
+
 .bullet-inner {
+  display: block;
   width: 10px;
   height: 10px;
-  box-sizing: content-box;
+  box-sizing: border-box;
   border-radius: 50%;
   background: #ffffff;
-  border: 2px solid #000000;
-  transition: all 0.25s ease;
+  border: 1.5px solid #2b1d16;
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .bullet-dot:hover .bullet-inner,
 .bullet-dot.active .bullet-inner {
-  background: #000000;
+  background: #1a120e;
   border-color: var(--green);
-  transform: scale(1.3);
+  transform: scale(1.18);
 }
 
 /* Responsive Adaptations for Banner Slider */
@@ -10590,9 +10599,9 @@ h2 span {
     min-height: unset;
   }
 
-  .banner-slide-cta-link {
-    bottom: 8%;
+  .banner-slide-cta-wrapper {
     left: 4%;
+    bottom: 10%;
   }
 
   .banner-cta-badge {
@@ -10615,18 +10624,23 @@ h2 span {
 
   .banner-slider-bullets {
     bottom: 12px;
-    gap: 8px;
-    padding: 4px 10px;
+    gap: 7px;
+    padding: 4px 8px;
   }
 
   .bullet-dot {
-    width: 24px;
-    height: 24px;
+    width: 8px;
+    height: 8px;
+  }
+
+  .bullet-dot::after {
+    inset: -8px -3.5px;
   }
 
   .bullet-inner {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
+    border-width: 1.5px;
   }
 }
 
@@ -10655,6 +10669,27 @@ h2 span {
     padding: 6px 12px;
     font-size: 11px;
   }
+
+  .banner-slider-bullets {
+    bottom: 9px;
+    gap: 6px;
+    padding: 3px 7px;
+  }
+
+  .bullet-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .bullet-dot::after {
+    inset: -8px -3px;
+  }
+
+  .bullet-inner {
+    width: 7px;
+    height: 7px;
+    border-width: 1.5px;
+  }
 }
 
 @media (max-width: 540px) {
@@ -10679,12 +10714,14 @@ h2 span {
 
   .banner-slide-cta-wrapper {
     left: 4%;
-    bottom: 9%;
+    bottom: 12%;
   }
 
   .banner-cta-badge {
-    padding: 4px 9px;
+    padding: 4px 10px;
     font-size: 10px;
+    line-height: 1.25;
+    gap: 5px;
   }
 
   .banner-slide-subtext {
@@ -10696,19 +10733,29 @@ h2 span {
   }
 
   .banner-slider-bullets {
-    bottom: 8px;
-    padding: 3px 8px;
-    gap: 6px;
+    bottom: 6px;
+    padding: 3px 6px;
+    gap: 5px;
   }
 
   .bullet-dot {
-    width: 24px;
-    height: 24px;
+    width: 6px;
+    height: 6px;
+  }
+
+  .bullet-dot::after {
+    inset: -9px -2.5px;
   }
 
   .bullet-inner {
-    width: 5px;
-    height: 5px;
+    width: 6px;
+    height: 6px;
+    border-width: 1px;
+  }
+
+  .bullet-dot:hover .bullet-inner,
+  .bullet-dot.active .bullet-inner {
+    transform: scale(1.15);
   }
 }
 
@@ -11330,4 +11377,69 @@ h2 span {
   .aeo-qa-container {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   GLOBAL CONTENT TEXT JUSTIFICATION (EDITORIAL DISCIPLINE ACROSS ALL PAGES)
+   Applies clean justified alignment to prose, descriptions, FAQs, legal copy,
+   and cards while keeping headings, buttons, badges, centered CTAs, formulas,
+   street addresses, and tabular cells cleanly aligned.
+   ========================================================================== */
+.hero-copy > p,
+.hero-copy .hero-lead,
+.intro-text p,
+.section-head > p,
+.value-grid article p,
+.callout-content p,
+.video-card-info p,
+.contact-card p,
+.product-card > p,
+.product-content > p,
+.page-hero > .container > p,
+.page-hero > .container > div > p,
+.contact-hero > .container > div > p,
+.customizer-hero-text p,
+.page-cta p,
+.story-section p,
+.deposit-text p,
+.capability-card p,
+.capacity-band p,
+.reason-grid article p,
+.quality-copy,
+.industry-desc,
+.industry-benefit-box > div > span,
+.industry-quote p,
+.product-hero-tagline,
+.in-short-box p,
+.prose-content p,
+.spec-footnote,
+.grade-faq-text,
+.sidebar-card.enquiry-card p,
+.customizer-header-bar p,
+.customizer-intro-banner p,
+.color-customization-callout .callout-text span,
+.modal-subtitle,
+.modal-in-short p,
+.modal-spec-note,
+.faq-summary-banner .summary-content p,
+.point-desc,
+.faq-legacy-text p,
+.aeo-definition-box p,
+.aeo-qa-card p,
+.blog-card p,
+.blog-article-prose p,
+.blog-article-prose li,
+.legal-content > .container > p,
+.legal-content > .container > ul li {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+/* Ensure flex-based content wrappers expand cleanly for right-edge alignment */
+.faq-summary-banner .summary-content,
+.point-text-block,
+.industry-benefit-box > div,
+.color-customization-callout .callout-text {
+  flex: 1;
+  min-width: 0;
 }

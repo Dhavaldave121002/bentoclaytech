@@ -53,7 +53,7 @@ export default function BlogDetailPage() {
             />
           </div>
           
-          <div style={{ fontSize: '17px', lineHeight: '1.85', color: 'var(--ink)' }}>
+          <div className="blog-article-prose" style={{ fontSize: '17px', lineHeight: '1.85', color: 'var(--ink)' }}>
             {article.content.split('\n\n').map((block, i) => {
               const trimmed = block.trim();
               if (!trimmed) return null;
