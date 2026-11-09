@@ -304,7 +304,7 @@ export default function RfqForm({
                   type="text"
                   required
                   autoComplete="organization"
-                  placeholder="Company or buyer organization"
+                  placeholder="Your company or organization"
                   value={formData.company}
                   onChange={handleChange}
                 />
@@ -337,14 +337,15 @@ export default function RfqForm({
               </div>
 
               <div className={`rfq-field ${fieldErrors.phone ? 'has-error' : ''}`}>
-                <label htmlFor={`${uid}-phone`}>WhatsApp / phone (with country code) *</label>
+                <label htmlFor={`${uid}-phone`}>WhatsApp / phone *</label>
                 <input
                   id={`${uid}-phone`}
                   name="phone"
                   type="tel"
                   required
                   autoComplete="tel"
-                  placeholder="+91 98XXXXXXXX or +971 50XXXXXXX"
+                  placeholder="e.g. +91 / +971 50XXXXXXX"
+                  title="Include country code, e.g. +91 or +971"
                   value={formData.phone}
                   onChange={handleChange}
                 />
@@ -378,7 +379,7 @@ export default function RfqForm({
                   name="portOrCity"
                   type="text"
                   required
-                  placeholder="e.g. Jebel Ali, Dammam, Houston, Ahmedabad, Mumbai"
+                  placeholder="e.g. Jebel Ali, Houston, Mumbai"
                   value={formData.portOrCity}
                   onChange={handleChange}
                 />
