@@ -5,6 +5,7 @@ import ProductCard from '../components/ProductCard';
 import ProductDetailSkeleton from '../components/ProductDetailSkeleton';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 import GradeCustomizer from '../components/GradeCustomizer';
+import RfqForm from '../components/RfqForm';
 import NotFoundPage from './NotFoundPage';
 import useScrollReveal from '../hooks/useScrollReveal';
 
@@ -505,6 +506,19 @@ export default function ProductDetailPage() {
           </div>
         </section>
       )}
+
+      {/* Embedded RFQ Form for this Grade */}
+      <section className="rfq-band section-pad">
+        <div className="container">
+          <RfqForm
+            id="product-rfq"
+            defaultProduct={product.slug}
+            heading={`Request a Quote for ${product.shortName}`}
+            subheading={`Share your quantity and destination port for ${product.name}. Our Bhavnagar desk confirms pricing, packing and dispatch schedule.`}
+            sourceLabel={`/products/${product.slug}`}
+          />
+        </div>
+      </section>
 
       {/* Formulation CTA */}
       <section className="page-cta">

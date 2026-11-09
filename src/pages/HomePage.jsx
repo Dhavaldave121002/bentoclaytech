@@ -12,6 +12,7 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import TeamVideoSection from '../components/TeamVideoSection';
 import HeroClayShowcase from '../components/HeroClayShowcase';
 import BentoclayHeroSlider from '../components/BentoclayHeroSlider';
+import RfqForm from '../components/RfqForm';
 
 export default function HomePage() {
   const [filter, setFilter] = useState('all');
@@ -290,13 +291,25 @@ export default function HomePage() {
             </p>
           </div>
           <div className="contact-actions">
-            <Link className="btn btn-white" to="/contact">
+            <Link className="btn btn-white" to="/contact#rfq">
               Request a quote <span>↗</span>
             </Link>
             <a className="phone" href="tel:+917435818628">
               Call us: +91 74358 18628
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Embedded RFQ Form Above Footer */}
+      <section className="rfq-band section-pad">
+        <div className="container">
+          <RfqForm
+            id="rfq"
+            heading="Request an Attapulgite Quotation"
+            subheading="Send your required grade, volume and destination port directly from our homepage. Our Kardej, Bhavnagar desk replies with pricing, packing and dispatch details."
+            sourceLabel="/"
+          />
         </div>
       </section>
 

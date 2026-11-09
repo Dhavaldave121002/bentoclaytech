@@ -131,13 +131,13 @@ export default function Navbar() {
             >
               About
             </NavLink>
-            <NavLink
-              to="/contact"
+            <Link
+              to="/contact#rfq"
               className="nav-cta"
               onClick={closeMenu}
             >
-              Request a quote <span>↗</span>
-            </NavLink>
+              Request Instant Quote <span>↗</span>
+            </Link>
           </nav>
         </div>
       </header>

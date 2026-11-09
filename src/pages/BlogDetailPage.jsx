@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { blogArticles } from '../data/blogData';
 import { products } from '../data/products';
+import RfqForm from '../components/RfqForm';
 import NotFoundPage from './NotFoundPage';
 
 export default function BlogDetailPage() {
@@ -141,12 +142,22 @@ export default function BlogDetailPage() {
           <div style={{ marginTop: '50px', padding: '36px', background: '#fdfbf7', border: '1px solid #ebdccb', borderRadius: '12px', textAlign: 'center' }}>
             <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Looking for High-Performance Attapulgite?</h3>
             <p style={{ color: 'var(--muted)', marginBottom: '24px', maxWidth: '540px', margin: '0 auto 24px' }}>
-              Bentoclay manufactures API-13A drilling clays, high-purity coatings thixotropes, and absorbent granules directly from Bhavnagar, Gujarat.
+              Bentoclay Tech manufactures API 13A drilling clays, coatings thixotropes, foundry binders and absorbent granules in Bhavnagar, Gujarat.
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/products" className="btn btn-primary">Explore Products <span>→</span></Link>
-              <Link to="/contact" className="btn btn-secondary">Request Specification Quote <span>↗</span></Link>
+              <Link to="/contact#rfq" className="btn btn-secondary">Request Specification Quote <span>↗</span></Link>
             </div>
+          </div>
+
+          <div style={{ marginTop: '48px' }}>
+            <RfqForm
+              id="blog-rfq"
+              defaultProduct={featuredProduct ? featuredProduct.slug : ''}
+              heading="Request Samples & Quotation"
+              subheading="Need lab evaluation samples, published data sheets or bulk dispatch pricing? Submit your requirement below."
+              sourceLabel={`/blog/${article.slug}`}
+            />
           </div>
         </div>
       </section>
