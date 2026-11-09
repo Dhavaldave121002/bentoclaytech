@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { FORM_CONFIG, getDirectContactLinks } from '../config/formConfig';
-import { getWhatsAppUrl, PHONE, TEL_URI } from '../data/site.config';
+import { BRAND_NAME, getWhatsAppUrl, PHONE, TEL_URI } from '../data/site.config.js';
+import { COUNTRIES } from '../data/countries.js';
 
 const GRADE_CUSTOMIZATION_CONFIGS = {
   'salt-gel': {
@@ -34,15 +35,15 @@ const GRADE_CUSTOMIZATION_CONFIGS = {
     ],
     defaultVisc: '30cps',
     viscOptions: [
-      { id: '30cps', label: '30 cps Min @ 600 rpm', sub: 'Strict API Spec 13A Section 12 compliance' },
-      { id: '35cps', label: '35 cps Premium Drilling', sub: 'Enhanced thixotropy in sea water fluids' }
+      { id: '30cps', label: '30 cps Min @ 600 rpm', sub: 'Meets API Spec 13A Section 12 baseline' },
+      { id: '35cps', label: '35 cps High-Viscosity Option', sub: 'Higher rheology target for sea water fluids' }
     ],
     defaultMoisture: '16pct',
     moistureOptions: [
-      { id: '16pct', label: 'Standard API Limit (Max 16%)', sub: 'Meeting API 13A Section 12 specification baseline' },
-      { id: '10pct', label: 'Reduced Moisture (Max 10%)', sub: 'Improved flowability & anti-clumping' }
+      { id: '16pct', label: 'Confirmed per batch COA (10% PDS / 16% API)', sub: 'Specify 10% PDS target or up to 16% API baseline' },
+      { id: '10pct', label: 'Low Moisture Target (Max 10%)', sub: 'Matches published PDS moisture target' }
     ],
-    recommendedUses: ['API Spec 13A Compliant Mud Systems', 'Seawater Drilling', 'Casing Cement Additive', 'Water Well Drilling']
+    recommendedUses: ['Saline & Oilfield Drilling Muds', 'Seawater Drilling', 'Casing Cement Additive', 'Water Well Drilling']
   },
   'natural-powder': {
     codePrefix: 'NP',
@@ -54,8 +55,8 @@ const GRADE_CUSTOMIZATION_CONFIGS = {
     ],
     defaultVisc: 'high_absorb',
     viscOptions: [
-      { id: 'high_absorb', label: 'High Liquid Absorption (120–150%)', sub: 'Active liquid pesticide carrier loading' },
-      { id: 'ultra_absorb', label: 'Ultra Absorption (180–220%)', sub: 'Maximum chemical impregnation capacity' },
+      { id: 'high_absorb', label: 'Standard Carrier Liquid Absorption', sub: 'Tested per lot for active pesticide carrier loading' },
+      { id: 'ultra_absorb', label: 'High Carrier Liquid Absorption', sub: 'High-porosity grade for chemical impregnation' },
       { id: 'suspension', label: 'Suspension Concentrate Grade', sub: 'Suspension stabilizing in aqueous agro-liquids' }
     ],
     defaultMoisture: '10pct',
@@ -76,8 +77,8 @@ const GRADE_CUSTOMIZATION_CONFIGS = {
     defaultVisc: 'suspension_flux',
     viscOptions: [
       { id: 'suspension_flux', label: 'Controlled Swelling & Suspension', sub: 'Prevents refractory wash sedimentation' },
-      { id: 'high_thixotropy', label: 'High Thixotropic Recovery', sub: 'Zero sag / dripping on vertical sand cores' },
-      { id: 'swelling_95', label: 'High Swelling Index (95+ ml)', sub: 'Superior bonding for metal casting flux' }
+      { id: 'high_thixotropy', label: 'High Thixotropic Recovery', sub: 'Supports clean vertical core coating' },
+      { id: 'swelling_95', label: 'Swelling Index (Min 95 ml)', sub: 'Suspending aid for metal casting flux' }
     ],
     defaultMoisture: '8pct',
     moistureOptions: [
@@ -117,9 +118,9 @@ const GRADE_CUSTOMIZATION_CONFIGS = {
     ],
     defaultVisc: 'absorb_180',
     viscOptions: [
-      { id: 'absorb_180', label: 'High Absorption Capacity (180–220%)', sub: 'Rapid liquid entrapment & odor encapsulation' },
-      { id: 'calcined_lvm', label: 'Calcined LVM (Low Volatile Matter)', sub: 'High particle crushing strength & zero mudding' },
-      { id: 'rvm_natural', label: 'RVM (Regular Volatile Matter)', sub: 'Maximum porosity and natural softness' }
+      { id: 'absorb_180', label: 'High Porosity & Liquid Retention', sub: 'Rapid liquid entrapment & odor encapsulation' },
+      { id: 'calcined_lvm', label: 'Calcined LVM (Low Volatile Matter)', sub: 'Hardened granule strength & low mudding' },
+      { id: 'rvm_natural', label: 'RVM (Regular Volatile Matter)', sub: 'Porous non-calcined absorbent granule' }
     ],
     defaultMoisture: '6pct',
     moistureOptions: [
@@ -175,8 +176,8 @@ const COLOR_OPTIONS = [
   },
   {
     id: 'custom_shade',
-    label: '✨ Any Custom Color / As Per Your Requirement',
-    sub: '100% Customized: We can manufacture & match any specific tone, brightness, or shade standard',
+    label: 'Custom Color / Shade On Request',
+    sub: 'Custom shading blended on request per formulation requirement and approved lab sample',
     swatchHex: 'conic-gradient(from 0deg, #ff4d4d, #f9ca24, #6ab04c, #22a6b3, #4834d4, #be2edd, #ff4d4d)',
     borderHex: '#b87936',
     code: 'CUSTOM',
@@ -266,40 +267,12 @@ const PACKAGING_OPTIONS = [
   { id: '1000kg', label: '1000 kg Jumbo Sack', weightKg: 1000, sub: '1 MT Bulk FIBC bag with loops' }
 ];
 
-const EXPORT_COUNTRIES = [
-  'India (Domestic)',
-  'United Arab Emirates (UAE)',
-  'Saudi Arabia (KSA)',
-  'Oman',
-  'Qatar',
-  'Kuwait',
-  'Bahrain',
-  'United States (USA)',
-  'United Kingdom (UK)',
-  'Germany',
-  'Netherlands',
-  'Italy',
-  'Spain',
-  'Singapore',
-  'Malaysia',
-  'Indonesia',
-  'Vietnam',
-  'Thailand',
-  'Australia',
-  'Egypt',
-  'South Africa',
-  'Kenya',
-  'Nigeria',
-  'Brazil',
-  'Other Global Destination'
-];
-
 const QUANTITY_OPTIONS = [
-  { id: 'sample', label: 'Lab Evaluation Sample (25 kg)', mt: 0.025, note: 'Air courier express sample with COA batch test report' },
+  { id: 'sample', label: 'Lab Evaluation Sample (25 kg)', mt: 0.025, note: 'Sample availability and batch COA confirmed against enquiry' },
   { id: 'trial', label: 'Pilot Plant Trial Batch (2 MT)', mt: 2, note: 'Ideal for industrial formulation & production validation' },
   { id: 'fcl20', label: '1 x 20ft FCL Container (~20 MT)', mt: 20, note: 'Standard full container load for maritime export' },
-  { id: 'multi_fcl', label: 'Multi-Container / Bulk Order (40–100 MT)', mt: 60, note: '2 to 5 FCL containers with scheduled plant dispatches' },
-  { id: 'custom_qty', label: '✨ Custom Quantity / Container Count (Specify Exact MT / FCLs)', mt: null, note: 'Enter your exact Metric Tons or Number of 20ft Containers' }
+  { id: 'multi_fcl', label: 'Multi-Container / Bulk Order (On Request)', mt: 60, note: 'Multiple FCL containers scheduled upon commercial order' },
+  { id: 'custom_qty', label: 'Custom Quantity / Container Count (Specify Exact MT / FCLs)', mt: null, note: 'Enter your exact Metric Tons or Number of 20ft Containers' }
 ];
 
 export default function GradeCustomizer({ product }) {
@@ -324,7 +297,7 @@ export default function GradeCustomizer({ product }) {
     company: '',
     email: '',
     phone: '',
-    country: 'India (Domestic)',
+    country: 'India',
     destination: '',
     notes: ''
   });
@@ -386,7 +359,7 @@ export default function GradeCustomizer({ product }) {
       `*Particle Size / Mesh:* ${currentMesh.label} (${currentMesh.sub})\n` +
       `*Target Viscosity / Rheology:* ${currentVisc.label}\n` +
       `*Moisture Specification:* ${currentMoisture.label}\n` +
-      `*Target Colour / Shade:* ${colorDisplay} (Any custom color available)\n` +
+      `*Target Colour / Shade:* ${colorDisplay} (Custom shades subject to lab verification)\n` +
       `*Packaging:* ${currentPackaging.label} (${palletized ? 'Palletized & Stretch-wrapped' : 'Loose Bags'})\n` +
       `*Volume Needed:* ${volumeDisplay}\n` +
       `*Calculated Units:* ${totalBags.toLocaleString()} Bags / ${totalPallets} Pallets / ~${totalContainers} FCLs\n` +
@@ -400,7 +373,7 @@ export default function GradeCustomizer({ product }) {
       `• Discharge Port / City: ${contact.destination || 'Not provided'}\n` +
       (contact.notes ? `• Specific Instructions: ${contact.notes}\n` : '') +
       `-----------------------------------------\n` +
-      `Sent from Bento Clay Tech ${product.shortName} Spec Builder`
+      `Sent from ${BRAND_NAME} ${product.shortName} Spec Builder`
     );
   };
 
@@ -420,7 +393,7 @@ export default function GradeCustomizer({ product }) {
           email: contact.email,
           phone: contact.phone,
           company: contact.company || 'N/A',
-          country: contact.country || 'India (Domestic)',
+          country: contact.country || 'India',
           destination_port: contact.destination ? `${contact.destination} (${contact.country})` : (contact.country || 'N/A'),
           product: product.name,
           spec_code: specCode,
@@ -431,7 +404,7 @@ export default function GradeCustomizer({ product }) {
           notes: contact.notes || 'None',
           message: specDetails,
           subject: subject,
-          from_name: 'Bentoclay Custom Grade Builder'
+          from_name: `${BRAND_NAME} Custom Grade Builder`
         };
 
         if (directLinks.cleanPhone && directLinks.cleanPhone !== 'Not provided') {
@@ -588,16 +561,16 @@ export default function GradeCustomizer({ product }) {
                 <span className="step-tag">04</span>
                 <div>
                   <h4>Mineral Colour & Shade Customization</h4>
-                  <small>Standard natural tones or 100% custom shade matching</small>
+                  <small>Natural mineral tones or custom shade matching on request</small>
                 </div>
               </div>
 
-              {/* Informational banner about full color customization */}
+              {/* Informational banner about custom color options */}
               <div className="color-customization-callout">
                 <span className="callout-icon">🎨</span>
                 <div className="callout-text">
-                  <strong>Any Custom Color / Shade Available:</strong>
-                  <span>Bentoclay can manufacture and blend attapulgite in <em>any required tone, brightness level, or color standard</em> as per your exact formulation or client sample.</span>
+                  <strong>Custom Shade Blending On Request:</strong>
+                  <span>Shade tone and brightness can be tailored on commercial request per your reference formulation or sample.</span>
                 </div>
               </div>
 
@@ -696,7 +669,7 @@ export default function GradeCustomizer({ product }) {
                 <span className="step-tag">05</span>
                 <div>
                   <h4>Export Packaging & Palletization</h4>
-                  <small>Multi-modal export shipping from Mundra / Pipavav Port</small>
+                  <small>Export shipments from Mundra, Pipavav and Nhava Sheva ports on request</small>
                 </div>
               </div>
               <div className="config-grid-three">
@@ -883,7 +856,7 @@ export default function GradeCustomizer({ product }) {
                     <div className="success-check">✓</div>
                     <h4>Inquiry Dispatched!</h4>
                     <p>
-                      Your custom specification <b>{specCode}</b> for <b>{effectiveMt} MT</b> has been received. Our Bhavnagar laboratory engineer will review viscosity and packaging requirements and reply within 24 hours.
+                      Your custom specification <b>{specCode}</b> for <b>{effectiveMt} MT</b> has been received. Our Bhavnagar laboratory engineer will review viscosity and packaging requirements and reply with quotation details.
                     </p>
                   </div>
                 ) : (
@@ -939,7 +912,7 @@ export default function GradeCustomizer({ product }) {
                         required
                         className="form-control form-select-country"
                       >
-                        {EXPORT_COUNTRIES.map((c) => (
+                        {COUNTRIES.map((c) => (
                           <option key={c} value={c}>
                             {c}
                           </option>

@@ -9,9 +9,6 @@ import {
 } from '../data/site.config';
 
 export default function AboutPage() {
-  const currentYear = new Date().getFullYear();
-  const yearsInOperation = Math.max(1, currentYear - 2023);
-
   const productsList = [
     { num: '01', name: 'API 13A Section 12 Attapulgite Powder', desc: 'Drilling-grade attapulgite powder; review the published grade requirements.', link: '/products/api-13a-section-12-attapulgite-powder' },
     { num: '02', name: 'Salt Gel Attapulgite Powder', desc: 'Attapulgite grade for saline drilling-fluid applications.', link: '/products/salt-gel-attapulgite-powder' },
@@ -75,24 +72,24 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Dynamic Experience Metrics Bar ─────────────────────── */}
+      {/* ── Verified Operational Highlights Bar ─────────────────── */}
       <section className="about-metrics-bar">
         <div className="container about-metrics-grid">
           <div className="about-metric-card">
-            <strong>{yearsInOperation}+</strong>
-            <span>Years of Direct<br />Operations</span>
-          </div>
-          <div className="about-metric-card">
-            <strong>28+</strong>
-            <span>Years Industry<br />Processing Expertise</span>
-          </div>
-          <div className="about-metric-card">
-            <strong>2,500 MT</strong>
-            <span>Annual Manufacturing<br />Capacity</span>
-          </div>
-          <div className="about-metric-card">
             <strong>06</strong>
             <span>Specialised Attapulgite<br />Product Grades</span>
+          </div>
+          <div className="about-metric-card">
+            <strong>25 kg</strong>
+            <span>HDPE Bags With PE Liner<br />&amp; 1 MT Bulk Sacks</span>
+          </div>
+          <div className="about-metric-card">
+            <strong>03</strong>
+            <span>Export Port Gateways<br />Mundra · Pipavav · Nhava Sheva</span>
+          </div>
+          <div className="about-metric-card">
+            <strong>COA</strong>
+            <span>Lot Testing Against<br />Published Data Sheets</span>
           </div>
         </div>
       </section>
@@ -132,16 +129,16 @@ export default function AboutPage() {
       <section className="deposit-section">
         <div className="container deposit-grid">
           <div className="deposit-text">
-            <span className="section-number">HIGH-QUALITY MINERAL DEPOSITS</span>
+            <span className="section-number">BHAVNAGAR MINERAL RESOURCE</span>
             <h2>
               Bhavnagar, Gujarat —<br />
-              <span>our natural resource advantage.</span>
+              <span>regional resource &amp; processing base.</span>
             </h2>
             <p>
-              Bhavnagar, Gujarat, India, is recognized as an important region for attapulgite deposits. The naturally occurring deposits in the region contain <strong>needle-shaped attapulgite structures associated with dolomite</strong>, providing a distinctive mineral resource for industrial processing.
+              Bhavnagar, Gujarat, India, is recognized as a key region for attapulgite (palygorskite) occurrences containing <strong>needle-shaped attapulgite crystals often associated with dolomite</strong>.
             </p>
             <p>
-              Our manufacturing operations are strategically located in Bhavnagar, close to the mineral resources. This enables us to maintain efficient control over raw-material sourcing, processing, quality, and supply — from the mine to the final 25 kg HDPE bag.
+              Our processing works in {ADDRESS.locality}, Bhavnagar operate close to regional clay sources, supporting controlled drying, pulverizing, screening and testing prior to dispatch in 25 kg HDPE bags with moisture-barrier inner liners.
             </p>
           </div>
           <div className="deposit-stats">
@@ -195,7 +192,7 @@ export default function AboutPage() {
               </h2>
             </div>
             <p>
-              With over 28 years of industry experience, our facilities include extruders, hammer mills, pulverizing and screening equipment — enabling manufacture to different particle sizes and specifications per customer requirements.
+              Our {ADDRESS.locality}, Bhavnagar processing facilities include extruders, hammer mills, pulverizing and screening equipment to classify attapulgite into controlled powder mesh cuts and 1–5 mm granules per buyer requirements.
             </p>
           </div>
           <div className="products-capability-grid">
@@ -210,14 +207,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Production Capacity Band ─────────────────────────────── */}
+      {/* ── Quality & Export Operations Band ───────────────────── */}
       <section className="capacity-band">
         <div className="container capacity-grid">
           <div>
-            <span className="section-number" style={{ color: '#d1ae8c' }}>ANNUAL PRODUCTION CAPACITY</span>
-            <h2 style={{ color: '#fff', marginTop: '12px' }}>Up to 2,500 metric tons per year.</h2>
+            <span className="section-number" style={{ color: '#d1ae8c' }}>QUALITY &amp; EXPORT OPERATIONS</span>
+            <h2 style={{ color: '#fff', marginTop: '12px' }}>Specification-led milling and dispatch from Bhavnagar.</h2>
             <p style={{ color: '#cbb8ad', fontSize: '16px', lineHeight: '1.75', marginTop: '18px', maxWidth: '600px' }}>
-              We focus on consistent quality, reliable supply, customised specifications, and export-oriented manufacturing — serving customers across domestic and international markets.
+              We focus on published data-sheet compliance, lot-wise testing and export shipments from Mundra, Pipavav and Nhava Sheva ports on request.
             </p>
           </div>
           <div className="capacity-actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px' }}>

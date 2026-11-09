@@ -4,19 +4,19 @@ import { Link } from 'react-router-dom';
 const bannerSlides = [
   {
     id: 'attapulgite-mines',
-    title: 'ATTAPULGITE MINING',
-    subtitle: 'Well Established Quarry Infrastructure',
-    tag: 'Direct Open-Pit Mining & Processing in Bhavnagar, Gujarat',
+    title: 'ATTAPULGITE PROCESSING',
+    subtitle: 'Milling & Grade Classification',
+    tag: 'Processed and Packed in Kardej, Bhavnagar, Gujarat',
     image: '/assets/banners/banner-attapulgite-mines.jpg',
-    alt: 'Open-pit attapulgite quarry with mining equipment and a bowl of clay',
+    alt: 'Attapulgite mineral landscape with industrial processing equipment and sample bowl',
     link: '/about',
     ctaText: 'Our Infrastructure',
   },
   {
     id: 'drilling-clay',
     title: 'API-13A DRILLING CLAY',
-    subtitle: 'Offshore & Deep Well Mud Systems',
-    tag: 'API Spec 13A Section 12 Compliant',
+    subtitle: 'Saltwater & Brine Mud Systems',
+    tag: 'Manufactured to meet API 13A Section 12 requirements',
     image: '/assets/banners/banner-drilling-api13a.jpg',
     alt: 'Offshore drilling rig at sunset beside a bowl of attapulgite drilling clay',
     link: '/products/api-13a-section-12-attapulgite-powder',
@@ -26,7 +26,7 @@ const bannerSlides = [
     id: 'paint-premium-325',
     title: 'PREMIUM 325 THIXOTROPE',
     subtitle: 'Paint & Coatings Rheology Modifier',
-    tag: 'Superfine 325 Mesh · 210 m²/g High Surface Area',
+    tag: 'Superfine 325 Mesh (< 44 μm) · Brookfield 1200–1600 cP',
     image: '/assets/banners/banner-paint-premium325.jpg',
     alt: 'Mineral testing laboratory and a bowl of Premium 325 attapulgite powder',
     link: '/products/premium-325-attapulgite-powder',
@@ -34,9 +34,9 @@ const bannerSlides = [
   },
   {
     id: 'export-packaging',
-    title: 'GLOBAL EXPORT SUPPLY',
-    subtitle: 'Container Shipping via Mundra Port',
-    tag: '25 Kg HDPE Sacks with PE Moisture Liner',
+    title: 'EXPORT & BULK SUPPLY',
+    subtitle: 'Mundra, Pipavav & Nhava Sheva Ports',
+    tag: '25 kg HDPE Sacks with PE Moisture Liner',
     image: '/assets/banners/banner-export-packaging.jpg',
     alt: 'Container port beside a Bento Clay Tech 25 kg attapulgite sack',
     link: '/products',
@@ -228,35 +228,35 @@ export default function BentoclayHeroSlider() {
         </div>
       </div>
 
-      {/* High-Conversion Industrial Trust Badges Strip */}
-      <div className="hero-trust-strip" aria-label="Quality & Infrastructure Certifications">
+      {/* Industrial Specification Highlights Strip */}
+      <div className="hero-trust-strip" aria-label="Specification and Processing Highlights">
         <div className="container hero-trust-grid">
           <div className="trust-badge-item">
             <span className="trust-badge-icon">🛡️</span>
             <div className="trust-badge-text">
               <strong>API Spec 13A Section 12</strong>
-              <small>Viscosity meeting API 13A Section 12 specification (≥ 35 cps)</small>
+              <small>Manufactured to meet API 13A Sec 12 (Min 30 cps) · Tested per API RP 13B-1</small>
             </div>
           </div>
           <div className="trust-badge-item">
             <span className="trust-badge-icon">🏭</span>
             <div className="trust-badge-text">
-              <strong>Captive Mine & Plant</strong>
-              <small>Bhavnagar, Gujarat Works</small>
+              <strong>Bhavnagar Processing Works</strong>
+              <small>Kardej, Bhavnagar, Gujarat, India</small>
             </div>
           </div>
           <div className="trust-badge-item">
             <span className="trust-badge-icon">🚢</span>
             <div className="trust-badge-text">
-              <strong>Mundra Port Dispatch</strong>
-              <small>Worldwide Container Shipping</small>
+              <strong>Port Dispatch On Request</strong>
+              <small>Mundra, Pipavav &amp; Nhava Sheva</small>
             </div>
           </div>
           <div className="trust-badge-item">
             <span className="trust-badge-icon">📦</span>
             <div className="trust-badge-text">
               <strong>25 Kg Moisture Barrier</strong>
-              <small>Export HDPE Sacks with PE Liner</small>
+              <small>HDPE Sacks with PE Inner Liner</small>
             </div>
           </div>
         </div>

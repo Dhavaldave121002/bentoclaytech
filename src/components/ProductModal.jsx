@@ -100,7 +100,7 @@ export default function ProductModal({ product, onClose }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="pds-badge pds-link-btn"
-                title={`Download Official ${product.name} Published PDS (PDF)`}
+                title={`Download ${product.name} Published PDS (PDF)`}
               >
                 📄 Download Published PDS (PDF) ↓
               </a>

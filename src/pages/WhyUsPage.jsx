@@ -79,14 +79,14 @@ export default function WhyUsPage() {
             <b>02</b>
             <h3>Published data sheets</h3>
             <p>
-              Requirements — and reported results meeting API 13A Section 12 specification where the data sheet provides them — are shown exactly as tested on daily production composite samples. Download official PDS on any <Link to="/products" className="seo-keyword-link">product grade page</Link>.
+              Requirements and physical test limits — manufactured to meet API 13A Section 12 requirements where stated on the data sheet and tested per API RP 13B-1 — are measured on composite production samples. Download published PDS on any <Link to="/products" className="seo-keyword-link">product grade page</Link>.
             </p>
           </article>
           <article className="reveal-on-scroll stagger-3">
             <b>03</b>
             <h3>Powder & granules</h3>
             <p>
-              From <Link to="/products/premium-325-attapulgite-powder" className="seo-keyword-link">325 mesh (44 μm) micronised powders</Link> through to <Link to="/products/attapulgite-natural-granules-1-5mm" className="seo-keyword-link">1–5 mm porous absorbent granules</Link> produced from our high-purity Bhavnagar deposits.
+              From <Link to="/products/premium-325-attapulgite-powder" className="seo-keyword-link">325 mesh (44 μm) micronised powders</Link> through to <Link to="/products/attapulgite-natural-granules-1-5mm" className="seo-keyword-link">1–5 mm porous absorbent granules</Link> processed in our Bhavnagar works from regional attapulgite mineral.
             </p>
           </article>
           <article className="reveal-on-scroll stagger-4">

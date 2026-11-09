@@ -51,51 +51,51 @@ export default function TermsConditionsPage() {
 
           <h3>1. Scope of Agreement</h3>
           <p style={{ marginBottom: '24px' }}>
-            These General Terms and Conditions govern all offers, proforma invoices, purchase orders, sales contracts, and shipments of Attapulgite (Palygorskite) powders, granules, and related mineral products entered into between Bento Clay Tech ("Manufacturer / Seller") and the purchasing entity ("Buyer / Client"). Any differing terms proposed by the Buyer shall not apply unless expressly agreed upon in writing by an authorized representative of Bento Clay Tech.
+            These General Terms and Conditions govern offers, proforma invoices, purchase orders, sales contracts, and shipments of Attapulgite (Palygorskite) powders, granules, and related mineral products entered into between {LEGAL_NAME} ({BRAND_NAME}) ("Manufacturer / Seller") and the purchasing entity ("Buyer / Client"). Differing buyer terms apply only when expressly agreed in writing by {BRAND_NAME}.
           </p>
           
           <h3 style={{ marginTop: '36px' }}>2. Product Specifications, Quality & Certificate of Analysis (COA)</h3>
           <p style={{ marginBottom: '16px' }}>
-            All standard grades (Salt Gel, API-13A Section 12, Natural Powder, Flux Fine-200, Premium 325, and Natural Granules) are manufactured in accordance with our published Technical Data Sheets (PDS).
+            All standard grades (Salt Gel, API-13A Section 12, Natural Powder, Flux Fine-200, Premium 325, and Natural Granules) are manufactured against published Product Data Sheets (PDS). Describing drilling clay as manufactured to meet API Specification 13A Section 12 requirements (tested per API RP 13B-1) does not imply an API Monogram license.
           </p>
           <ul style={{ paddingLeft: '20px', marginBottom: '24px', color: 'var(--muted)' }}>
-            <li><strong>Batch COA:</strong> Every commercial dispatch is accompanied by an authentic manufacturer Certificate of Analysis confirming viscosity (Fann dial reading), wet sieve residue (ASTM mesh), moisture content, and chemical parameters.</li>
-            <li><strong>Tolerance Margins:</strong> Natural mineral products may exhibit minor natural variations in trace mineralogy that do not impair active rheological or suspension functionality.</li>
-            <li><strong>Pre-Shipment Inspection:</strong> Buyers are entitled to appoint third-party inspection agencies (e.g., SGS, Bureau Veritas, Intertek) for independent testing at the factory or load port prior to dispatch, with inspection fees borne by the Buyer.</li>
+            <li><strong>Batch COA:</strong> Lot-wise Certificate of Analysis reporting is prepared on production batches covering applicable physical parameters (Fann 35 viscosity, wet sieve residue, moisture or chemical assay per grade) on order confirmation.</li>
+            <li><strong>Tolerance Margins:</strong> Natural mineral products may exhibit minor variations in trace mineralogy that do not impair functional specifications within published data-sheet tolerances.</li>
+            <li><strong>Pre-Shipment Inspection:</strong> Buyers may appoint independent third-party inspection agencies at the works or load port prior to dispatch, with inspection fees borne by the Buyer unless otherwise agreed in writing.</li>
           </ul>
 
           <h3 style={{ marginTop: '36px' }}>3. Custom Formulations & Tailored Mineral Shades</h3>
           <p style={{ marginBottom: '24px' }}>
-            Where goods are manufactured against custom recipe codes (e.g., tailored mesh cuts, specific viscosity limits, or custom color shades like Off-White, Cream Tan, Buff Beige, or customer sample matching), the Seller will manufacture to the agreed target specification within commercially recognized tolerances. Production begins upon written approval of the sample or formulation code.
+            Where material is supplied to custom particle sizing, moisture targets or colour shade requirements, manufacturing commences upon written buyer approval of the target specification and agreed lot tolerances.
           </p>
 
           <h3 style={{ marginTop: '36px' }}>4. Export Packaging, Palletization & Containerization</h3>
           <p style={{ marginBottom: '16px' }}>
-            Standard export consignments are packaged in new, heavy-duty 25 kg multi-wall woven HDPE bags with inner extruded polyethylene (PE) moisture barrier liners.
+            Standard packaging consists of 25 kg woven HDPE bags with inner polyethylene (PE) moisture-barrier liners, or 1 MT bulk bags as confirmed on quotation.
           </p>
           <ul style={{ paddingLeft: '20px', marginBottom: '24px', color: 'var(--muted)' }}>
-            <li><strong>ISPM-15 Heat-Treated Pallets:</strong> When palletization is requested, pallets comply strictly with international phytosanitary standard ISPM-15, unitized with heavy-duty corner protectors and multi-layer waterproof stretch wrapping.</li>
-            <li><strong>Container Stuffing:</strong> Standard 20ft maritime containers are loaded to approximately 20 to 22 Metric Tons depending on road weight regulations and destination port allowances.</li>
+            <li><strong>ISPM-15 Pallets:</strong> Heat-treated ISPM-15 palletization with stretch film and corner protection is arranged where specified in the sales contract.</li>
+            <li><strong>Container Loading:</strong> Typical 20ft FCL container stuffing weights (~20 to 22 MT depending on bag format and destination road limits) are confirmed on the Proforma Invoice.</li>
           </ul>
 
-          <h3 style={{ marginTop: '36px' }}>5. Shipping Terms & Incoterms 2020</h3>
+          <h3 style={{ marginTop: '36px' }}>5. Shipping Terms & Incoterms</h3>
           <p style={{ marginBottom: '24px' }}>
-            Shipments are executed under International Commercial Terms (Incoterms® 2020) as specified on the Proforma Invoice (typically <strong>FOB Pipavav Port / FOB Mundra Port</strong>, <strong>CIF</strong>, or <strong>CFR</strong> Destination Port). Risk of loss transfers in accordance with the specified Incoterm. Dispatch dates communicated are estimates based on production scheduling and vessel availability.
+            Shipments are executed under agreed Incoterms (EXW Bhavnagar, FOB Mundra / Pipavav / Nhava Sheva, CIF or CFR destination port) as stated on the Proforma Invoice. Risk of loss transfers per the agreed Incoterm, and dispatch schedules are confirmed against production and vessel availability.
           </p>
 
           <h3 style={{ marginTop: '36px' }}>6. Sample Evaluation Policy</h3>
           <p style={{ marginBottom: '24px' }}>
-            Laboratory evaluation samples (1 kg to 25 kg) are provided to qualified industrial buyers and formulation laboratories for trial testing and quality verification. Sample materials are provided for evaluation purposes only and remain representative of current production lots.
+            Requests for laboratory evaluation samples may be submitted through the RFQ form. Sample availability, quantity, documentation and courier arrangements are confirmed against commercial enquiries.
           </p>
 
           <h3 style={{ marginTop: '36px' }}>7. Commercial Terms & Payment</h3>
           <p style={{ marginBottom: '24px' }}>
-            Payment terms are established on each Proforma Invoice and Sales Contract, commonly comprising Irrevocable Letter of Credit (L/C at sight) from a prime international bank, or Telegraphic Transfer (T/T Advance + balance against bill of lading copies). All banking charges in the buyer's country are for the buyer's account.
+            Payment terms and minimum order quantities (MOQ) are stated on each Proforma Invoice and sales contract, typically agreed via Letter of Credit (L/C) or Telegraphic Transfer (T/T). Banking charges outside India are borne by the Buyer unless otherwise agreed.
           </p>
 
           <h3 style={{ marginTop: '36px' }}>8. Technical Advice Disclaimer & Limitation of Liability</h3>
           <p style={{ marginBottom: '24px' }}>
-            Technical advice, formulation guidelines, and performance suggestions provided verbally or in writing by Bentoclay Claytech representatives are offered in good faith based on laboratory experience. However, because application conditions, blending equipment, and raw material interactions vary widely across client facilities, the Buyer must independently evaluate the suitability of our product for their specific operational requirements. The Seller's maximum liability for any claim shall not exceed the invoice value of the specific batch in dispute.
+            Technical guidance and data sheets provided by {BRAND_NAME} are offered in good faith for industrial evaluation. Because mixing shear, water chemistry and formulation inputs vary by plant, Buyers must independently validate product suitability for their process. Seller liability for any proven batch claim shall not exceed the invoice value of the specific lot in dispute.
           </p>
 
           <h3 style={{ marginTop: '36px' }}>9. Governing Law & Jurisdiction</h3>

@@ -24,7 +24,7 @@ export default function ApplicationsPage() {
               <em>by Industry</em>
             </h1>
             <p>
-              From saline drilling mud to premium architectural coatings, attapulgite brings valuable rheology, absorption, binding and stability to demanding industrial processes. Specialized attapulgite clay for drilling mud maintains stable rheology in saturated brine and deepwater formations, while micronized grades serve as premium attapulgite for paint thickeners, binder carriers in foundry washes, and absorbent attapulgite for cat litter formulations.
+              From saline drilling mud to architectural coatings, attapulgite brings rheology control, absorption, binding and suspension stability to demanding industrial processes. Specialized drilling grades maintain viscosity in saturated brine formations, while micronised 325 mesh powder serves as a thixotrope in paints, Flux Fine-200 suspends foundry core washes, and screened 1–5 mm granules serve absorbents and pet care.
             </p>
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 24px' }}>
               <Link to="/contact" className="btn btn-primary" title="Request commercial quote for industrial attapulgite applications">
@@ -71,7 +71,7 @@ export default function ApplicationsPage() {
                 <span>performance mapping.</span>
               </h2>
             </div>
-            <p>Select any grade to view parameters and specifications meeting API 13A Section 12 specification.</p>
+            <p>Select any recommended grade to review published data sheet parameters, test limits and packing formats.</p>
           </div>
 
           <div className="industry-grid">

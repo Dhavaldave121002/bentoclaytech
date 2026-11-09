@@ -4,9 +4,9 @@ const VIDEO_LIST = [
   {
     id: 'video2',
     stage: 'STAGE 01',
-    pill: 'Mine Sourcing & Sorting',
-    title: 'Captive Mine Ore Sourcing & Sorting',
-    desc: 'Careful selection of high-grade mineral strata, selective in-pit excavation, and manual quality sorting directly at our mining lease.',
+    pill: 'Ore Selection & Sorting',
+    title: 'Raw Clay Ore Selection & Sorting',
+    desc: 'Selective sorting of attapulgite clay lumps by colour tone and mineral grade criteria prior to kiln drying.',
     src: '/videos/video2.mp4',
     captionSrc: '/videos/video2.en.vtt',
     altSrc: '/video2.mp4',
@@ -17,9 +17,9 @@ const VIDEO_LIST = [
   {
     id: 'video1',
     stage: 'STAGE 02',
-    pill: 'Heavy Excavation & Extraction',
-    title: 'Active Mine Excavation & Earthmoving',
-    desc: 'Continuous heavy excavation, overburden stripping, and high-capacity earthmoving by our mining team to unearth high-purity clay seams.',
+    pill: 'Excavation & Handling',
+    title: 'Mineral Handling & Feeding Operations',
+    desc: 'Controlled excavation and raw mineral handling to segregate clean attapulgite seams for industrial milling.',
     src: '/videos/video1.mp4',
     captionSrc: '/videos/video1.en.vtt',
     altSrc: '/video1.mp4',
@@ -31,8 +31,8 @@ const VIDEO_LIST = [
     id: 'video3',
     stage: 'STAGE 03',
     pill: 'Haulage & Stockpiling',
-    title: 'Deposit Haulage & Batch Stockpiling',
-    desc: 'Systematic raw material stockpiling, grade-wise batch segregation, and dedicated haulage from the quarry floor to processing facilities.',
+    title: 'Yard Stockpiling & Plant Haulage',
+    desc: 'Grade-wise raw material stockpiling and truck haulage into the Kardej, Bhavnagar processing works.',
     src: '/videos/video3.mp4',
     captionSrc: '/videos/video3.en.vtt',
     altSrc: '/video3.mp4',
@@ -215,14 +215,14 @@ export default function TeamVideoSection() {
         {/* Section Header */}
         <div className="section-head reveal-on-scroll">
           <div>
-            <span className="section-number">OUR CAPTIVE MINES & EXTRACTION</span>
+            <span className="section-number">RAW MATERIAL SORTING &amp; HANDLING</span>
             <h2>
-              Direct From Source:<br />
-              <span>Our Captive Mines & Extraction in Action.</span>
+              Field &amp; Plant Workflow:<br />
+              <span>Attapulgite Sorting &amp; Processing.</span>
             </h2>
           </div>
           <p>
-            Take a direct look at our raw material mining operations. From active mineral deposit excavation to in-pit grading and raw batch haulage, our captive mining sites ensure abundant, consistent, and uninterrupted crude attapulgite and bentonite reserves.
+            View our raw mineral sorting, batch segregation and plant haulage workflow in Bhavnagar, Gujarat ahead of controlled drying, milling, screening and laboratory inspection.
           </p>
         </div>
 
@@ -244,7 +244,7 @@ export default function TeamVideoSection() {
                 {item.isFeatured && (
                   <div className="featured-crown-badge">
                     <span className="star-icon">★</span>
-                    <span>CORE MINING OPERATIONS</span>
+                    <span>CORE FIELD OPERATIONS</span>
                   </div>
                 )}
 

@@ -188,7 +188,7 @@ export default function HomePage() {
                 <span>not generic clay.</span>
               </h2>
             </div>
-            <p>From mineral grading to final export packaging, every parameter is verified to standard data sheets. As a dedicated attapulgite manufacturer Gujarat and attapulgite manufacturer Bhavnagar, we manage captive deposits to guarantee uniform batch quality.</p>
+            <p>Every lot is milled, screened and tested at our Kardej, Bhavnagar processing works in Gujarat against published data sheet requirements for domestic buyers and export shipments on request.</p>
           </div>
 
           <div className="value-grid">
@@ -196,25 +196,25 @@ export default function HomePage() {
               <b>01</b>
               <span className="value-icon">⌁</span>
               <h3>Parameter-controlled</h3>
-              <p>Grades are controlled on the value your process depends on: 600 rpm viscosity, mesh, BET surface area or oil absorption.</p>
+              <p>Grades are controlled on the physical value your formulation requires: 600 rpm Fann viscosity, wet sieve residue, Brookfield viscosity or swelling index.</p>
             </article>
             <article className="reveal-on-scroll stagger-2">
               <b>02</b>
               <span className="value-icon">◎</span>
               <h3>Published data sheets</h3>
-              <p>Requirements and laboratory test results meeting API 13A Section 12 specification are shown exactly as tested and printed without alteration.</p>
+              <p>Drilling-grade requirements are manufactured to meet API Specification 13A Section 12 and tested per API RP 13B-1 on daily composite production samples.</p>
             </article>
             <article className="reveal-on-scroll stagger-3">
               <b>03</b>
               <span className="value-icon">◇</span>
-              <h3>Powder & granules</h3>
-              <p>Specialized fine micronised powders through to 1–5 mm porous ball granules from the same pure mineral deposit, supplying attapulgite for foundry, attapulgite for paint, attapulgite for animal feed, and attapulgite for cat litter.</p>
+              <h3>Powder &amp; granules</h3>
+              <p>Processed across micronised 325 mesh powders, 200 mesh industrial and foundry grades, and screened 1–5 mm non-swelling absorbent granules.</p>
             </article>
             <article className="reveal-on-scroll stagger-4">
               <b>04</b>
               <span className="value-icon">↗</span>
               <h3>Export-ready packing</h3>
-              <p>25 kg HDPE moisture-proof bags with inner liner, palletized and dispatched from Bhavnagar, Gujarat. Our logistics operations serve as an attapulgite supplier Mundra port for attapulgite powder export from India, API 13A attapulgite export, and competitive attapulgite FOB Mundra and attapulgite CIF supplier terms.</p>
+              <p>Packed in 25 kg HDPE bags with PE inner liner or 1 MT bulk bags on request. Export shipments from Mundra, Pipavav and Nhava Sheva ports on request under EXW, FOB, CIF or CFR terms.</p>
             </article>
           </div>
         </div>
@@ -228,11 +228,11 @@ export default function HomePage() {
               <span className="section-number">04 / INDUSTRIES SERVED</span>
               <h2>
                 Where our attapulgite<br />
-                <span>is specified worldwide.</span>
+                <span>serves industrial processes.</span>
               </h2>
             </div>
             <p>
-              Engineered for extreme salinity, high heat, and specialized thixotropy across 16 global industrial sectors.
+              Formulated for saline drilling fluids, industrial coatings rheology, foundry core washes and absorbent applications across 16 sectors.
             </p>
           </div>
 

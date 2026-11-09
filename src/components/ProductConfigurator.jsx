@@ -1,7 +1,8 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FORM_CONFIG, getDirectContactLinks } from '../config/formConfig';
-import { PHONE, TEL_URI, getWhatsAppUrl } from '../data/site.config';
+import { BRAND_NAME, PHONE, TEL_URI, getWhatsAppUrl } from '../data/site.config.js';
+import { COUNTRIES } from '../data/countries.js';
 
 const APPLICATIONS = [
   { id: 'paints', label: 'Paints & Coatings', icon: '🎨', defaultMesh: '325', defaultVisc: 'brookfield', base: 'Premium 325' },
@@ -22,11 +23,11 @@ const FORM_OPTIONS = [
 ];
 
 const VISCOSITY_OPTIONS = [
-  { id: 'api', label: 'API-13A Standard (30–35 cps)', sub: '600 rpm Fann dial · Saline mud rheology' },
-  { id: 'high_gel', label: 'High Gel Strength (36–42 cps)', sub: 'Enhanced thixotropy for deep-water / brine' },
+  { id: 'api', label: 'API-13A Standard (Min 30 cps)', sub: '600 rpm Fann 35 dial · Saline mud rheology' },
+  { id: 'high_gel', label: 'Salt Gel Viscosity (Min 35 cps)', sub: 'Tighter salt-water / brine suspension limit' },
   { id: 'brookfield', label: 'Brookfield Thixotropy (1200–1600 cP)', sub: 'Shear-thinning anti-sag for coatings & sealants' },
-  { id: 'swelling', label: 'High Swelling Index (95+ ml)', sub: 'Controlled suspension for metal casting fluxes' },
-  { id: 'absorb', label: 'High Liquid Absorption (180–220%)', sub: 'Porous lattice fluid retention & odor control' }
+  { id: 'swelling', label: 'Swelling Index (Min 95 ml)', sub: 'Controlled suspension for metal casting fluxes' },
+  { id: 'absorb', label: 'Porous Absorbent Retention Grade', sub: 'Porous lattice fluid retention & odor control' }
 ];
 
 const MOISTURE_OPTIONS = [
@@ -69,8 +70,8 @@ const COLOR_OPTIONS = [
   },
   {
     id: 'custom_shade',
-    label: '✨ Any Custom Color / As Per Client Requirement',
-    sub: '100% Customized: We can manufacture & match any specific tone, brightness, or shade standard',
+    label: 'Custom Color / Shade On Request',
+    sub: 'Custom shading blended on request per formulation requirement and approved sample',
     swatchHex: 'conic-gradient(from 0deg, #ff4d4d, #f9ca24, #6ab04c, #22a6b3, #4834d4, #be2edd, #ff4d4d)',
     borderHex: '#b87936',
     code: 'CUSTOM',
@@ -160,40 +161,12 @@ const PACKAGING_OPTIONS = [
   { id: '1000kg', label: '1000 kg Jumbo Big Bag', weightKg: 1000, sub: '1 MT Bulk FIBC sack with 4 corner lifting loops' }
 ];
 
-const EXPORT_COUNTRIES = [
-  'India (Domestic)',
-  'United Arab Emirates (UAE)',
-  'Saudi Arabia (KSA)',
-  'Oman',
-  'Qatar',
-  'Kuwait',
-  'Bahrain',
-  'United States (USA)',
-  'United Kingdom (UK)',
-  'Germany',
-  'Netherlands',
-  'Italy',
-  'Spain',
-  'Singapore',
-  'Malaysia',
-  'Indonesia',
-  'Vietnam',
-  'Thailand',
-  'Australia',
-  'Egypt',
-  'South Africa',
-  'Kenya',
-  'Nigeria',
-  'Brazil',
-  'Other Global Destination'
-];
-
 const QUANTITY_OPTIONS = [
-  { id: 'sample', label: 'Lab Evaluation Sample (25 kg)', mt: 0.025, note: 'Dispatched via express air/courier with COA' },
+  { id: 'sample', label: 'Lab Evaluation Sample (25 kg)', mt: 0.025, note: 'Sample availability and batch COA confirmed on enquiry' },
   { id: 'trial', label: 'Trial Batch (2 Metric Tons)', mt: 2, note: 'Ideal for industrial pilot plant testing' },
   { id: 'fcl20', label: '1 x 20ft FCL (~20 Metric Tons)', mt: 20, note: 'Standard full container load for maritime export' },
-  { id: 'multi_fcl', label: 'Multi-Container / Bulk Order (40–100 MT)', mt: 60, note: '2 to 5 FCL containers with scheduled plant dispatches' },
-  { id: 'custom_qty', label: '✨ Custom Quantity / Container Count (Specify Exact MT / FCLs)', mt: null, note: 'Enter your exact Metric Tons or Number of 20ft Containers' }
+  { id: 'multi_fcl', label: 'Multi-Container / Bulk Order (On Request)', mt: 60, note: 'Multiple FCL containers scheduled upon commercial order' },
+  { id: 'custom_qty', label: 'Custom Quantity / Container Count (Specify Exact MT / FCLs)', mt: null, note: 'Enter your exact Metric Tons or Number of 20ft Containers' }
 ];
 
 export default function ProductConfigurator({ preSelectedGrade = null, onInquirySent = null }) {
@@ -228,7 +201,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
     company: '',
     email: '',
     phone: '',
-    country: 'India (Domestic)',
+    country: 'India',
     destination: '',
     notes: ''
   });
@@ -302,7 +275,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
       `*Physical Form & Mesh:* ${currentForm.label} (${currentForm.sub})\n` +
       `*Viscosity / Rheology:* ${currentVisc.label}\n` +
       `*Free Moisture Limit:* ${currentMoisture.val} (${currentMoisture.label})\n` +
-      `*Mineral Tone / Colour:* ${colorDisplay} (Any custom color available)\n` +
+      `*Mineral Tone / Colour:* ${colorDisplay} (Custom shades subject to lab verification)\n` +
       `*Packaging:* ${currentPackaging.label} (${palletized ? 'Palletized & Shrink-wrapped' : 'Unpalletized / Loose'})\n` +
       `*Required Quantity:* ${volumeDisplay}\n` +
       `*Calculated Units:* ${totalBags.toLocaleString()} Bags / ${totalPallets} Pallets / ~${totalContainers} FCL Containers\n` +
@@ -316,7 +289,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
       `• Discharge Port / City: ${contact.destination || 'Not specified'}\n` +
       (contact.notes ? `• Special Requirements: ${contact.notes}\n` : '') +
       `-----------------------------------------\n` +
-      `Sent via Bentoclay Claytech Online Configurator`
+      `Sent via ${BRAND_NAME} Online Configurator`
     );
   };
 
@@ -336,7 +309,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
           email: contact.email,
           phone: contact.phone,
           company: contact.company || 'N/A',
-          country: contact.country || 'India (Domestic)',
+          country: contact.country || 'India',
           destination_port: contact.destination ? `${contact.destination} (${contact.country})` : (contact.country || 'N/A'),
           application: currentApp.label,
           spec_code: specCode,
@@ -347,7 +320,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
           notes: contact.notes || 'None',
           message: specDetails,
           subject: subject,
-          from_name: 'Bentoclay Online Configurator'
+          from_name: `${BRAND_NAME} Online Configurator`
         };
 
         if (directLinks.cleanPhone && directLinks.cleanPhone !== 'Not provided') {
@@ -519,15 +492,15 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
               <h3>Mineral Colour & Appearance Selection</h3>
             </div>
             <p className="config-desc">
-              Select standard natural mineral tone or specify 100% custom shade matching:
+              Select natural mineral tone or request custom shade matching:
             </p>
 
-            {/* Reassuring Banner for Any Color Customization */}
+            {/* Reassuring Banner for Custom Color Options */}
             <div className="color-customization-callout">
               <span className="callout-icon">🎨</span>
               <div className="callout-text">
-                <strong>Any Color Customization Available:</strong>
-                <span>We can manufacture and blend attapulgite in <em>any required tone, brightness level, or color standard</em> as per your exact application needs.</span>
+                <strong>Custom Shade Blending On Request:</strong>
+                <span>Shade tone and brightness can be tailored on commercial request per your reference formulation or sample.</span>
               </div>
             </div>
 
@@ -727,7 +700,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
             <div className="spec-sheet-header">
               <span className="spec-eyebrow">CUSTOM SPECIFICATION SHEET</span>
               <h4 className="spec-code-title">{specCode}</h4>
-              <span className="spec-status-pill">✓ 100% Formulation Compatible</span>
+              <span className="spec-status-pill">✓ Baseline Parameter Summary</span>
             </div>
 
             <div className="spec-meta-grid">
@@ -803,7 +776,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
                 <div className="custom-success-banner" role="alert">
                   <div className="success-icon">✓</div>
                   <strong>Custom Specification Submitted!</strong>
-                  <p>Our Bhavnagar technical team has received recipe <b>{specCode}</b> for <b>{effectiveMt} MT</b> and will reply within 24 hours.</p>
+                  <p>Our Bhavnagar technical team has received recipe <b>{specCode}</b> for <b>{effectiveMt} MT</b> and will reply with quotation and availability details.</p>
                 </div>
               ) : (
                 <>
@@ -856,7 +829,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
                       required
                       className="form-control form-select-country"
                     >
-                      {EXPORT_COUNTRIES.map((c) => (
+                      {COUNTRIES.map((c) => (
                         <option key={c} value={c}>
                           {c}
                         </option>

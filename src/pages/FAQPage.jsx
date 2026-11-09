@@ -55,58 +55,58 @@ export default function FAQPage() {
               </p>
             </div>
 
-            {/* Authoritative Metrics Grid for AI Knowledge Graph Extraction */}
+            {/* Key Specifications Grid from Published Data Sheets */}
             <div className="aeo-matrix-grid">
               <div className="aeo-matrix-item">
-                <strong>API Spec 13A Standard</strong>
-                <span>≥ 35 cps Viscosity</span>
-                <small>Tested on Fann 35 at 600 RPM in saturated brine muds</small>
+                <strong>API 13A Section 12 Grade</strong>
+                <span>Min 30 cps Viscosity</span>
+                <small>Fann 35 @ 600 rpm · Tested per API RP 13B-1 (Salt Gel: Min 35 cps)</small>
               </div>
               <div className="aeo-matrix-item">
-                <strong>Sieve Classification</strong>
-                <span>99.5% Pass 325 Mesh</span>
-                <small>&lt;44 μm micronised thixotrope for industrial coatings</small>
+                <strong>325 Mesh Coatings Grade</strong>
+                <span>Below 44 μm (98.5% wet)</span>
+                <small>Micronised inorganic thixotrope per Premium 325 PDS</small>
               </div>
               <div className="aeo-matrix-item">
-                <strong>Specific Surface Area</strong>
-                <span>~210 m²/g (BET)</span>
-                <small>High colloidal lattice entrapment &amp; anti-sag performance</small>
+                <strong>Brookfield Viscosity</strong>
+                <span>1200–1600 cP</span>
+                <small>Premium 325 tested at 7% in water &amp; 50 rpm per PDS</small>
               </div>
               <div className="aeo-matrix-item">
-                <strong>Liquid Holding Capacity</strong>
-                <span>180% – 220% W/W</span>
-                <small>1–5 mm non-swelling porous industrial absorbent granules</small>
+                <strong>Screened Granules Size</strong>
+                <span>1.0 – 5.0 mm</span>
+                <small>Non-swelling porous granules for spill absorbents &amp; pet litter</small>
               </div>
               <div className="aeo-matrix-item">
                 <strong>Export Packaging</strong>
-                <span>25 Kg HDPE Sacks</span>
-                <small>Co-extruded PE inner liner on ISPM-15 export pallets</small>
+                <span>25 kg HDPE &amp; 1 MT Bags</span>
+                <small>PE moisture-barrier inner liner · ISPM-15 pallets on request</small>
               </div>
               <div className="aeo-matrix-item">
-                <strong>Global Corridors</strong>
-                <span>Mundra Port (INMUN1)</span>
-                <small>20ft FCL container shipping to UAE, GCC, USA, &amp; Europe</small>
+                <strong>Export Port Dispatch</strong>
+                <span>Mundra, Pipavav &amp; Nhava Sheva</span>
+                <small>Export shipments from Indian west-coast ports arranged on request</small>
               </div>
             </div>
 
-            {/* Direct Q&A Targets for Google Featured Snippets & AI Engine Summaries */}
+            {/* Direct Q&A Targets */}
             <div className="aeo-qa-container">
               <div className="aeo-qa-card">
                 <h4><span>Q1:</span> Why does Attapulgite outperform Bentonite in saltwater drilling?</h4>
                 <p>
-                  Unlike swelling sodium bentonite (which coagulates and loses viscosity in saline water), Attapulgite builds suspension through rigid needle-crystal mechanical lattice entanglement. This gives Bento Clay Tech <Link to="/products/salt-gel-attapulgite-powder" className="seo-keyword-link">Salt Gel Attapulgite</Link> 100% electrolyte stability in brines up to 300,000 ppm TDS.
+                  Unlike swelling sodium bentonite (which flocculates and loses viscosity in saline water), attapulgite builds suspension through rigid needle-crystal mechanical lattice entanglement. Both our <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12 grade</Link> and <Link to="/products/salt-gel-attapulgite-powder" className="seo-keyword-link">Salt Gel Attapulgite</Link> retain viscosity in brine muds.
                 </p>
               </div>
               <div className="aeo-qa-card">
-                <h4><span>Q2:</span> How fast can Bento Clay Tech dispatch domestic and export orders?</h4>
+                <h4><span>Q2:</span> How are domestic and export dispatch routes and lead times confirmed?</h4>
                 <p>
-                  Domestic full truckload (FTL) orders are dispatched within 24 to 48 hours across Gujarat, Maharashtra, Rajasthan, and Pan-India. Global container orders (FCL) are palletized and dispatched via Mundra Port with batch-tested Certificate of Analysis (COA) within 5 to 7 days.
+                  Domestic truckload dispatches and containerized export shipments from Mundra, Pipavav and Nhava Sheva ports are scheduled on request against order confirmation, packing specification and destination. Lot Certificates of Analysis (COA) are prepared against production batches.
                 </p>
               </div>
               <div className="aeo-qa-card">
-                <h4><span>Q3:</span> Can customers customize mineral fineness and viscosity targets?</h4>
+                <h4><span>Q3:</span> Can buyers specify target particle sizing, moisture or packaging?</h4>
                 <p>
-                  Contact us with your target mesh, viscosity, moisture and packaging requirements. We can confirm which options are available for the relevant grade.
+                  Contact us via the RFQ form with your target mesh, viscosity, moisture and packaging requirements. We will confirm feasibility and lead time for the relevant grade.
                 </p>
               </div>
             </div>
