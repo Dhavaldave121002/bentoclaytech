@@ -1,13 +1,18 @@
 import { useState, useEffect } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { products } from '../data/products';
+import {
+  BRAND_NAME,
+  getWhatsAppUrl,
+  PHONE,
+  PRODUCTS,
+  TEL_URI
+} from '../data/site.config';
 
 export default function FloatingActions() {
   const [showTopBtn, setShowTopBtn] = useState(false);
   const location = useLocation();
   const [searchParams] = useSearchParams();
 
-  // Detect scroll to toggle Back to Top visibility
   useEffect(() => {
     const handleScroll = () => {
       setShowTopBtn(window.scrollY > 280);
@@ -24,45 +29,43 @@ export default function FloatingActions() {
     });
   };
 
-  // Determine active product based on URL route or param
   let activeProduct = null;
   const gradeParam = searchParams.get('grade') || searchParams.get('product') || searchParams.get('id');
 
   if (location.pathname.startsWith('/products/')) {
     const slug = location.pathname.replace('/products/', '').split('/')[0].split('#')[0];
     if (slug) {
-      activeProduct = products.find(p => p.slug === slug || p.id === slug);
+      activeProduct = PRODUCTS.find((p) => p.slug === slug || p.id === slug);
     }
   } else if (gradeParam) {
     const clean = decodeURIComponent(gradeParam).trim().toLowerCase();
-    activeProduct = products.find(p =>
-      p.id.toLowerCase() === clean ||
-      p.shortName.toLowerCase() === clean ||
-      p.name.toLowerCase() === clean ||
-      p.slug.toLowerCase() === clean
+    activeProduct = PRODUCTS.find(
+      (p) =>
+        p.id.toLowerCase() === clean ||
+        p.shortName.toLowerCase() === clean ||
+        p.name.toLowerCase() === clean ||
+        p.slug.toLowerCase() === clean
     );
   }
 
-  const whatsappNumber = '917435818628';
   const whatsappText = activeProduct
-    ? `Hello Bento Clay Tech, I am interested in ${activeProduct.name} and would like to request technical specifications, pricing, and sample availability.`
-    : 'Hello Bento Clay Tech, I am interested in your attapulgite and bentonite mineral grades and would like to request product details, technical specifications, and export pricing.';
+    ? `Hello ${BRAND_NAME}, I am interested in ${activeProduct.name} and would like to request technical specifications, pricing, and sample availability.`
+    : `Hello ${BRAND_NAME}, I am interested in your attapulgite mineral grades and would like to request product details, technical specifications, and quotation.`;
 
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappText)}`;
+  const whatsappUrl = getWhatsAppUrl(whatsappText);
 
   return (
     <aside
       className="floating-actions-container"
       aria-label="Quick contact and navigation"
     >
-      {/* Quick Direct Call Button */}
       <a
-        href="tel:+917435818628"
+        href={TEL_URI}
         className="floating-btn call-direct-btn"
-        aria-label="Call Bento Clay Tech: +91 74358 18628"
-        title="Call: +91 74358 18628"
+        aria-label={`Call ${BRAND_NAME}: ${PHONE}`}
+        title={`Call: ${PHONE}`}
       >
-        <span className="floating-tooltip">Call: +91 74358 18628</span>
+        <span className="floating-tooltip">Call: {PHONE}</span>
         <svg
           viewBox="0 0 24 24"
           width="19"
@@ -78,13 +81,12 @@ export default function FloatingActions() {
         </svg>
       </a>
 
-      {/* Primary 1-Click WhatsApp Button (Official Green #25D366) */}
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="floating-btn whatsapp-direct-btn"
-        aria-label="Chat on WhatsApp with Bento Clay Tech"
+        aria-label={`Chat on WhatsApp with ${BRAND_NAME}`}
         title="Chat on WhatsApp"
       >
         <span className="whatsapp-pulse" aria-hidden="true"></span>
@@ -100,7 +102,6 @@ export default function FloatingActions() {
         </svg>
       </a>
 
-      {/* Back to Top Button */}
       <button
         type="button"
         className={`floating-btn back-to-top-btn ${showTopBtn ? 'visible' : ''}`}

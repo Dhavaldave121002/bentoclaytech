@@ -13,6 +13,7 @@ import TeamVideoSection from '../components/TeamVideoSection';
 import HeroClayShowcase from '../components/HeroClayShowcase';
 import BentoclayHeroSlider from '../components/BentoclayHeroSlider';
 import RfqForm from '../components/RfqForm';
+import { PHONE, TEL_URI } from '../data/site.config';
 
 export default function HomePage() {
   const [filter, setFilter] = useState('all');
@@ -294,8 +295,8 @@ export default function HomePage() {
             <Link className="btn btn-white" to="/contact#rfq">
               Request a quote <span>↗</span>
             </Link>
-            <a className="phone" href="tel:+917435818628">
-              Call us: +91 74358 18628
+            <a className="phone" href={TEL_URI}>
+              Call us: {PHONE}
             </a>
           </div>
         </div>

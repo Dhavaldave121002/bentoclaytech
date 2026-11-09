@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FORM_CONFIG, getDirectContactLinks } from '../config/formConfig';
+import { PHONE, TEL_URI, getWhatsAppUrl } from '../data/site.config';
 
 const APPLICATIONS = [
   { id: 'paints', label: 'Paints & Coatings', icon: '🎨', defaultMesh: '325', defaultVisc: 'brookfield', base: 'Premium 325' },
@@ -389,8 +390,7 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
   };
 
   const handleWhatsAppDispatch = () => {
-    const text = encodeURIComponent(getStructuredSpecText());
-    window.open(`https://wa.me/917435818628?text=${text}`, '_blank', 'noopener,noreferrer');
+    window.open(getWhatsAppUrl(getStructuredSpecText()), '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -914,9 +914,9 @@ export default function ProductConfigurator({ preSelectedGrade = null, onInquiry
                       </button>
 
                       <a
-                        href="tel:+917435818628"
+                        href={TEL_URI}
                         className="btn-call-direct"
-                        title="Call Technical Sales: +91 74358 18628"
+                        title={`Call Technical Sales: ${PHONE}`}
                       >
                         <svg
                           className="call-svg-icon"

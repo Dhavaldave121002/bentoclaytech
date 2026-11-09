@@ -1,5 +1,12 @@
 import { Link } from 'react-router-dom';
-import FaqAccordion from '../components/FaqAccordion';
+import {
+  ADDRESS,
+  ALT_NAMES,
+  BRAND_NAME,
+  CHEMICAL_FORMULA,
+  LEGAL_NAME,
+  getWhatsAppUrl
+} from '../data/site.config';
 
 export default function AboutPage() {
   const currentYear = new Date().getFullYear();
@@ -34,32 +41,29 @@ export default function AboutPage() {
       <section className="page-hero split-hero visual-split">
         <div className="container">
           <div>
-            <span className="section-number">ABOUT BENTO CLAY TECH</span>
-            <h1>
-              About<br />
-              <em>Bentoclay Tech</em>
-            </h1>
+            <span className="section-number">ABOUT {BRAND_NAME.toUpperCase()}</span>
+            <h1>About {BRAND_NAME}</h1>
             <p>
-              Bento Clay Tech is an attapulgite powder manufacturer in India, producing <Link to="/products" className="seo-keyword-link">attapulgite powder and granule grades</Link> in Kardej, Bhavnagar, Gujarat. Explore the published product information for <Link to="/applications" className="seo-keyword-link">drilling and industrial applications</Link>, or contact our team as your palygorskite clay supplier enquiry point to confirm specifications and delivery options.
+              <strong>{BRAND_NAME}</strong> (legally registered as {LEGAL_NAME}, also referred to as {ALT_NAMES.slice(1).join(', ')}) is an attapulgite (palygorskite) mineral manufacturer in {ADDRESS.full}, processing <Link to="/products" className="seo-keyword-link">attapulgite powder and granule grades</Link> for drilling fluids, paints, foundry washes, agricultural carriers and spill absorbents.
             </p>
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 24px' }}>
-              <Link to="/contact" className="btn btn-primary" title="Request commercial quotation for attapulgite grades">
-                Get Quote <span>↗</span>
+              <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quotation for attapulgite grades">
+                Request Quote <span>↗</span>
               </Link>
               <a
-                href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech%2C%20I%20would%20like%20to%20know%20more%20about%20your%20attapulgite%20manufacturing%20and%20export%20capabilities."
+                href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I would like to know more about your attapulgite grades and dispatch availability.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"
-                title="Direct WhatsApp chat with Bento Clay Tech management"
+                title={`Direct WhatsApp chat with ${BRAND_NAME}`}
               >
                 WhatsApp <span>↗</span>
               </a>
             </div>
             <div className="mineral-formula compact-formula">
               <small>CHEMICAL FORMULA &amp; CRYSTALLOGRAPHY</small>
-              <strong>(Mg, Al)₅Si₈O₂₂(OH)₄</strong>
-              <span>Hydrated aluminium magnesium silicate · Rod-like / needle-like crystal structure</span>
+              <strong>{CHEMICAL_FORMULA}</strong>
+              <span>Hydrated magnesium aluminium silicate · Rod-like / needle-like crystal structure</span>
             </div>
           </div>
           <figure className="page-visual">
@@ -143,11 +147,11 @@ export default function AboutPage() {
           <div className="deposit-stats">
             <div className="deposit-stat">
               <b>BHAVNAGAR</b>
-              <span>Gujarat, India · Primary deposit region</span>
+              <span>{ADDRESS.region}, {ADDRESS.countryName} · Primary deposit region</span>
             </div>
             <div className="deposit-stat">
-              <b>KARDEJ</b>
-              <span>Processing works · L.S. 341/P-2</span>
+              <b>{ADDRESS.locality.toUpperCase()}</b>
+              <span>Processing works · {ADDRESS.short}</span>
             </div>
             <div className="deposit-stat">
               <b>DOLOMITE</b>
@@ -257,17 +261,15 @@ export default function AboutPage() {
         <div className="container">
           <div>
             <span className="section-number">MANUFACTURING WORKS</span>
-            <h2>Kardej, Bhavnagar, Gujarat.</h2>
-            <p>
-              L.S. 341/P-2, Behind Manpasand Dhaba, Vallabhipur Highway, Kardej, Bhavnagar – 364060, Gujarat, India
-            </p>
+            <h2>{ADDRESS.short}.</h2>
+            <p>{ADDRESS.full}</p>
           </div>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Kardej+Bhavnagar+364060"
+            href={ADDRESS.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open in Google Maps ↗
+            View Kardej, Bhavnagar ↗
           </a>
         </div>
       </section>

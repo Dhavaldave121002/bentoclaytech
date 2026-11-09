@@ -2,6 +2,15 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { products } from '../data/products';
 import { blogArticles } from '../data/blogData';
+import {
+  ADDRESS,
+  BRAND_NAME,
+  CHEMICAL_FORMULA,
+  EMAIL,
+  getWhatsAppUrl,
+  PHONE,
+  TEL_URI
+} from '../data/site.config';
 import ProductCard from '../components/ProductCard';
 import ProductDetailSkeleton from '../components/ProductDetailSkeleton';
 import GradeCustomizer from '../components/GradeCustomizer';
@@ -92,9 +101,9 @@ export default function ProductDetailPage() {
   const matchingArticle = blogArticles.find((b) => b.slug === product.blogSlug);
   const hasResults = product.specs.some((s) => s.result);
   const pdsHref = `/pds/${product.pdsName || `PDS-${product.id}.pdf`}`;
-  const whatsappUrl = `https://wa.me/917435818628?text=${encodeURIComponent(
-    `Hello Bentoclay Tech, I would like a quotation and specification details for ${product.name} (${product.shortName}).`
-  )}`;
+  const whatsappUrl = getWhatsAppUrl(
+    `Hello ${BRAND_NAME}, I would like a quotation and specification details for ${product.name} (${product.shortName}).`
+  );
   const packagingDetails = product.packagingDetails || {
     packing: product.packing || '25 kg HDPE bags with inner PE liner; 1 MT jumbo bags on request.',
     moq: 'Confirmed per destination and bag format during quotation.',
@@ -407,7 +416,7 @@ export default function ProductDetailPage() {
               <div className="sidebar-divider"></div>
 
               <h3>Mineral Formula</h3>
-              <p>Hydrated magnesium aluminium silicate — (Mg,Al)₅Si₈O₂₂(OH)₄</p>
+              <p>Hydrated magnesium aluminium silicate — {CHEMICAL_FORMULA}</p>
 
               {matchingArticle && (
                 <>
@@ -440,13 +449,13 @@ export default function ProductDetailPage() {
                 Send your required mesh, viscosity target and destination port for formal quotation.
               </p>
               <a
-                href={`mailto:dipak@bentoclay.com?subject=Technical%20Enquiry%3A%20${encodeURIComponent(product.name)}`}
+                href={`mailto:${EMAIL}?subject=Technical%20Enquiry%3A%20${encodeURIComponent(product.name)}`}
                 className="sidebar-contact-link"
               >
-                ✉ dipak@bentoclay.com
+                ✉ {EMAIL}
               </a>
-              <a href="tel:+917435818628" className="sidebar-phone-link">
-                📞 +91 74358 18628
+              <a href={TEL_URI} className="sidebar-phone-link">
+                📞 {PHONE}
               </a>
               <a href="#product-rfq" className="btn btn-primary btn-full mt-4">
                 Request Quotation ↓
@@ -516,7 +525,7 @@ export default function ProductDetailPage() {
             </div>
             <div className="product-trust-card">
               <strong>Manufacturing Plant</strong>
-              <p>Processed and packed at Bentoclay Tech works in Kardej, Bhavnagar, Gujarat, India.</p>
+              <p>Processed and packed at {BRAND_NAME} works in {ADDRESS.full}.</p>
             </div>
             <div className="product-trust-card">
               <strong>Evaluation Samples</strong>

@@ -7,6 +7,7 @@ import ProductModal from '../components/ProductModal';
 import GradeComparisonTable from '../components/GradeComparisonTable';
 import FaqAccordion from '../components/FaqAccordion';
 import useScrollReveal from '../hooks/useScrollReveal';
+import { BRAND_NAME, getWhatsAppUrl, PHONE } from '../data/site.config';
 
 export default function ProductsPage() {
   const [filter, setFilter] = useState('all');
@@ -68,12 +69,12 @@ export default function ProductsPage() {
             </Link>
             <a
               className="btn btn-secondary"
-              href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech,%20please%20send%20quote%20for%20attapulgite%20grades."
+              href={getWhatsAppUrl(`Hello ${BRAND_NAME}, please send a quotation for your attapulgite grades.`)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Direct WhatsApp Quote"
             >
-              💬 WhatsApp (+91 74358 18628)
+              WhatsApp ({PHONE})
             </a>
           </div>
         </div>

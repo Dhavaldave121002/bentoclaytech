@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import AnimatedCounter from './AnimatedCounter';
+import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 const showcaseGrades = [
   {
@@ -163,7 +164,7 @@ export default function HeroClayShowcase() {
               </Link>
               <a
                 className="btn btn-whatsapp-hero"
-                href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech,%20please%20send%20quote%20for%20API%2013A%20attapulgite%20powder."
+                href={getWhatsAppUrl(`Hello ${BRAND_NAME}, please send a quotation for API 13A attapulgite powder.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Direct WhatsApp Quote"

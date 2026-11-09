@@ -1,21 +1,30 @@
 import { Link } from 'react-router-dom';
+import {
+  ADDRESS,
+  BRAND_NAME,
+  EMAIL,
+  getWhatsAppUrl,
+  LEGAL_NAME,
+  PHONE,
+  PORTS
+} from '../data/site.config';
 
 export default function TermsConditionsPage() {
   return (
     <main>
       <section className="page-hero">
         <div className="container">
-          <span className="section-number">COMMERCIAL & LEGAL</span>
+          <span className="section-number">COMMERCIAL &amp; LEGAL</span>
           <h1>Terms and Conditions</h1>
           <p style={{ marginTop: '16px', maxWidth: '650px' }}>
-            Official terms governing product sales, quality conformity, custom specifications, international maritime export, and website usage for Bento Clay Tech. Bento Clay Tech offers attapulgite FOB Mundra and CIF shipping contracts as a dedicated attapulgite supplier via Mundra Port, ensuring verified export container stuffing, ISPM-15 fumigated pallets, and laboratory-verified API 13A Section 12 test protocols.
+            General commercial terms governing product enquiries, quotations, published data-sheet compliance, container dispatch via {PORTS.join(', ')} ports on request, and quality claims for {BRAND_NAME} ({LEGAL_NAME}).
           </p>
           <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 0' }}>
-            <Link to="/contact" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
-              Get Quote <span>↗</span>
+            <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
+              Request Quote <span>↗</span>
             </Link>
             <a
-              href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech%2C%20I%20have%20an%20inquiry%20regarding%20commercial%20export%20terms%20and%20contracting."
+              href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I have an inquiry regarding commercial terms and contracting.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"
@@ -32,11 +41,11 @@ export default function TermsConditionsPage() {
           
           <div style={{ background: '#fdfbf7', border: '1px solid #ebdccb', borderRadius: '12px', padding: '24px 28px', marginBottom: '40px' }}>
             <strong style={{ color: 'var(--green)', fontSize: '16px', display: 'block', marginBottom: '8px' }}>
-              📍 Company Profile & Registered Works
+              Company Profile &amp; Processing Works
             </strong>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--muted)' }}>
-              <strong>Bento Clay Tech</strong> · Plot No. 12/A, GIDC Industrial Estate, Kardej, Bhavnagar – 364004, Gujarat, India.<br />
-              Email: <strong>bentoclayclaytech@gmail.com</strong> · WhatsApp / Phone: <strong>+91 74358 18628</strong>
+              <strong>{BRAND_NAME} ({LEGAL_NAME})</strong> · {ADDRESS.full}.<br />
+              Email: <strong>{EMAIL}</strong> · WhatsApp / Phone: <strong>{PHONE}</strong>
             </p>
           </div>
 

@@ -1,7 +1,7 @@
-import { products } from '../data/products.js';
+import { BASE_URL as CONFIG_BASE_URL, PRODUCTS } from '../data/site.config.js';
 import { blogArticles } from '../data/blogData.js';
 
-export const BASE_URL = 'https://bentoclayclaytech.com';
+export const BASE_URL = CONFIG_BASE_URL;
 
 export const CANONICAL_ROUTES = [
   '/',
@@ -13,7 +13,7 @@ export const CANONICAL_ROUTES = [
   '/blog',
   '/faq',
   '/terms-conditions',
-  ...products.map((p) => `/products/${p.slug}`),
+  ...PRODUCTS.map((p) => `/products/${p.slug}`),
   ...blogArticles.map((a) => `/blog/${a.slug}`)
 ];
 

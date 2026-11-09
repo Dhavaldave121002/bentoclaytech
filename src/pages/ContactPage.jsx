@@ -1,6 +1,16 @@
 import { useSearchParams, Link } from 'react-router-dom';
 import RfqForm from '../components/RfqForm';
 import { mapSlugOrIdToRfqProduct } from '../utils/rfqHelpers';
+import {
+  ADDRESS,
+  BRAND_NAME,
+  EMAIL,
+  getWhatsAppUrl,
+  PHONE,
+  PRODUCTS,
+  SECONDARY_EMAIL,
+  TEL_URI
+} from '../data/site.config';
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams();
@@ -12,7 +22,7 @@ export default function ContactPage() {
       <section className="contact-hero">
         <div className="container">
           <div>
-            <span className="section-number">CONTACT BENTOCLAY TECH</span>
+            <span className="section-number">CONTACT {BRAND_NAME.toUpperCase()}</span>
             <h1>
               Request a<br />
               <em>Quote</em>
@@ -23,23 +33,23 @@ export default function ContactPage() {
 
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '16px 0 20px' }}>
               <a
-                href="https://wa.me/917435818628?text=Hello%20Bentoclay%20Tech,%20please%20send%20an%20attapulgite%20quote%20and%20data%20sheet."
+                href={getWhatsAppUrl(`Hello ${BRAND_NAME}, please send an attapulgite quote and data sheet.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"
-                title="Direct WhatsApp chat with Bentoclay Tech commercial desk"
+                title={`Direct WhatsApp chat with ${BRAND_NAME} commercial desk`}
               >
                 Instant WhatsApp Quote ↗
               </a>
-              <a href="tel:+917435818628" className="btn btn-primary" title="Call Bentoclay Tech Bhavnagar Office">
-                Direct Call: +91 74358 18628 ↗
+              <a href={TEL_URI} className="btn btn-primary" title={`Call ${BRAND_NAME} Bhavnagar Office`}>
+                Direct Call: {PHONE} ↗
               </a>
             </div>
 
             <div className="contact-image-card">
               <img
                 src="/assets/contect.webp"
-                alt="Bentoclay Tech attapulgite sack, mineral samples and product notes"
+                alt={`${BRAND_NAME} attapulgite sack, mineral samples and product notes`}
                 className="contact-hero-img"
                 loading="eager"
                 decoding="async"
@@ -49,14 +59,14 @@ export default function ContactPage() {
             </div>
 
             <div className="direct-details">
-              <a href="mailto:dipak@bentoclay.com">
-                <small>DIRECT SALES</small>dipak@bentoclay.com
+              <a href={`mailto:${EMAIL}`}>
+                <small>DIRECT SALES</small>{EMAIL}
               </a>
-              <a href="mailto:bentoclayclaytech@gmail.com?subject=Attapulgite%20Enquiry%20-%20Bentoclay%20Tech">
-                <small>GENERAL EMAIL</small>bentoclayclaytech@gmail.com
+              <a href={`mailto:${SECONDARY_EMAIL}?subject=Attapulgite%20Enquiry%20-%20${encodeURIComponent(BRAND_NAME)}`}>
+                <small>GENERAL EMAIL</small>{SECONDARY_EMAIL}
               </a>
-              <a href="tel:+917435818628">
-                <small>PHONE / WHATSAPP</small>+91 74358 18628
+              <a href={TEL_URI}>
+                <small>PHONE / WHATSAPP</small>{PHONE}
               </a>
             </div>
           </div>
@@ -76,16 +86,15 @@ export default function ContactPage() {
       <section className="related-links-strip" style={{ background: '#fdfbf7', borderTop: '1px solid #ebdccb', borderBottom: '1px solid #ebdccb', padding: '36px 0' }}>
         <div className="container">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '20px' }}>
-            <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>POPULAR ATTAPULGITE MINERAL GRADES</span>
-            <Link to="/products" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Browse Complete Catalog (6 Grades) ↗</Link>
+            <span style={{ fontSize: '13px', fontWeight: 800, color: 'var(--gold)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>ATTAPULGITE PRODUCT GRADES</span>
+            <Link to="/products" className="text-link" style={{ fontSize: '14px', fontWeight: 700 }}>Browse Complete Catalog ({PRODUCTS.length} Grades) ↗</Link>
           </div>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-            <Link to="/products/salt-gel-attapulgite-powder" className="grade-pill-link">Salt Gel Drilling Clay ↗</Link>
-            <Link to="/products/api-13a-section-12-attapulgite-powder" className="grade-pill-link">API 13A Section 12 Powder ↗</Link>
-            <Link to="/products/premium-325-attapulgite-powder" className="grade-pill-link">325 Mesh Paint Thixotrope ↗</Link>
-            <Link to="/products/flux-fine-200-attapulgite-powder" className="grade-pill-link">Flux Fine-200 Foundry Clay ↗</Link>
-            <Link to="/products/attapulgite-natural-powder" className="grade-pill-link">Natural Powder 200 Mesh ↗</Link>
-            <Link to="/products/attapulgite-natural-granules-1-5mm" className="grade-pill-link">1-5 mm Absorbent Granules ↗</Link>
+            {PRODUCTS.map((p) => (
+              <Link key={p.id} to={`/products/${p.slug}`} className="grade-pill-link">
+                {p.shortName} ↗
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -93,15 +102,13 @@ export default function ContactPage() {
       <section className="contact-location">
         <div className="container">
           <span>MANUFACTURING WORKS</span>
-          <address>
-            Kardej, Bhavnagar, Gujarat, India
-          </address>
+          <address>{ADDRESS.full}</address>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Kardej+Bhavnagar+Gujarat+India"
+            href={ADDRESS.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
-            View Kardej, Bhavnagar ↗
+            View {ADDRESS.locality}, {ADDRESS.city} ↗
           </a>
         </div>
       </section>

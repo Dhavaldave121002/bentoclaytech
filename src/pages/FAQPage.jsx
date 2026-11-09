@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import FaqAccordion from '../components/FaqAccordion';
+import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 export default function FAQPage() {
   return (
@@ -16,7 +17,7 @@ export default function FAQPage() {
               Get Quote <span>↗</span>
             </Link>
             <a
-              href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech%2C%20I%20have%20a%20technical%20question%20regarding%20your%20attapulgite%20grades."
+              href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I have a technical question regarding your attapulgite grades.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"

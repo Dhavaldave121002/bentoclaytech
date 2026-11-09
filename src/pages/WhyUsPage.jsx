@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import FaqAccordion from '../components/FaqAccordion';
 import useScrollReveal from '../hooks/useScrollReveal';
 import AnimatedCounter from '../components/AnimatedCounter';
+import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 export default function WhyUsPage() {
   useScrollReveal();
@@ -24,11 +25,11 @@ export default function WhyUsPage() {
                 Get Quote <span>↗</span>
               </Link>
               <a
-                href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech%2C%20I%20would%20like%20to%20request%20technical%20specifications%20and%20export%20quotation."
+                href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I would like to request technical specifications and an export quotation.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"
-                title="Direct WhatsApp chat with Bento Clay Tech technical team"
+                title={`Direct WhatsApp chat with ${BRAND_NAME} technical team`}
               >
                 WhatsApp <span>↗</span>
               </a>

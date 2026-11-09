@@ -3,6 +3,7 @@ import { blogArticles } from '../data/blogData';
 import { products } from '../data/products';
 import RfqForm from '../components/RfqForm';
 import NotFoundPage from './NotFoundPage';
+import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
@@ -31,9 +32,7 @@ export default function BlogDetailPage() {
               Get Quote <span>↗</span>
             </Link>
             <a
-              href={`https://wa.me/917435818628?text=${encodeURIComponent(
-                `Hello Bento Clay Tech, I was reading your article "${article.title}" and would like to request technical specifications and quote.`
-              )}`}
+              href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I was reading your article "${article.title}" and would like to request technical specifications and quote.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"

@@ -4,6 +4,16 @@ import {
   validateRfqPayload
 } from '../src/utils/rfqHelpers.js';
 import { FORM_CONFIG } from '../src/config/formConfig.js';
+import {
+  ADDRESS,
+  BASE_URL,
+  BRAND_NAME,
+  DOMAIN,
+  EMAIL,
+  LEGAL_NAME,
+  PHONE,
+  WHATSAPP_URL
+} from '../src/data/site.config.js';
 
 const DEFAULT_REPLY_SLA = 'within 2 working hours';
 
@@ -64,8 +74,8 @@ function buildBuyerAutoReplyHtml(record, pdsUrl, replySla) {
         <p style="margin:0 0 8px;"><strong>Standard Packing:</strong> 25 kg HDPE bags with inner liner; 1 MT jumbo bags on request (ISPM-15 export palletization available).</p>
         <p style="margin:0;"><strong>MOQ &amp; Dispatch:</strong> Export container and domestic truckload MOQs are confirmed per destination in your quotation.</p>
       </div>
-      <p>Need faster assistance? Reply directly to this email or message us on WhatsApp at <a href="https://wa.me/917435818628">+91 74358 18628</a>.</p>
-      <p style="margin-top:20px;font-size:13px;color:#6c5749;">Bentoclay Tech (Bento Clay Tech) · Kardej, Bhavnagar, Gujarat, India · <a href="https://bentoclayclaytech.com">bentoclayclaytech.com</a></p>
+      <p>Need faster assistance? Reply directly to this email or message us on WhatsApp at <a href="${escapeHtml(WHATSAPP_URL)}">${escapeHtml(PHONE)}</a>.</p>
+      <p style="margin-top:20px;font-size:13px;color:#6c5749;">${escapeHtml(BRAND_NAME)} (${escapeHtml(LEGAL_NAME)}) · ${escapeHtml(ADDRESS.full)} · <a href="${escapeHtml(BASE_URL)}">${escapeHtml(DOMAIN)}</a></p>
     </div>
   `;
 }
@@ -120,7 +130,7 @@ export async function processRfqRequest({ body = {}, headers = {} }, { fetchFn =
 
   const pdsUrl = PRODUCT_PDS_LINKS[body.product] || PRODUCT_PDS_LINKS.Other;
   const replySla = env.RFQ_REPLY_SLA || DEFAULT_REPLY_SLA;
-  const ownerEmail = env.OWNER_SALES_EMAIL || 'dipak@bentoclay.com';
+  const ownerEmail = env.OWNER_SALES_EMAIL || EMAIL;
 
   const record = {
     timestamp,

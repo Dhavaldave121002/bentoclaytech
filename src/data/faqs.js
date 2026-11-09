@@ -1,3 +1,5 @@
+import { EMAIL, PHONE } from './site.config';
+
 export const faqs = [
   {
     category: 'Mineral Fundamentals',
@@ -159,7 +161,7 @@ export const faqs = [
       { title: 'Manufacturing & Export Base', desc: 'Direct manufacturing plant in Kardej, Bhavnagar, Gujarat with captive quarry reserves and in-house testing lab.' },
       { title: 'Discharge & Gateway Ports', desc: 'Containerized consignments dispatched via Mundra Port (INMUN1) and Pipavav Port for direct global shipping routes.' },
       { title: 'Container MOQ & Packaging', desc: 'Standard export MOQ is 1 x 20ft FCL (~20–22 MT) in 25 kg HDPE moisture-barrier bags or 1 MT jumbo FIBC sacks on ISPM-15 pallets.' },
-      { title: 'Fast Quote & Sample Dispatch', desc: 'Connect directly at +91 74358 18628 or dipak@bentoclay.com with your specifications for FOB/CIF pricing and express air courier trial samples.' }
+      { title: 'Fast Quote & Sample Dispatch', desc: `Connect directly at ${PHONE} or ${EMAIL} with your specifications for commercial pricing and sample evaluation enquiries.` }
     ],
     tags: ['Bhavnagar Plant', 'Mundra Port Export', 'FOB & CIF Incoterms', '1 x 20ft FCL MOQ']
   }

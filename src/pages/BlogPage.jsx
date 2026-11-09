@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { blogArticles } from '../data/blogData';
+import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 const CATEGORIES = ['All Articles', 'Product Spotlight', 'Technical Guides', 'Company & Quality'];
 
@@ -25,11 +26,11 @@ export default function BlogPage() {
               Get Quote <span>↗</span>
             </Link>
             <a
-              href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech%2C%20I%20am%20reading%20your%20technical%20guides%20and%20would%20like%20to%20request%20product%20specifications."
+              href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I am reading your technical guides and would like to request product specifications.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-whatsapp"
-              title="Direct WhatsApp chat with Bento Clay Tech"
+              title={`Direct WhatsApp chat with ${BRAND_NAME}`}
             >
               WhatsApp <span>↗</span>
             </a>

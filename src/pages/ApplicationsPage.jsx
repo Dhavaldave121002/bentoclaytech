@@ -4,6 +4,7 @@ import { industries } from '../data/industries';
 import { products } from '../data/products';
 import ProductModal from '../components/ProductModal';
 import FaqAccordion from '../components/FaqAccordion';
+import { BRAND_NAME, getWhatsAppUrl } from '../data/site.config';
 
 export default function ApplicationsPage() {
   const [selectedProduct, setSelectedProduct] = useState(null);
@@ -30,11 +31,11 @@ export default function ApplicationsPage() {
                 Get Quote <span>↗</span>
               </Link>
               <a
-                href="https://wa.me/917435818628?text=Hello%20Bento%20Clay%20Tech%2C%20I%20would%20like%20to%20discuss%20attapulgite%20grades%20for%20our%20industrial%20application."
+                href={getWhatsAppUrl(`Hello ${BRAND_NAME}, I would like to discuss attapulgite grades for our industrial application.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-whatsapp"
-                title="Direct WhatsApp chat with Bento Clay Tech applications engineer"
+                title={`Direct WhatsApp chat with ${BRAND_NAME} applications engineer`}
               >
                 WhatsApp <span>↗</span>
               </a>

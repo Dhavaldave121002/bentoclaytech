@@ -1,3 +1,10 @@
+import { BASE_URL, BRAND_NAME, PRODUCTS, WHATSAPP } from '../data/site.config.js';
+
+const getPdsUrlById = (id) => {
+  const found = PRODUCTS.find((p) => p.id === id);
+  return found ? found.pdsUrl : `${BASE_URL}/products`;
+};
+
 export const FREE_EMAIL_DOMAINS = new Set([
   'gmail.com',
   'googlemail.com',
@@ -51,13 +58,13 @@ export const RFQ_TIMELINE_OPTIONS = [
 ];
 
 export const PRODUCT_PDS_LINKS = {
-  'API 13A Section 12': 'https://bentoclayclaytech.com/pds/PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf',
-  'Salt Gel': 'https://bentoclayclaytech.com/pds/PDS-Attapulgite-Salt-Gel-Grade-Bentoclay-Claytech.pdf',
-  'Premium 325 Mesh': 'https://bentoclayclaytech.com/pds/PDS-Premium-325-Attapulgite-Bentoclay-Claytech.pdf',
-  'Flux Fine-200': 'https://bentoclayclaytech.com/pds/PDS-Flux-Fine-200-Attapulgite-Bentoclay-Claytech.pdf',
-  'Natural Powder 200 Mesh': 'https://bentoclayclaytech.com/pds/PDS-Natural-Attapulgite-Powder-Bentoclay-Claytech.pdf',
-  'Natural Granules 1-5 mm': 'https://bentoclayclaytech.com/pds/PDS-Natural-Attapulgite-Granules-Bentoclay-Claytech.pdf',
-  'Other': 'https://bentoclayclaytech.com/products'
+  'API 13A Section 12': getPdsUrlById('api-13a'),
+  'Salt Gel': getPdsUrlById('salt-gel'),
+  'Premium 325 Mesh': getPdsUrlById('premium-325'),
+  'Flux Fine-200': getPdsUrlById('flux-fine'),
+  'Natural Powder 200 Mesh': getPdsUrlById('natural-powder'),
+  'Natural Granules 1-5 mm': getPdsUrlById('granules'),
+  'Other': `${BASE_URL}/products`
 };
 
 export function mapSlugOrIdToRfqProduct(input = '') {
@@ -149,9 +156,9 @@ export function validateRfqPayload(data = {}) {
   };
 }
 
-export function buildWhatsAppSummaryUrl(data = {}, phoneE164 = '917435818628') {
+export function buildWhatsAppSummaryUrl(data = {}, phoneE164 = WHATSAPP) {
   const lines = [
-    'Hello Bentoclay Tech, here is our Attapulgite RFQ:',
+    `Hello ${BRAND_NAME}, here is our Attapulgite RFQ:`,
     data.fullName ? `Name: ${data.fullName}` : null,
     data.company ? `Company: ${data.company}` : null,
     data.email ? `Email: ${data.email}` : null,
