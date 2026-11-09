@@ -177,6 +177,10 @@ const PDS_DATA = [
 
 async function createPDS(data) {
   const doc = await PDFDocument.create();
+  doc.setTitle(`${data.grade} | Bentoclay Tech`);
+  doc.setAuthor('Bentoclay Tech');
+  doc.setSubject(`Product Data Sheet (PDS) — ${data.grade}`);
+  doc.setCreator('Bentoclay Tech');
   const page = doc.addPage([595.28, 841.89]); // A4 Size (595.28 x 841.89 pt)
   const { width, height } = page.getSize();
 

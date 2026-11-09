@@ -73,10 +73,10 @@ export default function Navbar() {
         style={{ top: isScrolled ? '0' : 'var(--topbar-height, 40px)' }}
       >
         <div className="container nav-wrap">
-          <Link to="/" className="brand" aria-label="Bento Clay Tech home" onClick={closeMenu}>
+          <Link to="/" className="brand" aria-label="Bentoclay Tech home" onClick={closeMenu}>
             <img
               src="/assets/bentoclay-logo.webp"
-              alt="Bento Clay Tech logo"
+              alt="Bentoclay Tech logo"
               width="110"
               height="73"
               style={{ height: 'auto' }}

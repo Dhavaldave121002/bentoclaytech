@@ -316,8 +316,11 @@ function buildLlmsFullTxt() {
   lines.push('');
   lines.push('## 5. Frequently Asked Questions');
   faqs.forEach((item, idx) => {
-    lines.push(`- Q${idx + 1}: ${item.q}`);
-    lines.push(`  A: ${item.a}`);
+    const answerText = item.points && item.points.length > 0
+      ? `${item.summary} ${item.points.map((pt) => `${pt.title}: ${pt.desc}`).join('; ')}`
+      : item.summary;
+    lines.push(`- Q${idx + 1}: ${item.question}`);
+    lines.push(`  A: ${answerText}`);
   });
 
   lines.push('');

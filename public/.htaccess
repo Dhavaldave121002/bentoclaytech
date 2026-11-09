@@ -5,11 +5,14 @@ Options -Indexes
   RewriteEngine On
   RewriteBase /
 
-  # Enforce Canonical HTTPS
-  RewriteCond %{HTTPS} off
-  RewriteRule ^(.*)$ https://bentoclayclaytech.com/$1 [L,R=301]
+  # Enforce single-hop HTTPS + non-www + trailing-slash strip on non-root URLs
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.bentoclayclaytech\.com$ [NC]
+  RewriteCond %{REQUEST_URI} ^/(.+)/$
+  RewriteRule ^ https://bentoclayclaytech.com/%1 [L,R=301]
 
-  # Enforce Canonical non-www domain
+  # Enforce Canonical HTTPS & non-www domain (1 hop)
+  RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^www\.bentoclayclaytech\.com$ [NC]
   RewriteRule ^(.*)$ https://bentoclayclaytech.com/$1 [L,R=301]
 
@@ -17,8 +20,11 @@ Options -Indexes
   RewriteCond %{REQUEST_URI} ^/(.+)/$
   RewriteRule ^ https://bentoclayclaytech.com/%1 [L,R=301]
 
+  # Redirect any root-level /PDS-*.pdf duplicate request to canonical /pds/ path
+  RewriteRule ^(PDS-[^/]+\.pdf)$ https://bentoclayclaytech.com/pds/$1 [L,R=301]
+
   # Legacy /customize 301 redirect
-  RewriteRule ^customize$ https://bentoclayclaytech.com/products/premium-325-attapulgite-powder [L,R=301]
+  RewriteRule ^customize/?$ https://bentoclayclaytech.com/products/premium-325-attapulgite-powder [L,R=301]
 
   # Serve pre-rendered clean URLs without trailing slash
   RewriteCond %{REQUEST_FILENAME} !-f
@@ -45,4 +51,12 @@ ErrorDocument 404 /404.html
 # Enable Gzip Compression
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+</IfModule>
+
+# Canonical Link HTTP header on Product Data Sheet PDFs
+<IfModule mod_setenvif.c>
+  <IfModule mod_headers.c>
+    SetEnvIf Request_URI "^/pds/([^/]+\.pdf)$" CANON_PDF=$1
+    Header set Link "<https://bentoclayclaytech.com/pds/%{CANON_PDF}e>; rel=\"canonical\"" env=CANON_PDF
+  </IfModule>
 </IfModule>

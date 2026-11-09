@@ -171,29 +171,29 @@
 - Custom Attapulgite Mesh Cuts and Shade Formulation (July 05, 2026): https://bentoclayclaytech.com/blog/custom-shade-and-color-formulation
 
 ## 5. Frequently Asked Questions
-- Q1: undefined
-  A: undefined
-- Q2: undefined
-  A: undefined
-- Q3: undefined
-  A: undefined
-- Q4: undefined
-  A: undefined
-- Q5: undefined
-  A: undefined
-- Q6: undefined
-  A: undefined
-- Q7: undefined
-  A: undefined
-- Q8: undefined
-  A: undefined
-- Q9: undefined
-  A: undefined
-- Q10: undefined
-  A: undefined
-- Q11: undefined
-  A: undefined
-- Q12: undefined
-  A: undefined
-- Q13: undefined
-  A: undefined
+- Q1: What is Attapulgite clay and what are its primary industrial applications?
+  A: Attapulgite (palygorskite) is a hydrated magnesium aluminium phyllosilicate mineral with a rod-like or needle-like crystal habit that forms a mechanical network in liquids without relying on sheet swelling. Drilling Fluids: Saline drilling mud viscosifier designed to meet API 13A Section 12 requirements for saltwater wells.; Paints & Coatings: Inorganic thixotrope for anti-sag, pigment suspension and syneresis control.; Foundry Core Wash: High-temperature suspension binder for mould and core wash refractory slurries.; Agrochemicals: Sorptive non-swelling carrier for wettable powders, fertilizers and feed binders.; Industrial Absorbents: Non-swelling 1–5 mm porous granules for industrial spill absorbents and pet litter.
+- Q2: Which attapulgite grades does Bentoclay Tech produce?
+  A: Bentoclay Tech processes six standardized powder and granule attapulgite grades at its Kardej, Bhavnagar works in Gujarat: 1. Salt Gel Grade Powder: Min 35 cps @ 600 rpm · Tighter screen residue (max 4.0%) and max 8.0% moisture for saline and brine drilling.; 2. API-13A Section 12 Grade: Min 30 cps @ 600 rpm · Drilling grade manufactured to meet API Spec 13A Section 12 physical requirements.; 3. Natural Attapulgite Powder: 200 mesh (95% passing 75 μm) · Unmodified sorptive carrier for agrochemicals, fertilizers and feed binders.; 4. Flux Fine-200 Foundry Flux: Min 95 ml swelling index (1 hr) · Thermally stable above 1400°C for foundry mould and core washes.; 5. Premium 325 Micronised Powder: Below 44 μm (98.5% wet) / 1200–1600 cP · Superfine rheology modifier for paints, mastics and sealants.; 6. Natural Granules (1–5 mm): 1.0–5.0 mm screened sizing · Low-dust, non-swelling porous granules for spill absorbents and cat litter.
+- Q3: Can Bentoclay Tech customize particle sizing, moisture or mineral tone?
+  A: Subject to minimum batch review, our Bhavnagar processing lines can adjust mesh classification, moisture drying targets and mineral tone against buyer formulation requirements. Standard Mineral Tones: Natural off-white and light cream/tan fractions sorted before milling.; Custom Mesh & Shade Matching: Target particle sieve cuts and tone blending reviewed against buyer sample specifications.; Batch COA Verification: Custom lots are tested in-house against agreed rheological or particle parameters.
+- Q4: What is the difference between API 13A Section 9 and Section 12?
+  A: API Specification 13A Section 9 covers sodium bentonite, which relies on osmotic swelling between clay platelets and loses viscosity in saltwater. Section 12 covers attapulgite, which builds viscosity in saline and brine fluids through physical fibre entanglement. Electrolyte Tolerance: Attapulgite maintains cutting suspension in saltwater, seawater and brine muds without flocculating.; Mechanical Gel Lattice: Rod-like crystals entangle physically upon shear dispersion and recover gel strength when circulation pauses.; Test Standard: Evaluated on Fann 35 viscometers and wet sieve screens per API RP 13B-1 procedures.
+- Q5: How is API Specification 13A Section 12 tested on production lots?
+  A: Production lots are manufactured to meet API Specification 13A Section 12 physical requirements and tested in-house per API RP 13B-1 on composite daily production samples. Describing a grade as meeting specification does not imply an API Monogram license. Fann 35 Rheometer Reading: Dial reading at 600 rpm tested in saline suspension against the minimum 30 cps requirement.; Wet Screen Residue: Material retained on > 75 μm (200 mesh) wet sieve tested against the maximum 8.0% requirement.; Moisture Window (F7 Note): Site specification notes max 16.0% while the printed PDS lists max 10.0%; batch moisture is confirmed on the lot COA.; Composite Daily Sampling: Tested on daily production composite samples, with lot-wise COA prepared for orders.
+- Q6: What packaging and containerization options are available?
+  A: Standard supply uses heavy-duty moisture-barrier bags suited for domestic truckload transport and maritime container shipping on request: 25 kg / 50 kg HDPE Bags: Woven HDPE bags fitted with an inner polyethylene (PE) moisture-barrier liner.; 1,000 kg (1 MT) Bulk Bags: FIBC jumbo sacks with lifting loops arranged per buyer handling setup.; ISPM-15 Pallets: Heat-treated ISPM-15 export pallets with stretch-wrap available on request.; Container Loading: Standard 20ft FCL containers load approximately 20 to 22 MT depending on packing format and port limits.
+- Q7: Which export ports and Incoterms does Bentoclay Tech support?
+  A: From our Kardej, Bhavnagar processing works in Gujarat, domestic orders move by truckload and export shipments are arranged from Mundra, Pipavav and Nhava Sheva ports on request. Export Gateway Ports: Export containers dispatched via Mundra, Pipavav and Nhava Sheva ports on request.; Lead Time & Scheduling: Dispatch schedules depend on grade, bag format and order quantity, and are confirmed upon quotation.; Commercial Incoterms: EXW Bhavnagar, FOB, CIF and CFR terms agreed per order.
+- Q8: How does Premium 325 mesh attapulgite perform in paints and coatings?
+  A: Premium 325 acts as an inorganic thixotropic rheology modifier (below 44 μm, Brookfield viscosity 1200–1600 cP per PDS) for architectural paints, coatings, adhesives and sealants: Shear-Thinning Flow: Thins under brush, roller or spray shear to support smooth leveling and application.; Vertical Anti-Sag Control: Rebuilds gel structure quickly after application to reduce sagging and drips.; Anti-Settling & Syneresis: Helps suspend heavy pigments and mineral fillers in storage and resists microbial enzyme breakdown.
+- Q9: What are the key properties of Natural Attapulgite Granules 1–5 mm?
+  A: Screened to 1.0–5.0 mm with low fines (2.6% reported under/oversize vs 5% spec, 5.6% moisture, pH 7.6), our porous attapulgite granules absorb industrial spills and pet liquids without turning to mud: Porous Capillary Uptake: Micro-porous granule structure wicks oils, coolants, water and household liquids into the granule core.; Non-Swelling Rigid Structure: Unlike swelling bentonite, saturated granules retain solid shape under foot or shop traffic.; Low Dust & Odor Holding: Controlled screening keeps fines low while micropores retain volatile liquid odors.
+- Q10: Can buyers request laboratory evaluation samples before bulk ordering?
+  A: Yes, sample enquiries are accepted through our RFQ form or direct WhatsApp/email desk. Sample availability, sample weight, courier charges and accompanying documentation are confirmed against business requests. Grade-Matched Evaluation: Samples represent production-grade screening and drying parameters for your lab validation.; Accompanying PDF Data Sheet: All 6 grade Product Data Sheets (PDS) are freely downloadable without form gating, with sample COA confirmed on dispatch.; Fast Submission: Select "Yes" under Need a sample in our RFQ form along with your destination city or port.
+- Q11: What are the minimum order quantities (MOQ) and payment terms?
+  A: Minimum order quantities depend on grade, packing format (25 kg HDPE bags vs 1 MT bulk bags) and domestic truckload or containerized ocean freight routing: Export Container Reference: One 20ft FCL container typically accommodates 20 to 22 MT depending on palletization and port limits.; Domestic Truckload Orders: Full-truckload and consolidated trial orders are quoted per destination distance and bag specification.; Commercial Payment Terms: Payment structure (such as T/T or Letter of Credit) and lead time are confirmed per Proforma Invoice.
+- Q12: How should attapulgite powder and granules be stored?
+  A: Attapulgite is a natural, non-swelling, non-combustible silicate mineral. Storing sealed 25 kg HDPE PE-lined bags in a cool, dry, covered warehouse off the floor preserves target moisture levels. Moisture Barrier Packaging: PE inner liners protect powder and granules against ambient humidity uptake during warehousing and ocean transit.; Palletized Stacking: Store away from direct ground dampness and open rain exposure.; Mineral Handling: Standard industrial mineral dust handling PPE (mask / ventilation) is recommended during pouring and mixing.
+- Q13: How do export buyers initiate an order from Kardej, Bhavnagar?
+  A: Bentoclay Tech manufactures all six attapulgite grades in Kardej, Bhavnagar, Gujarat, and arranges export shipments from Mundra, Pipavav and Nhava Sheva ports on request. Manufacturing Location: Processing and packing at our Kardej, Bhavnagar, Gujarat facility.; Export Port Gateways: Shipments routed through Mundra, Pipavav and Nhava Sheva ports on request under FOB, CIF or CFR terms.; Direct Commercial Desk: Reach our sales desk via the RFQ form, +91 74358 18628 or dipak@bentoclay.com with grade, quantity and destination port.

@@ -3,11 +3,33 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/(.*)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.bentoclayclaytech.com"
+        }
+      ],
+      "destination": "https://bentoclayclaytech.com/$1",
+      "statusCode": 301
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "www.bentoclayclaytech.com"
+        }
+      ],
+      "destination": "https://bentoclayclaytech.com/$1",
+      "statusCode": 301
+    },
+    {
+      "source": "/(.*)/",
+      "has": [
+        {
+          "type": "host",
+          "value": "bentoclaytech.vercel.app"
         }
       ],
       "destination": "https://bentoclayclaytech.com/$1",
@@ -30,6 +52,16 @@
       "statusCode": 301
     },
     {
+      "source": "/customize/",
+      "destination": "/products/premium-325-attapulgite-powder",
+      "statusCode": 301
+    },
+    {
+      "source": "/PDS-:slug.pdf",
+      "destination": "https://bentoclayclaytech.com/pds/PDS-:slug.pdf",
+      "statusCode": 301
+    },
+    {
       "source": "/(.*)/",
       "destination": "/$1",
       "statusCode": 301
@@ -48,6 +80,60 @@
       "source": "/assets/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/pds/PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/pds/PDS-Attapulgite-API-13A-Section-12-Bentoclay-Claytech.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/pds/PDS-Attapulgite-Salt-Gel-Grade-Bentoclay-Claytech.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/pds/PDS-Attapulgite-Salt-Gel-Grade-Bentoclay-Claytech.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/pds/PDS-Flux-Fine-200-Attapulgite-Bentoclay-Claytech.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/pds/PDS-Flux-Fine-200-Attapulgite-Bentoclay-Claytech.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/pds/PDS-Natural-Attapulgite-Granules-Bentoclay-Claytech.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/pds/PDS-Natural-Attapulgite-Granules-Bentoclay-Claytech.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/pds/PDS-Natural-Attapulgite-Powder-Bentoclay-Claytech.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/pds/PDS-Natural-Attapulgite-Powder-Bentoclay-Claytech.pdf>; rel=\"canonical\""
+        }
+      ]
+    },
+    {
+      "source": "/pds/PDS-Premium-325-Attapulgite-Bentoclay-Claytech.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/pds/PDS-Premium-325-Attapulgite-Bentoclay-Claytech.pdf>; rel=\"canonical\""
+        }
       ]
     }
   ]

@@ -444,8 +444,8 @@ export default function RfqForm({
                     value={formData.unit}
                     onChange={handleChange}
                   >
-                    <option value="MT">MT</option>
-                    <option value="containers">containers</option>
+                    <option value="MT">metric tons (MT)</option>
+                    <option value="containers">containers (FCL)</option>
                   </select>
                 </div>
                 {(fieldErrors.quantity || fieldErrors.unit) && (
@@ -503,7 +503,7 @@ export default function RfqForm({
                     id={`${uid}-message`}
                     name="message"
                     rows="3"
-                    placeholder="Target viscosity, mesh cut, 25 kg vs 1 MT jumbo bags, Incoterms (FOB/CIF) or inspection requirements..."
+                    placeholder="Target viscosity, mesh cut, 25 kg vs 1 metric ton (MT) jumbo bags, Incoterms (FOB/CIF) or inspection requirements..."
                     value={formData.message}
                     onChange={handleChange}
                   />
