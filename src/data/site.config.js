@@ -34,9 +34,13 @@ export const SECONDARY_EMAIL = 'bentoclayclaytech@gmail.com';
 export const EMAILS = [EMAIL, SECONDARY_EMAIL];
 
 export const SOCIALS = {
+  linkedinUrl: 'https://www.linkedin.com/in/bentoclayclaytech',
   twitterHandle: '@Bentoclay',
   twitterUrl: 'https://twitter.com/Bentoclay',
-  sameAs: ['https://twitter.com/Bentoclay']
+  sameAs: [
+    'https://www.linkedin.com/in/bentoclayclaytech',
+    'https://twitter.com/Bentoclay'
+  ]
 };
 
 export const PORTS = ['Mundra', 'Pipavav', 'Nhava Sheva'];

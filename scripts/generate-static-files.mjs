@@ -274,7 +274,7 @@ function buildLlmsFullTxt() {
     `- Website URL: ${SITE_CONFIG.BASE_URL}/`,
     `- Phone / WhatsApp: ${SITE_CONFIG.PHONE_E164} (${SITE_CONFIG.WHATSAPP_URL})`,
     `- Email Contacts: ${SITE_CONFIG.EMAIL}, ${SITE_CONFIG.SECONDARY_EMAIL}`,
-    `- Social Profile: ${SITE_CONFIG.SOCIALS.twitterUrl}`,
+    `- Social Profiles: ${SITE_CONFIG.SOCIALS.linkedinUrl}, ${SITE_CONFIG.SOCIALS.twitterUrl}`,
     `- Ports Supported: ${SITE_CONFIG.PORTS.join(', ')} — ${SITE_CONFIG.PORTS_NOTE}`,
     '- Domestic & International Dispatch: Domestic truckload deliveries and containerized FCL export shipments arranged upon quotation and order scheduling.',
     '',

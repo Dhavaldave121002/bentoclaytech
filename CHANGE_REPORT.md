@@ -222,7 +222,7 @@ Please confirm the following items before publishing or updating the live enviro
    - Confirmed Indian supply states (`STATES_SERVED`) and active export countries (`COUNTRIES_SERVED` in `src/data/site.config.js`) + specific industrial corridors from Spec Section 6 (currently kept empty/generic rather than inventing shipments).
 
 7. **Official Social & B2B Directory Profiles:**
-   - Only `https://twitter.com/Bentoclay` is confirmed. Provide verified LinkedIn company page, YouTube, IndiaMART, and TradeIndia URLs for `SOCIALS.sameAs` in `src/data/site.config.js`.
+   - `https://www.linkedin.com/in/bentoclayclaytech` (confirmed in `BentoClayTech_Extended_SEO_Keyword_Backlink_Master_2026.xlsx`, restored in `TopBar`, `Footer`, and `SOCIALS.sameAs`) and `https://twitter.com/Bentoclay` are active. Provide a dedicated LinkedIn `/company/` page URL (if created), YouTube, IndiaMART, or TradeIndia URLs to add to `SOCIALS.sameAs` in `src/data/site.config.js`.
 
 8. **Vercel Serverless Environment Variables (Required for `/api/rfq` Live Delivery):**
    Set the following in Vercel Project Settings -> Environment Variables before testing live RFQ submissions:
