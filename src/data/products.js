@@ -3,6 +3,7 @@ export const products = [
   {
     "id": "salt-gel",
     "slug": "salt-gel-attapulgite-powder",
+    "h1": "Salt Gel Attapulgite Powder for Saltwater Drilling Fluids",
     "name": "Attapulgite Salt Gel Grade Powder",
     "shortName": "Salt Gel",
     "eyebrow": "Salt Gel Attapulgite Powder",
@@ -110,6 +111,7 @@ export const products = [
   {
     "id": "api-13a",
     "slug": "api-13a-section-12-attapulgite-powder",
+    "h1": "API 13A Section 12 Attapulgite Powder",
     "name": "Attapulgite Powder API-13A Section 12 Grade",
     "shortName": "API-13A Sec 12",
     "eyebrow": "API-13A, Sec. 12 Grade Attapulgite Powder",
@@ -213,6 +215,7 @@ export const products = [
   {
     "id": "natural-powder",
     "slug": "attapulgite-natural-powder",
+    "h1": "Natural Attapulgite Powder 200 Mesh",
     "name": "Attapulgite Natural Powder",
     "shortName": "Natural Powder",
     "eyebrow": "Attapulgite Natural Powder",
@@ -358,6 +361,7 @@ export const products = [
   {
     "id": "flux-fine",
     "slug": "flux-fine-200-attapulgite-powder",
+    "h1": "Flux Fine-200 Attapulgite for Foundry Core Wash",
     "name": "Attapulgite Flux Fine-200 (Foundry Flux) Powder",
     "shortName": "Flux Fine -200",
     "eyebrow": "Flux Fine-200 (Foundry Flux) Attapulgite Powder",
@@ -519,6 +523,7 @@ export const products = [
   {
     "id": "premium-325",
     "slug": "premium-325-attapulgite-powder",
+    "h1": "Premium 325 Mesh Attapulgite Powder for Paints and Coatings",
     "name": "Attapulgite Premium 325 Powder",
     "shortName": "Premium 325",
     "eyebrow": "Premium 325 Attapulgite Powder",
@@ -693,6 +698,7 @@ export const products = [
   {
     "id": "granules",
     "slug": "attapulgite-natural-granules-1-5mm",
+    "h1": "Natural Attapulgite Granules 1-5 mm",
     "name": "Attapulgite Natural Granules 1 to 5 mm",
     "shortName": "Granules 1–5 mm",
     "eyebrow": "Attapulgite Natural Granules 1 to 5 mm",

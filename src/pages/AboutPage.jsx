@@ -36,8 +36,8 @@ export default function AboutPage() {
           <div>
             <span className="section-number">ABOUT BENTO CLAY TECH</span>
             <h1>
-              Attapulgite specialists.<br />
-              <em>Bhavnagar, India.</em>
+              About<br />
+              <em>Bentoclay Tech</em>
             </h1>
             <p>
               Bento Clay Tech is an attapulgite powder manufacturer in India, producing <Link to="/products" className="seo-keyword-link">attapulgite powder and granule grades</Link> in Kardej, Bhavnagar, Gujarat. Explore the published product information for <Link to="/applications" className="seo-keyword-link">drilling and industrial applications</Link>, or contact our team as your palygorskite clay supplier enquiry point to confirm specifications and delivery options.

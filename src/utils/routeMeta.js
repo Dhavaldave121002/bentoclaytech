@@ -17,57 +17,190 @@ export const CANONICAL_ROUTES = [
   ...blogArticles.map((a) => `/blog/${a.slug}`)
 ];
 
-const STATIC_PAGE_META = {
+const ROUTE_META_MAP = {
   '/': {
-    title: 'Bento Clay Tech | API 13A Attapulgite Powder Manufacturer India',
-    description: 'Bento Clay Tech: API 13A Section 12 attapulgite, salt gel and 325 mesh powder manufacturer and exporter from Bhavnagar, Gujarat. Export via Mundra Port.',
-    type: 'website'
+    title: 'Attapulgite Manufacturer & Exporter India | Bentoclay Tech',
+    description: 'Bentoclay Tech manufactures API 13A Section 12, salt gel, 325 mesh and foundry grade attapulgite powder in Bhavnagar, Gujarat. Export via Mundra.',
+    h1: 'Attapulgite Manufacturer and Exporter in Bhavnagar, India',
+    primaryKeyword: 'attapulgite manufacturer India',
+    type: 'website',
+    image: `${BASE_URL}/assets/product-range.webp`
   },
   '/products': {
-    title: 'Attapulgite Products & Grades | Bento Clay Tech',
-    description: 'Explore Bento Clay Tech attapulgite powder and granule grades for drilling, coatings, foundry, agriculture and absorbent applications.',
-    type: 'website'
+    title: 'Attapulgite Grades: Drilling, Paint & Foundry | Bentoclay Tech',
+    description: 'Six attapulgite grades from Bhavnagar: API 13A Section 12, salt gel, 325 mesh, Flux Fine-200, natural powder and granules. View specs and request a quote.',
+    h1: 'Attapulgite Powder Grades and Specifications',
+    primaryKeyword: 'attapulgite powder grades',
+    type: 'website',
+    image: `${BASE_URL}/assets/product-range.webp`
   },
-  '/why-us': {
-    title: 'Attapulgite Manufacturing | Bento Clay Tech',
-    description: 'Learn about Bento Clay Tech, its attapulgite products and manufacturing base in Bhavnagar, Gujarat, India.',
-    type: 'website'
+  '/products/api-13a-section-12-attapulgite-powder': {
+    title: 'API 13A Section 12 Attapulgite Powder | Bentoclay Tech',
+    description: 'API 13A Section 12 attapulgite powder for saline drilling fluids from Bhavnagar, India. See viscosity, residue and moisture limits and download the data sheet.',
+    h1: 'API 13A Section 12 Attapulgite Powder',
+    primaryKeyword: 'api 13a section 12 attapulgite powder',
+    type: 'product',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Powder%20API-13A%20Section%2012%20Grade.webp`
+  },
+  '/products/salt-gel-attapulgite-powder': {
+    title: 'Salt Gel Attapulgite Powder Exporter India | Bentoclay Tech',
+    description: 'Salt gel attapulgite powder for saline drilling fluids. Spec: min 35 cps at 600 rpm, max 4% residue above 75 μm, max 8% moisture. Mundra export.',
+    h1: 'Salt Gel Attapulgite Powder for Saltwater Drilling Fluids',
+    primaryKeyword: 'salt gel attapulgite powder',
+    type: 'product',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Salt%20Gel%20Grade%20Powder.webp`
+  },
+  '/products/premium-325-attapulgite-powder': {
+    title: '325 Mesh Attapulgite for Paints & Coatings | Bentoclay Tech',
+    description: 'Superfine 325 mesh (44 μm) attapulgite thixotrope for paints, coatings, adhesives and sealants. Specifications, packing and quote from Bhavnagar.',
+    h1: 'Premium 325 Mesh Attapulgite Powder for Paints and Coatings',
+    primaryKeyword: '325 mesh attapulgite powder',
+    type: 'product',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Premium%20325%20Powder.webp`
+  },
+  '/products/flux-fine-200-attapulgite-powder': {
+    title: 'Attapulgite Foundry Flux Fine-200 | Core Wash | Bentoclay Tech',
+    description: 'Flux Fine-200 attapulgite for foundry mould and core wash. Swelling index min 95 ml, stable above 1400°C. Specifications and quote from Bhavnagar.',
+    h1: 'Flux Fine-200 Attapulgite for Foundry Core Wash',
+    primaryKeyword: 'attapulgite foundry flux',
+    type: 'product',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Flux%20Fine-200%20(Foundry%20Flux)%20Powder.webp`
+  },
+  '/products/attapulgite-natural-powder': {
+    title: 'Natural Attapulgite Powder 200 Mesh | Bentoclay Tech',
+    description: 'Natural 200 mesh attapulgite powder for agrochemical carriers, fertilizer anti-caking and feed binders. Specifications, packing and quote from Bhavnagar.',
+    h1: 'Natural Attapulgite Powder 200 Mesh',
+    primaryKeyword: 'natural attapulgite powder',
+    type: 'product',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Natural%20Powder.webp`
+  },
+  '/products/attapulgite-natural-granules-1-5mm': {
+    title: 'Attapulgite Granules 1-5 mm for Absorbents | Bentoclay Tech',
+    description: 'Natural attapulgite granules 1-5 mm for industrial spill absorbents, cat litter and soil conditioning. Specifications, packing and quote from Bhavnagar.',
+    h1: 'Natural Attapulgite Granules 1-5 mm',
+    primaryKeyword: 'attapulgite granules',
+    type: 'product',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Natural%20Granules%201%20to%205%20mm.webp`
   },
   '/applications': {
-    title: 'Attapulgite Applications | Bento Clay Tech',
-    description: 'Explore attapulgite uses in drilling fluids, coatings, foundry products, agriculture and absorbent applications.',
-    type: 'website'
+    title: 'Attapulgite Applications: Drilling & Coatings | Bentoclay Tech',
+    description: 'How attapulgite is used in drilling fluids, paints, foundry washes, agrochemical carriers, feed binders and absorbents, with the matching Bentoclay grade.',
+    h1: 'Attapulgite Applications by Industry',
+    primaryKeyword: 'attapulgite applications',
+    type: 'website',
+    image: `${BASE_URL}/assets/applications-industries.webp`
+  },
+  '/why-us': {
+    title: 'Why Buy Attapulgite from Bentoclay Tech | Bhavnagar Works',
+    description: 'Direct manufacturer in Kardej, Bhavnagar: lot-wise COA, in-house testing, export packing and shipment via Mundra, Pipavav and Nhava Sheva on request.',
+    h1: 'Why Buyers Choose Bentoclay Tech',
+    primaryKeyword: 'attapulgite manufacturer Bhavnagar',
+    type: 'website',
+    image: `${BASE_URL}/assets/why-quality-lab.webp`
   },
   '/about': {
-    title: 'About Bento Clay Tech | Attapulgite Manufacturer',
-    description: 'Bento Clay Tech manufactures attapulgite clay products in Bhavnagar, Gujarat, India, for industrial and drilling applications.',
-    type: 'website'
+    title: 'About Bentoclay Tech | Attapulgite Plant in Bhavnagar, India',
+    description: 'Bentoclay Tech (Bento Clay Tech) is an attapulgite manufacturer in Kardej, Bhavnagar, Gujarat, supplying drilling, paint, foundry, agro and absorbent grades.',
+    h1: 'About Bentoclay Tech',
+    primaryKeyword: 'bentoclay tech',
+    type: 'website',
+    image: `${BASE_URL}/assets/about-processing-plant.webp`
   },
   '/contact': {
-    title: 'Contact & Product Enquiries | Bento Clay Tech',
-    description: 'Contact Bento Clay Tech in Bhavnagar, India for attapulgite product specifications, available grades, packaging details and export quotations.',
-    type: 'website'
-  },
-  '/blog': {
-    title: 'Attapulgite Articles & Guides | Bento Clay Tech',
-    description: 'Read Bento Clay Tech articles about attapulgite grades, drilling applications, coatings, foundry uses and industrial minerals.',
-    type: 'website'
+    title: 'Request a Quote for Attapulgite Clay | Bentoclay Tech',
+    description: 'Send your product, quantity and destination port. Bentoclay Tech replies with price, packing and shipment details. Phone, WhatsApp and email available.',
+    h1: 'Request a Quote',
+    primaryKeyword: 'attapulgite supplier contact',
+    type: 'website',
+    image: `${BASE_URL}/assets/contect.webp`
   },
   '/faq': {
-    title: 'Attapulgite FAQs & Product Specifications | Bento Clay Tech',
-    description: 'Answers to common questions about attapulgite product grades, published specifications, applications and packaging.',
-    type: 'website'
+    title: 'Attapulgite Supplier FAQ: MOQ & Export | Bentoclay Tech',
+    description: 'Answers on API 13A Section 12 vs Section 9, salt gel, MOQ, packing, samples, documents, payment terms and export shipping from Mundra on request.',
+    h1: 'Attapulgite Supplier FAQ',
+    primaryKeyword: 'attapulgite supplier FAQ',
+    type: 'website',
+    image: `${BASE_URL}/assets/product-range.webp`
+  },
+  '/blog': {
+    title: 'Attapulgite Technical Articles & Guides | Bentoclay Tech',
+    description: 'Technical guides on API 13A attapulgite, salt gel, paint thixotropes, foundry core wash, agro carriers and absorbent granules.',
+    h1: 'Attapulgite Technical Articles',
+    primaryKeyword: 'attapulgite guide',
+    type: 'website',
+    image: `${BASE_URL}/assets/product-range.webp`
   },
   '/terms-conditions': {
-    title: 'Terms & Conditions | Bento Clay Tech',
-    description: 'Review Bento Clay Tech terms and conditions for product enquiries, orders, supply and related services.',
-    type: 'website'
+    title: 'Commercial Terms and Supply Conditions | Bentoclay Tech',
+    description: 'Commercial terms of sale, payment conditions, COA testing, export shipment and quality claims for Bentoclay Tech attapulgite mineral supplies.',
+    h1: 'Terms and Conditions',
+    primaryKeyword: 'bentoclay tech terms',
+    type: 'website',
+    image: `${BASE_URL}/assets/product-range.webp`
+  },
+  '/blog/salt-gel-grade-drilling-clay-spotlight': {
+    title: 'Salt Gel Attapulgite Drilling Clay Guide | Bentoclay Tech',
+    description: 'Technical guide to Bentoclay Tech Salt Gel attapulgite: min 35 cps viscosity at 600 rpm, max 4% residue and performance in saturated brine drilling fluids.',
+    h1: 'Salt Gel Grade Attapulgite for Saline Drilling Fluids',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Salt%20Gel%20Grade%20Powder.webp`
+  },
+  '/blog/api-spec-13a-section-12-attapulgite-standards': {
+    title: 'API Spec 13A Section 12 Attapulgite Guide | Bentoclay Tech',
+    description: 'Guide to API Specification 13A Section 12 drilling attapulgite: Fann 35 viscosity limits, wet sieve residue testing, packing and lot-wise COA verification.',
+    h1: 'API Spec 13A Section 12 Drilling Attapulgite Guide',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Powder%20API-13A%20Section%2012%20Grade.webp`
+  },
+  '/blog/premium-325-mesh-paint-thixotrope-guide': {
+    title: '325 Mesh Attapulgite Paint Thixotrope Guide | Bentoclay Tech',
+    description: 'Technical guide to superfine 325 mesh (44 μm) micronised attapulgite for paints, coatings, adhesives and sealants: thixotropy and anti-settling performance.',
+    h1: 'Premium 325 Mesh Attapulgite for Paints and Coatings',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Premium%20325%20Powder.webp`
+  },
+  '/blog/flux-fine-200-foundry-core-wash': {
+    title: 'Flux Fine-200 Foundry Core Wash Clay Guide | Bentoclay Tech',
+    description: 'Technical guide to Flux Fine-200 attapulgite binder for foundry mould and core washes: min 95 ml swelling index, stability above 1400°C and suspension control.',
+    h1: 'Flux Fine-200 Attapulgite Guide for Foundry Core Washes',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Flux%20Fine-200%20(Foundry%20Flux)%20Powder.webp`
+  },
+  '/blog/natural-powder-agricultural-carriers': {
+    title: 'Natural Attapulgite Agro Carrier Guide | Bentoclay Tech',
+    description: 'Technical guide to 200 mesh natural attapulgite powder for agrochemical carriers, fertilizer anti-caking coatings and livestock feed binding formulations.',
+    h1: 'Natural Attapulgite Powder for Agrochemical Carriers',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Natural%20Powder.webp`
+  },
+  '/blog/natural-granules-absorbent-pet-care': {
+    title: 'Attapulgite Absorbent Granules 1-5 mm Guide | Bentoclay Tech',
+    description: 'Technical guide to 1-5 mm natural attapulgite granules for industrial spill absorbents, low-dust pet litter and horticultural soil conditioning.',
+    h1: 'Natural Attapulgite Granules 1-5 mm for Absorbents',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-images/Attapulgite%20Natural%20Granules%201%20to%205%20mm.webp`
+  },
+  '/blog/inside-bentoclay-quality-manufacturing': {
+    title: 'Attapulgite Processing & Testing Bhavnagar | Bentoclay Tech',
+    description: 'Overview of Bentoclay Tech attapulgite milling, classification, Fann 35 viscosity lab checks and export packaging operations in Kardej, Bhavnagar, India.',
+    h1: 'Attapulgite Processing and Quality Control in Bhavnagar',
+    type: 'article',
+    image: `${BASE_URL}/assets/why-quality-lab.webp`
+  },
+  '/blog/custom-shade-and-color-formulation': {
+    title: 'Custom Mesh Cuts & Shade Attapulgite Guide | Bentoclay Tech',
+    description: 'Technical guide to tailored attapulgite sieve cuts, moisture control and custom mineral shades manufactured to buyer specifications in Bhavnagar, India.',
+    h1: 'Custom Attapulgite Mesh Cuts and Shade Formulation',
+    type: 'article',
+    image: `${BASE_URL}/assets/product-range.webp`
   },
   '/404': {
     title: 'Page Not Found (404) | Bentoclay Tech',
-    description: 'The requested page could not be found. Browse Bentoclay Tech attapulgite mineral grades or request a quote.',
+    description: 'The requested page could not be found on Bentoclay Tech. Browse our attapulgite mineral grades or request a custom quotation.',
+    h1: 'Page Not Found (404)',
     type: 'website',
-    robots: 'noindex, follow'
+    robots: 'noindex, follow',
+    image: `${BASE_URL}/assets/product-range.webp`
   }
 };
 
@@ -83,49 +216,18 @@ export function getCanonicalUrl(pathname = '/') {
 
 export function getRouteMeta(pathname = '/') {
   const clean = normalizePathname(pathname);
-  if (STATIC_PAGE_META[clean]) {
+  if (ROUTE_META_MAP[clean]) {
+    const entry = ROUTE_META_MAP[clean];
     return {
-      ...STATIC_PAGE_META[clean],
+      ...entry,
       canonical: getCanonicalUrl(clean),
-      image: `${BASE_URL}/assets/product-range.webp`,
-      robots: STATIC_PAGE_META[clean].robots || 'index, follow, max-image-preview:large'
+      robots: entry.robots || 'index, follow, max-image-preview:large'
     };
   }
 
-  if (clean.startsWith('/products/')) {
-    const slug = clean.replace('/products/', '');
-    const product = products.find((p) => p.slug === slug || p.id === slug);
-    if (product) {
-      return {
-        title: `${product.name} | Bento Clay Tech`,
-        description: product.inShort ? product.inShort.slice(0, 158) : product.desc,
-        type: 'product',
-        canonical: getCanonicalUrl(`/products/${product.slug}`),
-        image: product.image ? `${BASE_URL}${product.image.split('?')[0]}` : `${BASE_URL}/assets/product-range.webp`,
-        robots: 'index, follow, max-image-preview:large'
-      };
-    }
-  }
-
-  if (clean.startsWith('/blog/')) {
-    const slug = clean.replace('/blog/', '');
-    const article = blogArticles.find((a) => a.slug === slug);
-    if (article) {
-      return {
-        title: `${article.title.slice(0, 52)} | Bentoclay Tech`,
-        description: article.excerpt || `${article.title} technical article from Bentoclay Tech.`,
-        type: 'article',
-        canonical: getCanonicalUrl(`/blog/${article.slug}`),
-        image: article.image ? `${BASE_URL}${article.image.split('?')[0]}` : `${BASE_URL}/assets/product-range.webp`,
-        robots: 'index, follow, max-image-preview:large'
-      };
-    }
-  }
-
   return {
-    ...STATIC_PAGE_META['/404'],
+    ...ROUTE_META_MAP['/404'],
     canonical: getCanonicalUrl(clean),
-    image: `${BASE_URL}/assets/product-range.webp`,
     robots: 'noindex, follow'
   };
 }

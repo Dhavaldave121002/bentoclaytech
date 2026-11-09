@@ -7,7 +7,7 @@ export default function FAQPage() {
       <section className="page-hero">
         <div className="container">
           <span className="section-number">SUPPORT &amp; TECHNICAL SPECIFICATIONS</span>
-          <h1>Frequently Asked Questions &amp; Mineral Specs</h1>
+          <h1>Attapulgite Supplier FAQ</h1>
           <p style={{ marginTop: '20px', maxWidth: '640px' }}>
             Find answers to common technical, testing, and export container questions regarding Bento Clay Tech attapulgite mineral grades, API 13A Section 12 specifications, and bulk logistics via Mundra Port.
           </p>

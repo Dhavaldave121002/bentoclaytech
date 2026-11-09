@@ -13,8 +13,8 @@ export default function WhyUsPage() {
           <div>
             <span className="section-number">WHY BENTO CLAY TECH</span>
             <h1>
-              Specification-led supply,<br />
-              <em>not generic clay.</em>
+              Why Buyers Choose<br />
+              <em>Bentoclay Tech</em>
             </h1>
             <p>
               Processing consists of drying and grinding clay to particle-size distributions and grade specifications for the intended use. Bento Clay Tech manufactures attapulgite grades in Bhavnagar, Gujarat; review the product data sheets and contact us to confirm specifications and delivery options.

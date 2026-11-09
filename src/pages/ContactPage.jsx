@@ -175,8 +175,8 @@ export default function ContactPage() {
           <div>
             <span className="section-number">CONTACT BENTOCLAY</span>
             <h1>
-              Let’s discuss your<br />
-              <em>next requirement.</em>
+              Request a<br />
+              <em>Quote</em>
             </h1>
             <p>
               Tell us about your application, required grade or quantity. As an attapulgite manufacturer in Bhavnagar, Gujarat and attapulgite supplier via Mundra Port, we provide rapid commercial terms for attapulgite FOB Mundra, CIF international destination ports, and domestic full-truckload dispatches.

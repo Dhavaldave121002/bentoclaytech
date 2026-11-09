@@ -1,7 +1,7 @@
 export const blogArticles = [
   {
     slug: "salt-gel-grade-drilling-clay-spotlight",
-    title: "Product Spotlight: Bentoclay Salt Gel Grade for High-Salinity & Offshore Drilling",
+    title: "Salt Gel Grade Attapulgite for Saline Drilling Fluids",
     date: "September 08, 2026",
     excerpt: "A deep dive into our Salt Gel Grade powder: minimum 35 cps viscosity, <4% residue, and unmatched cuttings suspension in saturated brine well drilling.",
     category: "Product Spotlight",
@@ -35,7 +35,7 @@ Bentoclay Salt Gel utilizes pure needle-like magnesium aluminium phyllosilicate 
   },
   {
     slug: "api-spec-13a-section-12-attapulgite-standards",
-    title: "Product Spotlight: API Spec 13A Section 12 Drilling Attapulgite Powder",
+    title: "API Spec 13A Section 12 Drilling Attapulgite Guide",
     date: "August 28, 2026",
     excerpt: "Engineered strictly to API Specification 13A Section 12 standards for international oilfield service companies and deep-water mud systems.",
     category: "Product Spotlight",
@@ -63,7 +63,7 @@ Supplied from Pipavav Port (~135 km) and Mundra Port (~350 km) on Western India'
   },
   {
     slug: "premium-325-mesh-paint-thixotrope-guide",
-    title: "Product Spotlight: Premium 325 Mesh Attapulgite for Paints, Coatings & Sealants",
+    title: "Premium 325 Mesh Attapulgite for Paints and Coatings",
     date: "August 19, 2026",
     excerpt: "Superfine 44 μm micronized attapulgite offering 210 m²/g surface area for superior anti-sag, anti-settling, and syneresis control in high-performance coatings.",
     category: "Product Spotlight",
@@ -90,7 +90,7 @@ Manufactured from high-purity [Bhavnagar deposits](/about), Premium 325 can be m
   },
   {
     slug: "flux-fine-200-foundry-core-wash",
-    title: "Product Spotlight: Flux Fine-200 for Foundry Core Wash & Molten Metal Casting",
+    title: "Flux Fine-200 Attapulgite Guide for Foundry Core Washes",
     date: "August 12, 2026",
     excerpt: "High swelling index (95+ ml) and superior thermal binding for refractory core wash slurries, continuous casting flux, and precision sand casting.",
     category: "Product Spotlight",
@@ -116,7 +116,7 @@ Formulated directly at our [Bhavnagar manufacturing plant](/about). To configure
   },
   {
     slug: "natural-powder-agricultural-carriers",
-    title: "Product Spotlight: Natural Attapulgite Powder as Agrochemical & Fertilizer Carrier",
+    title: "Natural Attapulgite Powder for Agrochemical Carriers",
     date: "August 02, 2026",
     excerpt: "High-porosity 200 mesh carrier clay with exceptional liquid holding capacity (120–150%) for wettable powders, pesticide formulations, and animal feed binders.",
     category: "Product Spotlight",
@@ -136,7 +136,7 @@ Explore comprehensive [agrochemical and carrier application profiles](/applicati
   },
   {
     slug: "natural-granules-absorbent-pet-care",
-    title: "Product Spotlight: Natural Attapulgite Granules (1–5 mm) for Absorbents & Cat Litter",
+    title: "Natural Attapulgite Granules 1-5 mm for Absorbents",
     date: "July 25, 2026",
     excerpt: "Screened, low-dust porous granules with 180–220% liquid uptake for industrial hazardous spill response, agricultural soil conditioners, and pet care.",
     category: "Product Spotlight",
@@ -157,7 +157,7 @@ Ideal for [industrial absorbent, pet care, and soil conditioning applications](/
   },
   {
     slug: "inside-bentoclay-quality-manufacturing",
-    title: "Inside Bentoclay: World-Class Mineral Processing & Quality Control in Bhavnagar",
+    title: "Attapulgite Processing and Quality Control in Bhavnagar",
     date: "July 15, 2026",
     excerpt: "A comprehensive look at our Bhavnagar processing facility, automated roller mills, rotary drying kilns, in-house Fann rheology lab, and global export shipping.",
     category: "Company & Quality",
@@ -178,7 +178,7 @@ Explore our full catalog of [6 specialized attapulgite grades](/products) or con
   },
   {
     slug: "custom-shade-and-color-formulation",
-    title: "Custom Mineral Formulation: Tailored Mesh Cuts & On-Demand Color Matching",
+    title: "Custom Attapulgite Mesh Cuts and Shade Formulation",
     date: "July 05, 2026",
     excerpt: "Learn how Bentoclay formulates attapulgite to client-specified parameters: custom mesh cuts, low moisture activation, and 100% bespoke color matching.",
     category: "Technical Guides",

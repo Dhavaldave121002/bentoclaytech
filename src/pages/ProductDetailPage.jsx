@@ -121,7 +121,7 @@ export default function ProductDetailPage() {
           <div className="product-hero-grid">
             <div className="product-hero-copy">
               <span className="eyebrow">{product.eyebrow}</span>
-              <h1>{product.name}</h1>
+              <h1>{product.h1 || product.name}</h1>
               <div className="hairline"></div>
               <p className="product-hero-tagline">{product.tagline}</p>
 

@@ -16,7 +16,7 @@ export default function BlogPage() {
       <section className="page-hero">
         <div className="container">
           <span className="section-number">KNOWLEDGE BASE & PRODUCT SPOTLIGHTS</span>
-          <h1>Mineral Insights, Guides & Product Spotlights</h1>
+          <h1>Attapulgite Technical Articles</h1>
           <p style={{ marginTop: '16px', maxWidth: '680px' }}>
             Explore technical deep dives into attapulgite mineralogy, dedicated grade spotlight guides for drilling, coatings, foundry, and agriculture, plus quality updates from our Bhavnagar manufacturing works. Find technical parameters for API 13A Section 12 attapulgite, 325 mesh paint thixotropes, and bulk export mineral specifications from Bhavnagar.
           </p>

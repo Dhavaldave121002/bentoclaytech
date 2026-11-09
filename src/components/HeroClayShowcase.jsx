@@ -146,8 +146,8 @@ export default function HeroClayShowcase() {
             </div>
 
             <h1 className="hero-title">
-              Attapulgite engineered to the<br />
-              <em className="hero-highlight">parameter that matters.</em>
+              Attapulgite Manufacturer and Exporter<br />
+              <em className="hero-highlight">in Bhavnagar, India</em>
             </h1>
 
             <p className="hero-lead">

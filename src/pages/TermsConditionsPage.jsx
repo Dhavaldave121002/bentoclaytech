@@ -6,7 +6,7 @@ export default function TermsConditionsPage() {
       <section className="page-hero">
         <div className="container">
           <span className="section-number">COMMERCIAL & LEGAL</span>
-          <h1>Terms & Conditions of Sale & Export</h1>
+          <h1>Terms and Conditions</h1>
           <p style={{ marginTop: '16px', maxWidth: '650px' }}>
             Official terms governing product sales, quality conformity, custom specifications, international maritime export, and website usage for Bento Clay Tech. Bento Clay Tech offers attapulgite FOB Mundra and CIF shipping contracts as a dedicated attapulgite supplier via Mundra Port, ensuring verified export container stuffing, ISPM-15 fumigated pallets, and laboratory-verified API 13A Section 12 test protocols.
           </p>

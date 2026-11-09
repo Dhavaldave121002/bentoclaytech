@@ -19,8 +19,8 @@ export default function ApplicationsPage() {
           <div>
             <span className="section-number">INDUSTRIAL APPLICATIONS</span>
             <h1>
-              One mineral.<br />
-              <em>Multiple advantages.</em>
+              Attapulgite Applications<br />
+              <em>by Industry</em>
             </h1>
             <p>
               From saline drilling mud to premium architectural coatings, attapulgite brings valuable rheology, absorption, binding and stability to demanding industrial processes. Specialized attapulgite clay for drilling mud maintains stable rheology in saturated brine and deepwater formations, while micronized grades serve as premium attapulgite for paint thickeners, binder carriers in foundry washes, and absorbent attapulgite for cat litter formulations.

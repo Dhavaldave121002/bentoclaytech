@@ -48,8 +48,8 @@ export default function ProductsPage() {
         <div className="container product-hero-content-relative">
           <span className="section-number">PRODUCT PORTFOLIO / 06 GRADES</span>
           <h1>
-            Attapulgite powder and<br />
-            <em>granule grades.</em>
+            Attapulgite Powder Grades<br />
+            <em>and Specifications</em>
           </h1>
           <p>
             Six attapulgite grades for drilling and industrial applications, with specifications taken from the published product data sheets. As an attapulgite powder manufacturer in India, we handle product enquiries from Bhavnagar; contact our team to confirm grade availability, bulk packaging and delivery options for your destination.
