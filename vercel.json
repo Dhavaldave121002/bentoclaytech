@@ -1,4 +1,6 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
@@ -9,7 +11,7 @@
         }
       ],
       "destination": "https://bentoclayclaytech.com/$1",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/(.*)",
@@ -20,18 +22,17 @@
         }
       ],
       "destination": "https://bentoclayclaytech.com/$1",
-      "permanent": true
+      "statusCode": 301
     },
     {
-      "source": "/products/",
-      "destination": "/products",
-      "permanent": true
-    }
-  ],
-  "rewrites": [
+      "source": "/customize",
+      "destination": "/products/premium-325-attapulgite-powder",
+      "statusCode": 301
+    },
     {
-      "source": "/((?!assets/|products/[^/]+/index\\.html|favicon\\.ico|robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms\\.txt|llms-full\\.txt).*)",
-      "destination": "/index.html"
+      "source": "/(.*)/",
+      "destination": "/$1",
+      "statusCode": 301
     }
   ],
   "headers": [

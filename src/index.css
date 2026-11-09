@@ -3649,11 +3649,14 @@ h2 span {
    SCROLL REVEAL UTILITIES (High Performance GPU 60 FPS)
    =================================================== */
 .reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
   transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
+}
+
+html.reveal-ready .reveal-on-scroll:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(24px);
 }
 
 .reveal-on-scroll.is-revealed {
@@ -3662,8 +3665,11 @@ h2 span {
 }
 
 .reveal-fade {
-  opacity: 0;
   transition: opacity 0.65s ease;
+}
+
+html.reveal-ready .reveal-fade:not(.is-revealed) {
+  opacity: 0;
 }
 
 .reveal-fade.is-revealed {

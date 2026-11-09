@@ -1,13 +1,14 @@
-import { useParams, Navigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { blogArticles } from '../data/blogData';
 import { products } from '../data/products';
+import NotFoundPage from './NotFoundPage';
 
 export default function BlogDetailPage() {
   const { slug } = useParams();
   const article = blogArticles.find(a => a.slug === slug);
 
   if (!article) {
-    return <Navigate to="/blog" replace />;
+    return <NotFoundPage />;
   }
 
   const featuredProduct = article.productId ? products.find(p => p.id === article.productId) : null;

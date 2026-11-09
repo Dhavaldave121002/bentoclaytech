@@ -1,15 +1,17 @@
-import { useState, useEffect } from 'react';
-import { useParams, Link, Navigate, useLocation } from 'react-router-dom';
+import { useState, useEffect, useRef } from 'react';
+import { useParams, Link, useLocation } from 'react-router-dom';
 import { products } from '../data/products';
 import ProductCard from '../components/ProductCard';
 import ProductDetailSkeleton from '../components/ProductDetailSkeleton';
 import ImageWithSkeleton from '../components/ImageWithSkeleton';
 import GradeCustomizer from '../components/GradeCustomizer';
+import NotFoundPage from './NotFoundPage';
 import useScrollReveal from '../hooks/useScrollReveal';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
   const location = useLocation();
+  const prevSlugRef = useRef(slug);
   const [isLoading, setIsLoading] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
@@ -51,9 +53,10 @@ export default function ProductDetailPage() {
   };
 
   useEffect(() => {
-    // When switching product grade, brief smooth skeleton transition and default first FAQ open
-    setIsLoading(true);
     setOpenFaq(0);
+    if (prevSlugRef.current === slug) return;
+    prevSlugRef.current = slug;
+    setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 180);
@@ -70,7 +73,7 @@ export default function ProductDetailPage() {
   }, [location.hash, slug, isLoading]);
 
   if (!product) {
-    return <Navigate to="/products" replace />;
+    return <NotFoundPage />;
   }
 
   if (isLoading) {
