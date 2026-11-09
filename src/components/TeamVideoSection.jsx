@@ -250,12 +250,14 @@ export default function TeamVideoSection() {
 
                 <div className="video-wrapper">
                   <video
-                    ref={videoRefs[item.id]}
+                    ref={(el) => {
+                      videoRefs[item.id].current = el;
+                      if (el) el.defaultMuted = true;
+                    }}
                     src={item.src}
                     playsInline
                     preload="none"
                     muted
-                    defaultMuted
                     onTimeUpdate={() => handleTimeUpdate(item.id)}
                     onEnded={() => handleVideoEnded(item.id)}
                     onPlay={() => {
@@ -388,10 +390,15 @@ export default function TeamVideoSection() {
             </div>
             <div className="lightbox-video-wrap">
               <video
+                ref={(el) => {
+                  if (el) {
+                    el.defaultMuted = true;
+                    el.muted = true;
+                  }
+                }}
                 src={activeVideoModal.src}
                 controls
                 muted
-                defaultMuted
                 playsInline
               >
                 <track kind="captions" src={activeVideoModal.captionSrc} srcLang="en" label="English" />
