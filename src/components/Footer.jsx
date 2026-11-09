@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ADDRESS,
@@ -13,6 +14,9 @@ import {
 } from '../data/site.config';
 
 export default function Footer() {
+  const [companyOpen, setCompanyOpen] = useState(false);
+  const [gradesOpen, setGradesOpen] = useState(false);
+
   return (
     <footer className="site-footer">
       <div className="footer-accent"></div>
@@ -36,24 +40,64 @@ export default function Footer() {
         </div>
 
         <div className="footer-links">
-          <h2>Company &amp; Guides</h2>
-          <Link to="/products">All Product Grades <span>↗</span></Link>
-          <Link to="/applications">Applications <span>↗</span></Link>
-          <Link to="/why-us">Why Choose Us <span>↗</span></Link>
-          <Link to="/about">About {BRAND_NAME} <span>↗</span></Link>
-          <Link to="/faq">Supplier FAQ <span>↗</span></Link>
-          <Link to="/blog">Technical Articles <span>↗</span></Link>
-          <Link to="/contact#rfq">Request Quote <span>↗</span></Link>
-          <Link to="/terms-conditions">Terms &amp; Conditions <span>↗</span></Link>
+          <h2 className="footer-links-heading">
+            <button
+              type="button"
+              className="footer-accordion-btn"
+              aria-expanded={companyOpen}
+              aria-controls="footer-company-links"
+              onClick={() => setCompanyOpen((prev) => !prev)}
+            >
+              <span>Company &amp; Guides</span>
+              <span className="footer-accordion-icon" aria-hidden="true">
+                {companyOpen ? '−' : '+'}
+              </span>
+            </button>
+          </h2>
+          <div
+            id="footer-company-links"
+            className={`footer-links-panel${companyOpen ? ' is-open' : ''}`}
+          >
+            <div className="footer-links-inner">
+              <Link to="/products">All Product Grades <span>↗</span></Link>
+              <Link to="/applications">Applications <span>↗</span></Link>
+              <Link to="/why-us">Why Choose Us <span>↗</span></Link>
+              <Link to="/about">About {BRAND_NAME} <span>↗</span></Link>
+              <Link to="/faq">Supplier FAQ <span>↗</span></Link>
+              <Link to="/blog">Technical Articles <span>↗</span></Link>
+              <Link to="/contact#rfq">Request Quote <span>↗</span></Link>
+              <Link to="/terms-conditions">Terms &amp; Conditions <span>↗</span></Link>
+            </div>
+          </div>
         </div>
 
         <div className="footer-links">
-          <h2>Attapulgite Grades</h2>
-          {PRODUCTS.map((p) => (
-            <Link key={p.id} to={`/products/${p.slug}`}>
-              {p.shortName} <span>↗</span>
-            </Link>
-          ))}
+          <h2 className="footer-links-heading">
+            <button
+              type="button"
+              className="footer-accordion-btn"
+              aria-expanded={gradesOpen}
+              aria-controls="footer-grades-links"
+              onClick={() => setGradesOpen((prev) => !prev)}
+            >
+              <span>Attapulgite Grades</span>
+              <span className="footer-accordion-icon" aria-hidden="true">
+                {gradesOpen ? '−' : '+'}
+              </span>
+            </button>
+          </h2>
+          <div
+            id="footer-grades-links"
+            className={`footer-links-panel${gradesOpen ? ' is-open' : ''}`}
+          >
+            <div className="footer-links-inner">
+              {PRODUCTS.map((p) => (
+                <Link key={p.id} to={`/products/${p.slug}`}>
+                  {p.shortName} <span>↗</span>
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="footer-contact">
