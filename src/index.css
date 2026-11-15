@@ -8063,12 +8063,12 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
   font-size: 13px;
 }
 
-/* Balanced Proportional Video Frame Wrapper */
+/* Balanced Proportional 9:16 Video Frame Wrapper */
 .video-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.6;
-  max-height: 370px;
+  aspect-ratio: 9 / 16;
+  max-height: 480px;
   background: #120c08;
   border-radius: 14px 14px 0 0;
   overflow: hidden;
@@ -12288,7 +12288,13 @@ summary:focus-visible,
 .video-watch-hero {
   background: linear-gradient(180deg, #f7efe6 0%, #fffdf9 100%);
   border-bottom: 1px solid var(--line, #e2d7ca);
-  padding: 32px 0 28px;
+  padding: 136px 0 32px;
+}
+
+@media (max-width: 900px) {
+  .video-watch-hero {
+    padding: 126px 0 24px;
+  }
 }
 
 .video-watch-header-meta h1 {
@@ -12337,23 +12343,24 @@ summary:focus-visible,
 }
 
 .video-player-section {
-  padding: 32px 0 24px;
-  background: #1c130e;
+  padding: 36px 0 36px;
+  background: #18110c;
 }
 
 .video-player-container {
-  max-width: 980px;
+  max-width: 440px;
   margin: 0 auto;
-  border-radius: 12px;
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.08);
   background: #000000;
 }
 
 .video-player-aspect-wrapper {
   position: relative;
   width: 100%;
-  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+  aspect-ratio: 9 / 16;
+  max-height: 740px;
   background: #000000;
 }
 
@@ -12363,37 +12370,61 @@ summary:focus-visible,
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   background: #000000;
+  display: block;
 }
 
 .video-player-toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 20px;
+  padding: 14px 18px;
   background: #251b15;
   border-top: 1px solid #3d2f26;
   color: #f7efe6;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 
-.toolbar-info strong {
+.video-player-toolbar strong {
   display: block;
   font-size: 14px;
   color: #ffffff;
 }
 
-.toolbar-info span {
+.video-player-toolbar span {
   font-size: 12px;
   color: #c9b8ad;
 }
 
-.toolbar-actions {
+.video-player-toolbar .toolbar-actions {
   display: flex;
   gap: 10px;
   align-items: center;
+}
+
+.video-player-toolbar .btn-outline-dark,
+.video-player-toolbar .btn-outline {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 6px !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  padding: 8px 14px !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: all 0.2s ease !important;
+}
+
+.video-player-toolbar .btn-outline-dark:hover,
+.video-player-toolbar .btn-outline:hover {
+  background: #ffffff !important;
+  color: #251b15 !important;
+  border-color: #ffffff !important;
 }
 
 .video-details-section {
@@ -12745,8 +12776,78 @@ summary:focus-visible,
   margin: 0;
 }
 
+.video-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.video-related-products {
+  background: #faf6f0;
+  border-top: 1px solid var(--line, #e2d7ca);
+  border-bottom: 1px solid var(--line, #e2d7ca);
+  padding: 52px 0;
+}
+
+.video-related-products .section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.video-related-products .section-sub-copy {
+  color: var(--muted, #6f584e);
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 780px;
+  margin-bottom: 24px;
+}
+
+.grade-cta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.grade-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1.5px solid var(--line, #e2d7ca);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #5e361f;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(56, 37, 29, 0.04);
+  transition: all 0.2s ease;
+}
+
+.grade-pill-link span {
+  font-size: 14px;
+  transition: transform 0.2s ease;
+}
+
+.grade-pill-link:hover {
+  background: #5e361f;
+  color: #ffffff;
+  border-color: #5e361f;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(94, 54, 31, 0.18);
+}
+
+.grade-pill-link:hover span {
+  transform: translateX(3px);
+}
+
 @media (max-width: 900px) {
   .video-details-grid {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 }

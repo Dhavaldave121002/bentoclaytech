@@ -106,7 +106,7 @@ export default function TeamVideoSection() {
       if (id === activeVideoId && isPlaying && isSectionVisible) {
         vid.muted = true;
         vid.defaultMuted = true;
-        vid.play().catch(() => {});
+        vid.play().catch(() => { });
       } else {
         vid.pause();
         if (id !== activeVideoId) {
@@ -199,7 +199,7 @@ export default function TeamVideoSection() {
       const vid = videoRefs[id]?.current;
       if (vid) {
         if (vid.paused) {
-          vid.play().then(() => setIsPlaying(true)).catch(() => {});
+          vid.play().then(() => setIsPlaying(true)).catch(() => { });
         } else {
           vid.pause();
           setIsPlaying(false);
@@ -248,9 +248,8 @@ export default function TeamVideoSection() {
               <div
                 key={item.id}
                 ref={cardRefs[item.id]}
-                className={`team-video-card ${item.isFeatured ? 'featured-card' : 'side-card'} ${
-                  isActive ? 'card-now-active' : ''
-                }`}
+                className={`team-video-card ${item.isFeatured ? 'featured-card' : 'side-card'} ${isActive ? 'card-now-active' : ''
+                  }`}
                 onClick={() => handleCardClick(item.id)}
               >
                 {item.isFeatured && (

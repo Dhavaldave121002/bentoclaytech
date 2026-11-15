@@ -59,7 +59,7 @@ export default function VideoWatchPage() {
   return (
     <main className="video-watch-page">
       {/* Breadcrumb Header */}
-      <section className="video-watch-hero section-pad-sm">
+      <section className="video-watch-hero">
         <div className="container">
           <nav aria-label="Breadcrumb" className="breadcrumb">
             <Link to="/">Home</Link>
@@ -239,7 +239,7 @@ export default function VideoWatchPage() {
       </section>
 
       {/* Cross-Link to Products */}
-      <section className="video-related-products section-pad-sm">
+      <section className="video-related-products">
         <div className="container">
           <div className="section-head">
             <div>
@@ -273,6 +273,19 @@ export default function VideoWatchPage() {
               Absorbent Granules 1-5 mm <span>→</span>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Standard Bottom Conversion CTA */}
+      <section className="page-cta">
+        <div className="container">
+          <div>
+            <span>DIRECT TECHNICAL & COMMERCIAL INQUIRIES</span>
+            <h2>Need grade recommendations or custom packaging quotation?</h2>
+          </div>
+          <Link className="btn btn-white" to="/contact#rfq">
+            Request quotation <b>↗</b>
+          </Link>
         </div>
       </section>
     </main>

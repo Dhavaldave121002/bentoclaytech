@@ -8,7 +8,7 @@ export default function VideoHubPage() {
 
   return (
     <main className="video-hub-page">
-      <section className="page-hero section-pad-sm">
+      <section className="page-hero">
         <div className="container">
           <nav aria-label="Breadcrumb" className="breadcrumb">
             <Link to="/">Home</Link>
@@ -84,6 +84,19 @@ export default function VideoHubPage() {
               <p>Supplied in 25 kg HDPE bags and 1 MT jumbo bags with container stuffing for export.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Standard Bottom Conversion CTA */}
+      <section className="page-cta">
+        <div className="container">
+          <div>
+            <span>DIRECT TECHNICAL & COMMERCIAL INQUIRIES</span>
+            <h2>Need grade recommendations or custom packaging quotation?</h2>
+          </div>
+          <Link className="btn btn-white" to="/contact#rfq">
+            Request quotation <b>↗</b>
+          </Link>
         </div>
       </section>
     </main>
