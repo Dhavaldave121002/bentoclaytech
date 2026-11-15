@@ -1,7 +1,8 @@
-import { BASE_URL as CONFIG_BASE_URL, PRODUCTS } from '../data/site.config.js';
+import { products } from '../data/products.js';
 import { blogArticles } from '../data/blogData.js';
+import { videoList } from '../data/videoData.js';
 
-export const BASE_URL = CONFIG_BASE_URL;
+export const BASE_URL = 'https://bentoclayclaytech.com';
 
 export const CANONICAL_ROUTES = [
   '/',
@@ -13,7 +14,9 @@ export const CANONICAL_ROUTES = [
   '/blog',
   '/faq',
   '/terms-conditions',
-  ...PRODUCTS.map((p) => `/products/${p.slug}`),
+  '/videos',
+  ...videoList.map((v) => `/videos/${v.slug}`),
+  ...products.map((p) => `/products/${p.slug}`),
   ...blogArticles.map((a) => `/blog/${a.slug}`)
 ];
 
@@ -137,6 +140,38 @@ const ROUTE_META_MAP = {
     primaryKeyword: 'bentoclay tech terms',
     type: 'website',
     image: `${BASE_URL}/assets/product-range.webp`
+  },
+  '/videos': {
+    title: 'Attapulgite Mining & Plant Operations Videos | Bentoclay Tech',
+    description: 'Watch authentic operations videos from Bentoclay Tech in Bhavnagar, Gujarat: raw clay sorting, grizzly feeding, stockpiling and export haulage.',
+    h1: 'Attapulgite Mining & Plant Operations Videos',
+    primaryKeyword: 'attapulgite operations video',
+    type: 'website',
+    image: `${BASE_URL}/videos/video2-poster.jpg`
+  },
+  '/videos/ore-selection-sorting': {
+    title: 'Raw Clay Ore Selection & Sorting Video | Bentoclay Tech',
+    description: 'Watch selective sorting of raw attapulgite clay lumps by colour tone and purity criteria prior to kiln drying at Bentoclay Tech works in Bhavnagar, India.',
+    h1: 'Raw Clay Ore Selection and Sorting at Bentoclay Works',
+    primaryKeyword: 'attapulgite ore sorting video',
+    type: 'video.other',
+    image: `${BASE_URL}/videos/video2-poster.jpg`
+  },
+  '/videos/mineral-handling-feeding': {
+    title: 'Mineral Handling & Feeding Operations Video | Bentoclay Tech',
+    description: 'Watch heavy excavation and grizzly feeder loading of raw palygorskite clay at Bentoclay Tech works in Kardej, Bhavnagar, Gujarat.',
+    h1: 'Mineral Handling and Feeding Operations at Bentoclay Tech',
+    primaryKeyword: 'mineral handling feeding video',
+    type: 'video.other',
+    image: `${BASE_URL}/videos/video1-poster.jpg`
+  },
+  '/videos/yard-stockpiling-haulage': {
+    title: 'Yard Stockpiling & Plant Haulage Video | Bentoclay Tech',
+    description: 'Watch bulk attapulgite stockpiling, batch lot tracking and export truck haulage to Mundra port at Bentoclay Tech in Bhavnagar, Gujarat.',
+    h1: 'Yard Stockpiling and Plant Haulage Operations at Bentoclay',
+    primaryKeyword: 'attapulgite haulage video',
+    type: 'video.other',
+    image: `${BASE_URL}/videos/video3-poster.jpg`
   },
   '/blog/salt-gel-grade-drilling-clay-spotlight': {
     title: 'Salt Gel Attapulgite Drilling Clay Guide | Bentoclay Tech',

@@ -14,7 +14,6 @@ import {
 import ProductCard from '../components/ProductCard';
 import ProductDetailSkeleton from '../components/ProductDetailSkeleton';
 import GradeCustomizer from '../components/GradeCustomizer';
-import RfqForm from '../components/RfqForm';
 import NotFoundPage from './NotFoundPage';
 import useScrollReveal from '../hooks/useScrollReveal';
 
@@ -23,9 +22,6 @@ export default function ProductDetailPage() {
   const location = useLocation();
   const prevSlugRef = useRef(slug);
   const [isLoading, setIsLoading] = useState(false);
-  const [showCustomizer, setShowCustomizer] = useState(
-    location.hash === '#customizer-section'
-  );
   const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 });
   const [isZooming, setIsZooming] = useState(false);
   const [cardTilt, setCardTilt] = useState({ x: 0, y: 0 });
@@ -51,35 +47,31 @@ export default function ProductDetailPage() {
   // Find product by slug or id
   const product = products.find((p) => p.slug === slug || p.id === slug);
 
-  const openAndScrollToCustomizer = (e) => {
+  const scrollToCustomizer = (e) => {
     if (e && e.preventDefault) e.preventDefault();
-    setShowCustomizer(true);
-    setTimeout(() => {
-      const el = document.getElementById('customizer-section');
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 80);
+    const el = document.getElementById('customizer-section');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.add('highlight-pulse');
+      setTimeout(() => el.classList.remove('highlight-pulse'), 2000);
+    }
   };
 
   useEffect(() => {
     if (prevSlugRef.current === slug) return;
     prevSlugRef.current = slug;
-    setShowCustomizer(location.hash === '#customizer-section');
     setIsLoading(true);
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 150);
     return () => clearTimeout(timer);
-  }, [slug, location.hash]);
+  }, [slug]);
 
   useEffect(() => {
     if (location.hash === '#customizer-section' && !isLoading) {
-      setShowCustomizer(true);
       const t = setTimeout(() => {
-        const el = document.getElementById('customizer-section');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 220);
+        scrollToCustomizer();
+      }, 200);
       return () => clearTimeout(t);
     }
   }, [location.hash, slug, isLoading]);
@@ -170,7 +162,8 @@ export default function ProductDetailPage() {
               {/* 3c. Action Buttons: Request quote (#product-rfq), WhatsApp RFQ, Download PDS */}
               <div className="product-hero-actions">
                 <a
-                  href="#product-rfq"
+                  href="#customizer-section"
+                  onClick={scrollToCustomizer}
                   className="btn btn-primary"
                 >
                   Request Quote <span>↓</span>
@@ -492,8 +485,12 @@ export default function ProductDetailPage() {
               <a href={TEL_URI} className="sidebar-phone-link">
                 📞 {PHONE}
               </a>
-              <a href="#product-rfq" className="btn btn-primary btn-full mt-4">
-                Request Quotation ↓
+              <a
+                href="#customizer-section"
+                onClick={scrollToCustomizer}
+                className="btn btn-primary btn-full mt-4"
+              >
+                Request Quotation / Spec Builder ↓
               </a>
             </div>
           </aside>
@@ -533,20 +530,9 @@ export default function ProductDetailPage() {
       )}
 
       {/* ================================================================
-          BLOCK 10: RFQ FORM
+          BLOCK 10: GRADE CUSTOMIZER & SPECIFICATION INQUIRY FORM
           ================================================================ */}
-      <section className="rfq-band section-pad" aria-label="Request a Quotation">
-        <div className="container">
-          <RfqForm
-            id="product-rfq"
-            defaultProduct={product.slug}
-            defaultApplication={product.defaultRfqApplication || ''}
-            heading={`Request a Quote for ${product.shortName}`}
-            subheading={`Share your quantity, packing preference and destination port for ${product.name}.`}
-            sourceLabel={`/products/${product.slug}`}
-          />
-        </div>
-      </section>
+      <GradeCustomizer key={product.id || product.slug} product={product} />
 
       {/* ================================================================
           BLOCK 11: TRUST ROW (Verified owner facts only)
@@ -571,27 +557,8 @@ export default function ProductDetailPage() {
               <p>Published Product Data Sheets are openly downloadable in PDF format without gatekeeping.</p>
             </div>
           </div>
-
-          <div className="customizer-disclosure-bar">
-            <button
-              type="button"
-              className="btn btn-outline-dark"
-              onClick={showCustomizer ? () => setShowCustomizer(false) : openAndScrollToCustomizer}
-              aria-expanded={showCustomizer}
-            >
-              {showCustomizer
-                ? 'Hide Optional Custom Shade & Pallet Calculator ▲'
-                : 'Need custom packing, colour shade or pallet estimator? Open Spec Tool ▼'}
-            </button>
-          </div>
         </div>
       </section>
-
-      <div id="customizer-section">
-        {showCustomizer && (
-          <GradeCustomizer key={product.id || product.slug} product={product} />
-        )}
-      </div>
     </main>
   );
 }

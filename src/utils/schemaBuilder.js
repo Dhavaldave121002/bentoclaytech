@@ -12,6 +12,7 @@ import {
 } from '../data/site.config.js';
 import { products } from '../data/products.js';
 import { blogArticles } from '../data/blogData.js';
+import { videoList } from '../data/videoData.js';
 import { faqs } from '../data/faqs.js';
 import { CANONICAL_ROUTES, getRouteMeta, normalizePathname } from './routeMeta.js';
 
@@ -34,7 +35,7 @@ function formatFaqAnswer(faq) {
   return (faq.summary || faq.answer || '').trim();
 }
 
-function buildBreadcrumbs(cleanPath, meta, product, article) {
+function buildBreadcrumbs(cleanPath, meta, product, article, video) {
   const crumbs = [{ name: 'Home', item: `${BASE_URL}/` }];
 
   if (cleanPath === '/products') {
@@ -50,6 +51,13 @@ function buildBreadcrumbs(cleanPath, meta, product, article) {
     crumbs.push(
       { name: 'Blog', item: `${BASE_URL}/blog` },
       { name: meta.h1 || article.title, item: meta.canonical }
+    );
+  } else if (cleanPath === '/videos') {
+    crumbs.push({ name: 'Videos', item: meta.canonical });
+  } else if (cleanPath.startsWith('/videos/') && video) {
+    crumbs.push(
+      { name: 'Videos', item: `${BASE_URL}/videos` },
+      { name: meta.h1 || video.title, item: meta.canonical }
     );
   } else if (cleanPath === '/applications') {
     crumbs.push({ name: 'Applications', item: meta.canonical });
@@ -137,11 +145,22 @@ export function buildStructuredDataObject(pathname = '/') {
 
   let matchedProduct = null;
   let matchedArticle = null;
+  let matchedVideo = null;
 
   if (cleanPath.startsWith('/products/')) {
     const slug = cleanPath.replace('/products/', '');
     matchedProduct = products.find((p) => p.slug === slug || p.id === slug) || null;
     if (matchedProduct) {
+      graph.push({
+        '@type': 'ItemPage',
+        '@id': `${meta.canonical}#webpage`,
+        url: meta.canonical,
+        name: meta.h1 || matchedProduct.name,
+        description: meta.description,
+        mainEntity: { '@id': `${meta.canonical}#product` },
+        breadcrumb: { '@id': `${meta.canonical}#breadcrumbs` }
+      });
+
       graph.push({
         '@type': 'Product',
         '@id': `${meta.canonical}#product`,
@@ -149,6 +168,10 @@ export function buildStructuredDataObject(pathname = '/') {
         alternateName: matchedProduct.name,
         description: meta.description,
         image: [meta.image],
+        sku: matchedProduct.id || matchedProduct.slug,
+        mpn: matchedProduct.id || matchedProduct.slug,
+        material: 'Attapulgite / Palygorskite',
+        countryOfOrigin: 'IN',
         brand: {
           '@type': 'Brand',
           name: BRAND_NAME
@@ -290,6 +313,46 @@ export function buildStructuredDataObject(pathname = '/') {
       name: meta.h1,
       description: meta.description
     });
+  } else if (cleanPath.startsWith('/videos/')) {
+    const slug = cleanPath.replace('/videos/', '');
+    matchedVideo = videoList.find((v) => v.slug === slug) || null;
+    if (matchedVideo) {
+      graph.push({
+        '@type': 'VideoObject',
+        '@id': `${meta.canonical}#video`,
+        name: matchedVideo.title,
+        description: matchedVideo.desc,
+        thumbnailUrl: [
+          `${BASE_URL}${matchedVideo.posterJpg}`,
+          `${BASE_URL}${matchedVideo.poster}`
+        ],
+        uploadDate: matchedVideo.uploadDate,
+        duration: matchedVideo.duration,
+        contentUrl: `${BASE_URL}${matchedVideo.src}`,
+        embedUrl: meta.canonical,
+        inLanguage: 'en',
+        caption: matchedVideo.captionSrc ? `${BASE_URL}${matchedVideo.captionSrc}` : undefined,
+        publisher: { '@id': `${BASE_URL}/#org` }
+      });
+
+      graph.push({
+        '@type': 'ItemPage',
+        '@id': `${meta.canonical}#webpage`,
+        url: meta.canonical,
+        name: meta.h1 || matchedVideo.title,
+        description: meta.description,
+        mainEntity: { '@id': `${meta.canonical}#video` },
+        breadcrumb: { '@id': `${meta.canonical}#breadcrumbs` }
+      });
+    }
+  } else if (cleanPath === '/videos') {
+    graph.push({
+      '@type': 'CollectionPage',
+      '@id': `${meta.canonical}#videos`,
+      url: meta.canonical,
+      name: meta.h1,
+      description: meta.description
+    });
   } else if (cleanPath === '/terms-conditions') {
     graph.push({
       '@type': 'WebPage',
@@ -301,7 +364,7 @@ export function buildStructuredDataObject(pathname = '/') {
   }
 
   if (cleanPath !== '/') {
-    const breadcrumbs = buildBreadcrumbs(cleanPath, meta, matchedProduct, matchedArticle);
+    const breadcrumbs = buildBreadcrumbs(cleanPath, meta, matchedProduct, matchedArticle, matchedVideo);
     graph.push({
       '@type': 'BreadcrumbList',
       '@id': `${meta.canonical}#breadcrumbs`,

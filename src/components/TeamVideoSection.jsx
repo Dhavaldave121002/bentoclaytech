@@ -1,13 +1,16 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 
 const VIDEO_LIST = [
   {
     id: 'video2',
+    slug: 'ore-selection-sorting',
     stage: 'STAGE 01',
     pill: 'Ore Selection & Sorting',
     title: 'Raw Clay Ore Selection & Sorting',
     desc: 'Selective sorting of attapulgite clay lumps by colour tone and mineral grade criteria prior to kiln drying.',
     src: '/videos/video2.mp4',
+    poster: '/videos/video2-poster.webp',
     captionSrc: '/videos/video2.en.vtt',
     altSrc: '/video2.mp4',
     isFeatured: false,
@@ -16,11 +19,13 @@ const VIDEO_LIST = [
   },
   {
     id: 'video1',
+    slug: 'mineral-handling-feeding',
     stage: 'STAGE 02',
     pill: 'Excavation & Handling',
     title: 'Mineral Handling & Feeding Operations',
     desc: 'Controlled excavation and raw mineral handling to segregate clean attapulgite seams for industrial milling.',
     src: '/videos/video1.mp4',
+    poster: '/videos/video1-poster.webp',
     captionSrc: '/videos/video1.en.vtt',
     altSrc: '/video1.mp4',
     isFeatured: true,
@@ -29,11 +34,13 @@ const VIDEO_LIST = [
   },
   {
     id: 'video3',
+    slug: 'yard-stockpiling-haulage',
     stage: 'STAGE 03',
     pill: 'Haulage & Stockpiling',
     title: 'Yard Stockpiling & Plant Haulage',
     desc: 'Grade-wise raw material stockpiling and truck haulage into the Kardej, Bhavnagar processing works.',
     src: '/videos/video3.mp4',
+    poster: '/videos/video3-poster.webp',
     captionSrc: '/videos/video3.en.vtt',
     altSrc: '/video3.mp4',
     isFeatured: false,
@@ -221,9 +228,14 @@ export default function TeamVideoSection() {
               <span>Attapulgite Sorting &amp; Processing.</span>
             </h2>
           </div>
-          <p>
-            View our raw mineral sorting, batch segregation and plant haulage workflow in Bhavnagar, Gujarat ahead of controlled drying, milling, screening and laboratory inspection.
-          </p>
+          <div>
+            <p>
+              View our raw mineral sorting, batch segregation and plant haulage workflow in Bhavnagar, Gujarat ahead of controlled drying, milling, screening and laboratory inspection.
+            </p>
+            <Link to="/videos" className="text-link mt-2 d-inline-block">
+              View all production videos <span>→</span>
+            </Link>
+          </div>
         </div>
 
         {/* 9:16 Video Grid / Mobile Horizontal Swipe Carousel */}
@@ -257,6 +269,7 @@ export default function TeamVideoSection() {
                     src={item.src}
                     playsInline
                     preload="none"
+                    poster={item.poster}
                     muted
                     onTimeUpdate={() => handleTimeUpdate(item.id)}
                     onEnded={() => handleVideoEnded(item.id)}
@@ -331,6 +344,16 @@ export default function TeamVideoSection() {
                     <h3>{item.title}</h3>
                   </div>
                   <p>{item.desc}</p>
+                  <div className="video-card-watch-link-row mt-3">
+                    <Link
+                      to={`/videos/${item.slug}`}
+                      className="video-watch-link"
+                      onClick={(e) => e.stopPropagation()}
+                      title={`Open full watch page for ${item.title}`}
+                    >
+                      Watch Full Video &amp; Technical Data <span>↗</span>
+                    </Link>
+                  </div>
                 </div>
               </div>
             );

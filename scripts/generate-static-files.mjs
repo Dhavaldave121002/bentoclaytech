@@ -4,6 +4,7 @@ import { execFileSync } from 'child_process';
 import { SITE_CONFIG } from '../src/data/site.config.js';
 import { products } from '../src/data/products.js';
 import { blogArticles } from '../src/data/blogData.js';
+import { videoList } from '../src/data/videoData.js';
 import { faqs } from '../src/data/faqs.js';
 import { CANONICAL_ROUTES, getCanonicalUrl, getRouteMeta } from '../src/utils/routeMeta.js';
 
@@ -55,6 +56,10 @@ function getRouteFiles(route) {
   if (route === '/blog') return ['src/pages/BlogPage.jsx', 'src/data/blogData.js'];
   if (route === '/faq') return ['src/pages/FAQPage.jsx', 'src/data/faqs.js'];
   if (route === '/terms-conditions') return ['src/pages/TermsConditionsPage.jsx'];
+  if (route === '/videos') return ['src/pages/VideoHubPage.jsx', 'src/data/videoData.js'];
+  if (route.startsWith('/videos/')) {
+    return ['src/pages/VideoWatchPage.jsx', 'src/data/videoData.js'];
+  }
   if (route.startsWith('/products/')) {
     return ['src/pages/ProductDetailPage.jsx', 'src/components/GradeCustomizer.jsx', 'src/data/products.js'];
   }
@@ -151,6 +156,17 @@ function getRouteImages(route) {
     if (prod && prod.image) {
       candidates.push({ src: prod.image, title: `${prod.name} — ${SITE_CONFIG.BRAND_NAME}` });
     }
+  } else if (route === '/videos') {
+    candidates.push({
+      src: '/videos/video2-poster.jpg',
+      title: `Attapulgite mining and processing operations video — ${SITE_CONFIG.BRAND_NAME}`
+    });
+  } else if (route.startsWith('/videos/')) {
+    const slug = route.replace('/videos/', '');
+    const vid = videoList.find((v) => v.slug === slug);
+    if (vid && vid.posterJpg) {
+      candidates.push({ src: vid.posterJpg, title: `${vid.title} — ${SITE_CONFIG.BRAND_NAME}` });
+    }
   } else if (route.startsWith('/blog/')) {
     const slug = route.replace('/blog/', '');
     const art = blogArticles.find((a) => a.slug === slug);
@@ -178,7 +194,8 @@ function buildSitemapXml() {
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
-    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+    '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"',
+    '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">'
   ];
 
   for (const route of CANONICAL_ROUTES) {
@@ -195,6 +212,25 @@ function buildSitemapXml() {
       lines.push(`      <image:title>${escapeXml(img.title)}</image:title>`);
       lines.push('    </image:image>');
     }
+
+    if (route.startsWith('/videos/')) {
+      const slug = route.replace('/videos/', '');
+      const vid = videoList.find((v) => v.slug === slug);
+      if (vid) {
+        lines.push('    <video:video>');
+        lines.push(`      <video:thumbnail_loc>${escapeXml(SITE_CONFIG.BASE_URL + vid.posterJpg)}</video:thumbnail_loc>`);
+        lines.push(`      <video:title>${escapeXml(vid.title)}</video:title>`);
+        lines.push(`      <video:description>${escapeXml(vid.desc)}</video:description>`);
+        lines.push(`      <video:content_loc>${escapeXml(SITE_CONFIG.BASE_URL + vid.src)}</video:content_loc>`);
+        lines.push(`      <video:player_loc>${escapeXml(loc)}</video:player_loc>`);
+        lines.push(`      <video:duration>${vid.durationSec}</video:duration>`);
+        lines.push(`      <video:publication_date>${vid.uploadDate}</video:publication_date>`);
+        lines.push('      <video:family_friendly>yes</video:family_friendly>');
+        lines.push('      <video:requires_subscription>no</video:requires_subscription>');
+        lines.push('    </video:video>');
+      }
+    }
+
     lines.push('  </url>');
   }
 
@@ -252,7 +288,7 @@ function buildLlmsTxt() {
   lines.push('');
   lines.push('## Main Site Pages');
   for (const route of CANONICAL_ROUTES) {
-    if (route.startsWith('/products/') || route.startsWith('/blog/')) continue;
+    if (route.startsWith('/products/') || route.startsWith('/blog/') || route.startsWith('/videos/')) continue;
     const meta = getRouteMeta(route);
     lines.push(`- ${meta.h1}: ${getCanonicalUrl(route)}`);
   }
@@ -314,7 +350,13 @@ function buildLlmsFullTxt() {
   }
 
   lines.push('');
-  lines.push('## 5. Frequently Asked Questions');
+  lines.push('## 5. Operations & Processing Videos');
+  for (const v of videoList) {
+    lines.push(`- ${v.stage}: ${v.title} (${v.durationFormatted}): ${SITE_CONFIG.BASE_URL}/videos/${v.slug}`);
+  }
+
+  lines.push('');
+  lines.push('## 6. Frequently Asked Questions');
   faqs.forEach((item, idx) => {
     const answerText = item.points && item.points.length > 0
       ? `${item.summary} ${item.points.map((pt) => `${pt.title}: ${pt.desc}`).join('; ')}`

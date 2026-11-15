@@ -15,6 +15,8 @@ import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import FAQPage from './pages/FAQPage';
 import TermsConditionsPage from './pages/TermsConditionsPage';
+import VideoHubPage from './pages/VideoHubPage';
+import VideoWatchPage from './pages/VideoWatchPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 export default function AppRoutes() {
@@ -36,6 +38,8 @@ export default function AppRoutes() {
         <Route path="/blog/:slug" element={<BlogDetailPage />} />
         <Route path="/faq" element={<FAQPage />} />
         <Route path="/terms-conditions" element={<TermsConditionsPage />} />
+        <Route path="/videos" element={<VideoHubPage />} />
+        <Route path="/videos/:slug" element={<VideoWatchPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />

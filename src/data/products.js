@@ -138,7 +138,7 @@ export const products = [
             'Comparing attapulgite vs bentonite clarifies why mud engineers specify API 13A Section 12 attapulgite (commonly queried as API 13 A or API Specification 13A Section 12) whenever boreholes penetrate saltwater aquifers, coastal strata or evaporite zones. Sodium bentonite covered under Section 9 relies on electrostatic platelet swelling and flocculates when electrolytes enter the fluid. In attapulgite salt-contaminated drilling programmes, an attapulgite clay drilling mud maintains carrying viscosity because rigid palygorskite needles disperse mechanically into a brush-heap lattice unaffected by dissolved salts. To match the API 13A specification for drilling materials, production batches target min 30 cps at 600 rpm (Fann 35) and max 8.0% wet residue > 75 μm per API RP 13B-1. For tighter 35 cps viscosity, see our ',
             { label: 'Salt Gel attapulgite powder', to: '/products/salt-gel-attapulgite-powder' },
             ', submit tonnage in metric tons (MT) in the ',
-            { label: 'RFQ form below', to: '#product-rfq' },
+            { label: 'Specification form below', to: '#customizer-section' },
             ', or ',
             { label: 'contact our export desk', to: '/contact#rfq' },
             '.'

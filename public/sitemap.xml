@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://bentoclayclaytech.com/</loc>
-    <lastmod>2026-11-09T09:36:48Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/optimized/banner-attapulgite-mines-1376.jpg</image:loc>
       <image:title>Bentoclay Tech attapulgite mineral processing and sample bowl</image:title>
@@ -35,7 +36,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/products</loc>
-    <lastmod>2026-11-09T08:28:58Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Salt%20Gel%20Grade%20Powder.webp</image:loc>
       <image:title>Attapulgite Salt Gel Grade Powder — Bentoclay Tech</image:title>
@@ -138,8 +139,73 @@
     <lastmod>2026-11-09T08:27:22Z</lastmod>
   </url>
   <url>
+    <loc>https://bentoclayclaytech.com/videos</loc>
+    <lastmod>2026-11-15T13:39:20Z</lastmod>
+    <image:image>
+      <image:loc>https://bentoclayclaytech.com/videos/video2-poster.jpg</image:loc>
+      <image:title>Attapulgite mining and processing operations video — Bentoclay Tech</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://bentoclayclaytech.com/videos/ore-selection-sorting</loc>
+    <lastmod>2026-11-15T13:39:20Z</lastmod>
+    <image:image>
+      <image:loc>https://bentoclayclaytech.com/videos/video2-poster.jpg</image:loc>
+      <image:title>Raw Clay Ore Selection &amp; Sorting Operations — Bentoclay Tech</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://bentoclayclaytech.com/videos/video2-poster.jpg</video:thumbnail_loc>
+      <video:title>Raw Clay Ore Selection &amp; Sorting Operations</video:title>
+      <video:description>Selective sorting of attapulgite clay lumps by colour tone and mineral grade criteria prior to kiln drying at Bentoclay Tech works in Kardej, Bhavnagar, Gujarat.</video:description>
+      <video:content_loc>https://bentoclayclaytech.com/videos/video2.mp4</video:content_loc>
+      <video:player_loc>https://bentoclayclaytech.com/videos/ore-selection-sorting</video:player_loc>
+      <video:duration>85</video:duration>
+      <video:publication_date>2026-08-01T08:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://bentoclayclaytech.com/videos/mineral-handling-feeding</loc>
+    <lastmod>2026-11-15T13:39:20Z</lastmod>
+    <image:image>
+      <image:loc>https://bentoclayclaytech.com/videos/video1-poster.jpg</image:loc>
+      <image:title>Mineral Handling &amp; Feeding Operations — Bentoclay Tech</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://bentoclayclaytech.com/videos/video1-poster.jpg</video:thumbnail_loc>
+      <video:title>Mineral Handling &amp; Feeding Operations</video:title>
+      <video:description>Controlled excavation and raw mineral handling to segregate clean attapulgite seams for industrial milling and processing.</video:description>
+      <video:content_loc>https://bentoclayclaytech.com/videos/video1.mp4</video:content_loc>
+      <video:player_loc>https://bentoclayclaytech.com/videos/mineral-handling-feeding</video:player_loc>
+      <video:duration>16</video:duration>
+      <video:publication_date>2026-08-01T08:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://bentoclayclaytech.com/videos/yard-stockpiling-haulage</loc>
+    <lastmod>2026-11-15T13:39:20Z</lastmod>
+    <image:image>
+      <image:loc>https://bentoclayclaytech.com/videos/video3-poster.jpg</image:loc>
+      <image:title>Yard Stockpiling &amp; Plant Haulage Operations — Bentoclay Tech</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://bentoclayclaytech.com/videos/video3-poster.jpg</video:thumbnail_loc>
+      <video:title>Yard Stockpiling &amp; Plant Haulage Operations</video:title>
+      <video:description>Grade-wise raw material stockpiling and truck haulage into the Kardej, Bhavnagar processing works for export packing and dispatch.</video:description>
+      <video:content_loc>https://bentoclayclaytech.com/videos/video3.mp4</video:content_loc>
+      <video:player_loc>https://bentoclayclaytech.com/videos/yard-stockpiling-haulage</video:player_loc>
+      <video:duration>42</video:duration>
+      <video:publication_date>2026-08-01T08:00:00+05:30</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
     <loc>https://bentoclayclaytech.com/products/salt-gel-attapulgite-powder</loc>
-    <lastmod>2026-11-09T09:47:36Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Salt%20Gel%20Grade%20Powder.webp</image:loc>
       <image:title>Attapulgite Salt Gel Grade Powder — Bentoclay Tech</image:title>
@@ -147,7 +213,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/products/api-13a-section-12-attapulgite-powder</loc>
-    <lastmod>2026-11-09T09:47:36Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Powder%20API-13A%20Section%2012%20Grade.webp</image:loc>
       <image:title>Attapulgite Powder API-13A Section 12 Grade — Bentoclay Tech</image:title>
@@ -155,7 +221,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/products/attapulgite-natural-powder</loc>
-    <lastmod>2026-11-09T09:47:36Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Natural%20Powder.webp</image:loc>
       <image:title>Attapulgite Natural Powder — Bentoclay Tech</image:title>
@@ -163,7 +229,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/products/flux-fine-200-attapulgite-powder</loc>
-    <lastmod>2026-11-09T09:47:36Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Flux%20Fine-200%20(Foundry%20Flux)%20Powder.webp</image:loc>
       <image:title>Attapulgite Flux Fine-200 (Foundry Flux) Powder — Bentoclay Tech</image:title>
@@ -171,7 +237,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/products/premium-325-attapulgite-powder</loc>
-    <lastmod>2026-11-09T09:47:36Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Premium%20325%20Powder.webp</image:loc>
       <image:title>Attapulgite Premium 325 Powder — Bentoclay Tech</image:title>
@@ -179,7 +245,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/products/attapulgite-natural-granules-1-5mm</loc>
-    <lastmod>2026-11-09T09:47:36Z</lastmod>
+    <lastmod>2026-11-15T13:40:07Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/product-images/Attapulgite%20Natural%20Granules%201%20to%205%20mm.webp</image:loc>
       <image:title>Attapulgite Natural Granules 1 to 5 mm — Bentoclay Tech</image:title>
