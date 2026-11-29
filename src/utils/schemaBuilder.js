@@ -161,6 +161,10 @@ export function buildStructuredDataObject(pathname = '/') {
         breadcrumb: { '@id': `${meta.canonical}#breadcrumbs` }
       });
 
+      // ChemicalSubstance schema — deliberately excludes Product-only fields
+      // (sku, mpn, offers, review, aggregateRating, brand, material, countryOfOrigin)
+      // to prevent Google Search Console "incomplete Product rich result" warnings.
+      // This site is a B2B inquiry-only manufacturer; no prices, reviews or ratings exist.
       graph.push({
         '@type': 'ChemicalSubstance',
         '@id': `${meta.canonical}#material`,
@@ -168,8 +172,12 @@ export function buildStructuredDataObject(pathname = '/') {
         alternateName: matchedProduct.name,
         description: meta.description,
         image: [meta.image],
-        category: 'Industrial minerals > Attapulgite',
+        chemicalComposition: 'Hydrous magnesium aluminium silicate (Attapulgite / Palygorskite)',
+        iupacName: 'Attapulgite',
+        inChI: 'InChI=1S/Mg5Si8O20.5H2O',
+        potentialAction: { '@type': 'TradeAction', name: 'Request a Quote', target: `${BASE_URL}/contact#rfq` },
         manufacturer: { '@id': `${BASE_URL}/#org` },
+        category: 'Industrial minerals > Attapulgite',
         url: meta.canonical,
         additionalProperty: [
           ...(matchedProduct.specs || []).map((s) => ({
