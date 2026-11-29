@@ -42,7 +42,7 @@ const ROUTE_META_MAP = {
     description: 'API 13A Section 12 attapulgite powder for saline drilling fluids from Bhavnagar, India. See viscosity, residue and moisture limits and download the data sheet.',
     h1: 'API 13A Section 12 Attapulgite Powder',
     primaryKeyword: 'api 13a section 12 attapulgite powder',
-    type: 'product',
+    type: 'website',
     image: `${BASE_URL}/assets/product-images/Attapulgite%20Powder%20API-13A%20Section%2012%20Grade.webp`
   },
   '/products/salt-gel-attapulgite-powder': {
@@ -50,7 +50,7 @@ const ROUTE_META_MAP = {
     description: 'Salt gel attapulgite powder for saline drilling fluids. Spec: min 35 cps at 600 rpm, max 4% residue above 75 μm, max 8% moisture. Mundra export.',
     h1: 'Salt Gel Attapulgite Powder for Saltwater Drilling Fluids',
     primaryKeyword: 'salt gel attapulgite powder',
-    type: 'product',
+    type: 'website',
     image: `${BASE_URL}/assets/product-images/Attapulgite%20Salt%20Gel%20Grade%20Powder.webp`
   },
   '/products/premium-325-attapulgite-powder': {
@@ -58,7 +58,7 @@ const ROUTE_META_MAP = {
     description: 'Superfine 325 mesh (44 μm) attapulgite thixotrope for paints, coatings, adhesives and sealants. Specifications, packing and quote from Bhavnagar.',
     h1: 'Premium 325 Mesh Attapulgite Powder for Paints and Coatings',
     primaryKeyword: '325 mesh attapulgite powder',
-    type: 'product',
+    type: 'website',
     image: `${BASE_URL}/assets/product-images/Attapulgite%20Premium%20325%20Powder.webp`
   },
   '/products/flux-fine-200-attapulgite-powder': {
@@ -66,7 +66,7 @@ const ROUTE_META_MAP = {
     description: 'Flux Fine-200 attapulgite for foundry mould and core wash. Swelling index min 95 ml, stable above 1400°C. Specifications and quote from Bhavnagar.',
     h1: 'Flux Fine-200 Attapulgite for Foundry Core Wash',
     primaryKeyword: 'attapulgite foundry flux',
-    type: 'product',
+    type: 'website',
     image: `${BASE_URL}/assets/product-images/Attapulgite%20Flux%20Fine-200%20(Foundry%20Flux)%20Powder.webp`
   },
   '/products/attapulgite-natural-powder': {
@@ -74,7 +74,7 @@ const ROUTE_META_MAP = {
     description: 'Natural 200 mesh attapulgite powder for agrochemical carriers, fertilizer anti-caking and feed binders. Specifications, packing and quote from Bhavnagar.',
     h1: 'Natural Attapulgite Powder 200 Mesh',
     primaryKeyword: 'natural attapulgite powder',
-    type: 'product',
+    type: 'website',
     image: `${BASE_URL}/assets/product-images/Attapulgite%20Natural%20Powder.webp`
   },
   '/products/attapulgite-natural-granules-1-5mm': {
@@ -82,7 +82,7 @@ const ROUTE_META_MAP = {
     description: 'Natural attapulgite granules 1-5 mm for industrial spill absorbents, cat litter and soil conditioning. Specifications, packing and quote from Bhavnagar.',
     h1: 'Natural Attapulgite Granules 1-5 mm',
     primaryKeyword: 'attapulgite granules',
-    type: 'product',
+    type: 'website',
     image: `${BASE_URL}/assets/product-images/Attapulgite%20Natural%20Granules%201%20to%205%20mm.webp`
   },
   '/applications': {

@@ -66,12 +66,11 @@ export default function PageSEO() {
     setPropMeta('og:description', meta.description);
     if (meta.image) setPropMeta('og:image', meta.image);
 
-    if (isProductPage && currentProductInfo) {
-      setPropMeta('product:brand', BRAND_NAME);
-      setPropMeta('product:condition', 'new');
-      setPropMeta('product:retailer_item_id', currentProductInfo.id);
-      setPropMeta('product:category', currentProductInfo.type || 'Industrial Minerals');
-    }
+    // Strip any product e-commerce meta tags so crawlers treat as B2B specification page
+    ['product:brand', 'product:condition', 'product:retailer_item_id', 'product:category'].forEach((prop) => {
+      const el = document.querySelector(`meta[property="${prop}"]`);
+      if (el) el.remove();
+    });
 
     let canonicalTag = document.querySelector('link[rel="canonical"]');
     if (meta.robots === 'noindex, follow') {

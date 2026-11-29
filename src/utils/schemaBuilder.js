@@ -157,27 +157,19 @@ export function buildStructuredDataObject(pathname = '/') {
         url: meta.canonical,
         name: meta.h1 || matchedProduct.name,
         description: meta.description,
-        mainEntity: { '@id': `${meta.canonical}#product` },
+        mainEntity: { '@id': `${meta.canonical}#material` },
         breadcrumb: { '@id': `${meta.canonical}#breadcrumbs` }
       });
 
       graph.push({
-        '@type': 'Product',
-        '@id': `${meta.canonical}#product`,
+        '@type': 'ChemicalSubstance',
+        '@id': `${meta.canonical}#material`,
         name: meta.h1 || matchedProduct.name,
         alternateName: matchedProduct.name,
         description: meta.description,
         image: [meta.image],
-        sku: matchedProduct.id || matchedProduct.slug,
-        mpn: matchedProduct.id || matchedProduct.slug,
-        material: 'Attapulgite / Palygorskite',
-        countryOfOrigin: 'IN',
-        brand: {
-          '@type': 'Brand',
-          name: BRAND_NAME
-        },
-        manufacturer: { '@id': `${BASE_URL}/#org` },
         category: 'Industrial minerals > Attapulgite',
+        manufacturer: { '@id': `${BASE_URL}/#org` },
         url: meta.canonical,
         additionalProperty: [
           ...(matchedProduct.specs || []).map((s) => ({
@@ -329,7 +321,6 @@ export function buildStructuredDataObject(pathname = '/') {
         uploadDate: matchedVideo.uploadDate,
         duration: matchedVideo.duration,
         contentUrl: `${BASE_URL}${matchedVideo.src}`,
-        embedUrl: meta.canonical,
         inLanguage: 'en',
         caption: matchedVideo.captionSrc ? `${BASE_URL}${matchedVideo.captionSrc}` : undefined,
         publisher: { '@id': `${BASE_URL}/#org` }

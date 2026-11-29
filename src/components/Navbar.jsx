@@ -9,25 +9,36 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const scrollPos =
+        window.scrollY ||
+        window.pageYOffset ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      setIsScrolled(scrollPos > 10);
     };
 
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    document.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
-  // When changing route, close mobile menu and guarantee header starts transparent at top of page
+  // When changing route, close mobile menu and check scroll position
   useEffect(() => {
     setIsOpen(false);
 
-    if (!location.hash) {
-      window.scrollTo(0, 0);
-      setIsScrolled(false);
-    }
-
     const checkScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const scrollPos =
+        window.scrollY ||
+        window.pageYOffset ||
+        document.documentElement.scrollTop ||
+        document.body.scrollTop ||
+        0;
+      setIsScrolled(scrollPos > 10);
     };
 
     checkScroll();
@@ -68,7 +79,7 @@ export default function Navbar() {
 
       {/* Main Navigation */}
       <header
-        className={`site-header ${isScrolled ? 'scrolled' : 'header-transparent'} ${isOpen ? 'menu-open' : ''} ${isScrolled ? 'top-bar-hidden' : ''}`}
+        className={`site-header ${isScrolled ? 'scrolled' : 'header-transparent'} ${isOpen ? 'menu-open' : ''}`}
         id="top"
         style={{ top: isScrolled ? '0' : 'var(--topbar-height, 40px)' }}
       >

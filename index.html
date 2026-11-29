@@ -30,6 +30,15 @@
       }, 1200);
     </script>
     
+    <!-- Clarity tracking code for https://bentoclayclaytech.com/ -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "zl5a5i5k16");
+    </script>
+    
     <!-- Search and social metadata -->
     <title>Attapulgite Manufacturer & Exporter India | Bentoclay Tech</title>
     <meta
@@ -123,6 +132,50 @@
 
     <!-- Server-rendered per-page JSON-LD placeholder (populated at build by T6 schemaBuilder) -->
     <!--PAGE_JSONLD-->
+
+    <!-- Immediate zero-latency scroll handler for transparent header to solid color transition -->
+    <script>
+      (function() {
+        var ticking = false;
+        function updateScrollHeader() {
+          var y = window.pageYOffset || document.documentElement.scrollTop || window.scrollY || 0;
+          var isScrolled = y > 10;
+          var topBar = document.getElementById('top-bar');
+          var header = document.getElementById('top');
+          if (topBar) {
+            if (isScrolled) {
+              topBar.classList.add('top-bar-hidden');
+            } else {
+              topBar.classList.remove('top-bar-hidden');
+            }
+          }
+          if (header) {
+            if (isScrolled) {
+              header.classList.add('scrolled');
+              header.classList.remove('header-transparent');
+              header.style.top = '0px';
+            } else {
+              header.classList.remove('scrolled');
+              header.classList.add('header-transparent');
+              header.style.top = '';
+            }
+          }
+          ticking = false;
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            requestAnimationFrame(updateScrollHeader);
+            ticking = true;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        document.addEventListener('DOMContentLoaded', updateScrollHeader);
+        window.addEventListener('load', updateScrollHeader);
+        updateScrollHeader();
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

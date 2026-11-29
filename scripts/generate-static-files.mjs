@@ -222,7 +222,6 @@ function buildSitemapXml() {
         lines.push(`      <video:title>${escapeXml(vid.title)}</video:title>`);
         lines.push(`      <video:description>${escapeXml(vid.desc)}</video:description>`);
         lines.push(`      <video:content_loc>${escapeXml(SITE_CONFIG.BASE_URL + vid.src)}</video:content_loc>`);
-        lines.push(`      <video:player_loc>${escapeXml(loc)}</video:player_loc>`);
         lines.push(`      <video:duration>${vid.durationSec}</video:duration>`);
         lines.push(`      <video:publication_date>${vid.uploadDate}</video:publication_date>`);
         lines.push('      <video:family_friendly>yes</video:family_friendly>');

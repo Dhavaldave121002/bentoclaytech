@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://bentoclayclaytech.com/</loc>
-    <lastmod>2026-11-15T13:56:19Z</lastmod>
+    <lastmod>2026-11-15T14:07:55Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/assets/optimized/banner-attapulgite-mines-1376.jpg</image:loc>
       <image:title>Bentoclay Tech attapulgite mineral processing and sample bowl</image:title>
@@ -140,7 +140,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/videos</loc>
-    <lastmod>2026-11-15T14:05:44Z</lastmod>
+    <lastmod>2026-11-15T14:07:55Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/videos/video2-poster.jpg</image:loc>
       <image:title>Attapulgite mining and processing operations video — Bentoclay Tech</image:title>
@@ -148,7 +148,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/videos/ore-selection-sorting</loc>
-    <lastmod>2026-11-15T14:05:16Z</lastmod>
+    <lastmod>2026-11-15T14:07:55Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/videos/video2-poster.jpg</image:loc>
       <image:title>Raw Clay Ore Selection &amp; Sorting Operations — Bentoclay Tech</image:title>
@@ -158,7 +158,6 @@
       <video:title>Raw Clay Ore Selection &amp; Sorting Operations</video:title>
       <video:description>Selective sorting of attapulgite clay lumps by colour tone and mineral grade criteria prior to kiln drying at Bentoclay Tech works in Kardej, Bhavnagar, Gujarat.</video:description>
       <video:content_loc>https://bentoclayclaytech.com/videos/video2.mp4</video:content_loc>
-      <video:player_loc>https://bentoclayclaytech.com/videos/ore-selection-sorting</video:player_loc>
       <video:duration>85</video:duration>
       <video:publication_date>2026-08-01T08:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
@@ -167,7 +166,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/videos/mineral-handling-feeding</loc>
-    <lastmod>2026-11-15T14:05:16Z</lastmod>
+    <lastmod>2026-11-15T14:07:55Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/videos/video1-poster.jpg</image:loc>
       <image:title>Mineral Handling &amp; Feeding Operations — Bentoclay Tech</image:title>
@@ -177,7 +176,6 @@
       <video:title>Mineral Handling &amp; Feeding Operations</video:title>
       <video:description>Controlled excavation and raw mineral handling to segregate clean attapulgite seams for industrial milling and processing.</video:description>
       <video:content_loc>https://bentoclayclaytech.com/videos/video1.mp4</video:content_loc>
-      <video:player_loc>https://bentoclayclaytech.com/videos/mineral-handling-feeding</video:player_loc>
       <video:duration>16</video:duration>
       <video:publication_date>2026-08-01T08:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
@@ -186,7 +184,7 @@
   </url>
   <url>
     <loc>https://bentoclayclaytech.com/videos/yard-stockpiling-haulage</loc>
-    <lastmod>2026-11-15T14:05:16Z</lastmod>
+    <lastmod>2026-11-15T14:07:55Z</lastmod>
     <image:image>
       <image:loc>https://bentoclayclaytech.com/videos/video3-poster.jpg</image:loc>
       <image:title>Yard Stockpiling &amp; Plant Haulage Operations — Bentoclay Tech</image:title>
@@ -196,7 +194,6 @@
       <video:title>Yard Stockpiling &amp; Plant Haulage Operations</video:title>
       <video:description>Grade-wise raw material stockpiling and truck haulage into the Kardej, Bhavnagar processing works for export packing and dispatch.</video:description>
       <video:content_loc>https://bentoclayclaytech.com/videos/video3.mp4</video:content_loc>
-      <video:player_loc>https://bentoclayclaytech.com/videos/yard-stockpiling-haulage</video:player_loc>
       <video:duration>42</video:duration>
       <video:publication_date>2026-08-01T08:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
