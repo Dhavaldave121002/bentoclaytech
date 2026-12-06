@@ -167,7 +167,7 @@ async function run() {
 
   // Cleanup legacy public/products directory inside dist if present and remove SSR temp build
   fs.rmSync(ssrOutDir, { recursive: true, force: true });
-  console.log(`✓ Pre-rendered ${count} routes (23 canonical pages + 404.html) into dist/`);
+  console.log(`✓ Pre-rendered ${count} routes (${CANONICAL_ROUTES.length} canonical pages + 404.html) into dist/`);
 }
 
 run().catch((err) => {

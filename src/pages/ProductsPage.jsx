@@ -150,7 +150,7 @@ export default function ProductsPage() {
             <span className="section-number">COMMERCIAL PRICING BASIS</span>
             <h2 id="catalog-pricing-heading">Attapulgite clay powder supplier and manufacturer pricing</h2>
             <p>
-              Industrial procurement from an attapulgite clay powder supplier is quoted against verified laboratory requirements rather than a flat retail price list. Bentoclay Tech calculates every batch quotation from Kardej, Bhavnagar using four confirmed inputs: target grade — such as{' '}
+              Industrial procurement from an attapulgite clay powder supplier is quoted against verified laboratory requirements rather than a flat retail price list. Bento Clay Tech calculates every batch quotation from Kardej, Bhavnagar using four confirmed inputs: target grade — such as{' '}
               <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12 attapulgite powder</Link> or{' '}
               <Link to="/products/salt-gel-attapulgite-powder" className="seo-keyword-link">Salt Gel attapulgite powder</Link> — chosen packaging (25 kg moisture-barrier HDPE sacks or 1 metric ton (MT) jumbo bags), order quantity in metric tons (MT), and delivery terms (domestic truckload EXW or FOB, CIF and CFR container shipments via Mundra, Pipavav and Nhava Sheva ports on request). Compare full specification tolerances in the table above and{' '}
               <Link to="/contact#rfq" className="seo-keyword-link">request formal pricing through our RFQ desk</Link>.

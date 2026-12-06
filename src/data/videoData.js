@@ -6,7 +6,7 @@ export const videoList = [
     stageName: 'Raw Clay Ore Selection & Sorting',
     title: 'Raw Clay Ore Selection & Sorting Operations',
     h1: 'Raw Clay Ore Selection and Sorting at Bentoclay Works',
-    desc: 'Selective sorting of attapulgite clay lumps by colour tone and mineral grade criteria prior to kiln drying at Bentoclay Tech works in Kardej, Bhavnagar, Gujarat.',
+    desc: 'Selective sorting of attapulgite clay lumps by colour tone and mineral grade criteria prior to kiln drying at Bento Clay Tech works in Kardej, Bhavnagar, Gujarat.',
     detailedDesc: 'Watch how raw attapulgite clay lumps are systematically segregated at the processing site. Experienced technicians inspect freshly extracted mineral boulders, separating low-grit, high-purity palygorskite seams based on color hue, natural moisture content, and mineral texture. Boulders exceeding quality thresholds proceed directly to solar conditioning and rotary kiln drying.',
     keyHighlights: [
       'Selective hand and mechanical sorting of freshly mined palygorskite lumps',
@@ -38,7 +38,7 @@ export const videoList = [
     stage: 'STAGE 02',
     stageName: 'Mineral Handling & Feeding Operations',
     title: 'Mineral Handling & Feeding Operations',
-    h1: 'Mineral Handling and Feeding Operations at Bentoclay Tech',
+    h1: 'Mineral Handling and Feeding Operations at Bento Clay Tech',
     desc: 'Controlled excavation and raw mineral handling to segregate clean attapulgite seams for industrial milling and processing.',
     detailedDesc: 'This video demonstrates precision earthmoving and loader operations at our Bhavnagar mineral works. Heavy loaders feed pre-screened raw attapulgite lumps into primary grizzly feeders. The controlled feed rate ensures steady pulverization, uniform dry milling, and consistent particle classification.',
     keyHighlights: [

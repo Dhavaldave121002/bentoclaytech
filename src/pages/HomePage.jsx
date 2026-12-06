@@ -148,7 +148,7 @@ export default function HomePage() {
             <span className="section-number">DIRECT PLANT SUPPLY &amp; QUOTATION</span>
             <h2 id="home-mfg-heading">Attapulgite clay powder from a Bhavnagar manufacturer</h2>
             <p>
-              As a primary attapulgite supplier based in Kardej, Bhavnagar, Gujarat, Bentoclay Tech processes raw palygorskite mineral in-house into six industrial attapulgite clay powder and granular grades — including{' '}
+              As a primary attapulgite supplier based in Kardej, Bhavnagar, Gujarat, Bento Clay Tech processes raw palygorskite mineral in-house into six industrial attapulgite clay powder and granular grades — including{' '}
               <Link to="/products/api-13a-section-12-attapulgite-powder" className="seo-keyword-link">API 13A Section 12 attapulgite powder</Link>,{' '}
               <Link to="/products/salt-gel-attapulgite-powder" className="seo-keyword-link">Salt Gel drilling clay</Link>,{' '}
               <Link to="/products/premium-325-attapulgite-powder" className="seo-keyword-link">Premium 325 mesh coatings powder</Link>,{' '}

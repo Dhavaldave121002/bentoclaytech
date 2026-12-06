@@ -45,7 +45,7 @@ export const products = [
       { parameter: 'Moisture', requirement: 'Max 8.0%', result: null },
       { parameter: 'Free swell', requirement: 'Min 14 ml', result: null }
     ],
-    specNote: 'Values match the published Bentoclay Tech Salt Gel technical specification. Tested on composite production samples; lot-wise Certificate of Analysis (COA) issued on order.',
+    specNote: 'Values match the published Bento Clay Tech Salt Gel technical specification. Tested on composite production samples; lot-wise Certificate of Analysis (COA) issued on order.',
     apps: [
       'Saltwater, seawater and saturated brine oil well drilling muds',
       'Coastal and offshore workover and completion fluids',

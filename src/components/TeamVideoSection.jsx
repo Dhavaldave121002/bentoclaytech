@@ -268,7 +268,7 @@ export default function TeamVideoSection() {
                     src={item.src}
                     playsInline
                     preload="none"
-                    poster={item.poster}
+                    poster={isSectionVisible ? item.poster : undefined}
                     muted
                     onTimeUpdate={() => handleTimeUpdate(item.id)}
                     onEnded={() => handleVideoEnded(item.id)}

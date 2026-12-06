@@ -414,7 +414,10 @@ export default function ProductDetailPage() {
               <section id="supply-areas" className="tech-supply-block" aria-labelledby="supply-heading">
                 <div className="product-supply-box">
                   <h2 id="supply-heading">Supply Areas &amp; Dispatch Routes</h2>
-                  <p>{product.supplyAreas}</p>
+                  <p>
+                    {product.supplyAreas} Worldwide export orders can be quoted subject to destination,
+                    freight availability, import requirements, order quantity and commercial terms.
+                  </p>
                 </div>
               </section>
             )}

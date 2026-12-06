@@ -11,10 +11,20 @@ const prerenderScript = path.join(rootDir, 'scripts', 'prerender.mjs');
 console.log('--- 1. Generating sitemap.xml, llms.txt & llms-full.txt ---');
 cp.execFileSync(process.execPath, [generateStaticScript], { stdio: 'inherit', cwd: rootDir });
 
+const sitemapXml = fs.readFileSync(path.join(rootDir, 'public', 'sitemap.xml'), 'utf8');
+const canonicalRoutes = Array.from(sitemapXml.matchAll(/<loc>(.*?)<\/loc>/g), ([, loc]) => new URL(loc).pathname);
+if (canonicalRoutes.length === 0) {
+  throw new Error('No canonical routes found in public/sitemap.xml');
+}
+const canonicalRouteFiles = canonicalRoutes.map((route) => {
+  const cleanRoute = decodeURIComponent(route).replace(/^\/+|\/+$/g, '');
+  return cleanRoute ? `${cleanRoute}.html` : 'index.html';
+});
+
 console.log('--- 2. Running Vite Production Build ---');
 cp.execFileSync(process.execPath, [viteBin, 'build'], { stdio: 'inherit', cwd: rootDir });
 
-console.log('--- 3. Pre-rendering all 23 canonical routes + 404.html ---');
+console.log(`--- 3. Pre-rendering all ${canonicalRoutes.length} canonical routes + 404.html ---`);
 cp.execFileSync(process.execPath, [prerenderScript], { stdio: 'inherit', cwd: rootDir });
 
 const requiredDistFiles = [
@@ -45,6 +55,12 @@ for (const rel of requiredDistFiles) {
   const full = path.join(distDir, rel);
   if (!fs.existsSync(full)) {
     throw new Error(`Missing required production output in dist/: ${rel}`);
+  }
+}
+
+for (const rel of canonicalRouteFiles) {
+  if (!fs.existsSync(path.join(distDir, rel))) {
+    throw new Error(`Missing canonical sitemap route in dist/: ${rel}`);
   }
 }
 
@@ -109,9 +125,13 @@ try {
   if ($names -notcontains 'products/api-13a-section-12-attapulgite-powder.html') { throw 'ZIP missing pre-rendered product page' }
   if ($names -notcontains 'sitemap.xml') { throw 'ZIP missing sitemap.xml' }
   if ($names -contains 'products/index.html') { throw 'ZIP must not contain products/index.html' }
+  $expectedRoutes = ConvertFrom-Json $env:BENTOCLAY_CANONICAL_ROUTE_FILES
+  foreach ($route in $expectedRoutes) {
+    if ($names -notcontains $route) { throw ("ZIP missing canonical sitemap route: " + $route) }
+  }
   $bad = @($names | Where-Object { $_ -like '*\\*' -or $_ -like 'dist/*' -or $_ -like './*' })
   if ($bad.Count -gt 0) { throw ("Invalid ZIP paths detected: " + ($bad -join ', ')) }
-  Write-Host ("Verified $($names.Count) POSIX entries in archive (0 backslashes, .htaccess + 23 routes + 404 OK)")
+  Write-Host ("Verified $($names.Count) POSIX entries in archive (0 backslashes, .htaccess + $($expectedRoutes.Count) canonical routes + 404 OK)")
 } finally {
   $zip.Dispose()
 }
@@ -124,7 +144,8 @@ cp.execFileSync(
     stdio: 'inherit',
     env: {
       ...process.env,
-      BENTOCLAY_ZIP_PATH: targetZip
+      BENTOCLAY_ZIP_PATH: targetZip,
+      BENTOCLAY_CANONICAL_ROUTE_FILES: JSON.stringify(canonicalRouteFiles)
     }
   }
 );

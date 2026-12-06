@@ -318,7 +318,7 @@ function buildLlmsFullTxt() {
     `- CAS Registry Number: ${SITE_CONFIG.CAS_NUMBER}`,
     `- Harmonized System (HS) Code: ${SITE_CONFIG.HS_CODE}`,
     `- Chemical Formula: ${SITE_CONFIG.CHEMICAL_FORMULA}`,
-    '- Drilling Grade Statement: API 13A Section 12 covers drilling-grade attapulgite for saltwater-based muds (whereas Section 9 covers sodium bentonite). Bentoclay Tech API 13A Section 12 Attapulgite Powder: Manufactured to meet API Specification 13A, Section 12 requirements. Tested per API RP 13B-1 on composite daily production samples. Does not imply an API Monogram license.',
+    '- Drilling Grade Statement: API 13A Section 12 covers drilling-grade attapulgite for saltwater-based muds (whereas Section 9 covers sodium bentonite). Bento Clay Tech API 13A Section 12 Attapulgite Powder: Manufactured to meet API Specification 13A, Section 12 requirements. Tested per API RP 13B-1 on composite daily production samples. Does not imply an API Monogram license.',
     '',
     '## 3. Complete Product Specifications'
   ];

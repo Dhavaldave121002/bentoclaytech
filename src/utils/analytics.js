@@ -1,6 +1,6 @@
 import { PRODUCTS } from '../data/site.config.js';
 
-// Google Analytics 4 (gtag.js) Utility for Bentoclay Tech
+// Google Analytics 4 (gtag.js) Utility for Bento Clay Tech
 export const GA_MEASUREMENT_ID = 'G-HXRECFVJ7G';
 
 let listenersInitialized = false;

@@ -156,7 +156,7 @@ export default function HeroClayShowcase() {
             </h1>
 
             <p className="hero-lead">
-              Bentoclay Tech (Bento Clay Tech) manufactures six attapulgite grades in Bhavnagar, India, including Salt Gel and API 13A Section 12 drilling powders, Premium 325 powder for coatings, foundry powder and granules. Review the published grade data sheets or contact our India-based team about domestic supply and export availability.
+              Bento Clay Tech manufactures six attapulgite grades in Bhavnagar, India, including Salt Gel and API 13A Section 12 drilling powders, Premium 325 powder for coatings, foundry powder and granules. Review the published grade data sheets or contact our India-based team about domestic supply and export availability. Orders can be quoted for destinations across India and worldwide export markets; freight, quantity, import requirements and commercial terms are confirmed per quotation.
             </p>
 
             <div className="hero-actions">

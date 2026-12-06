@@ -18,8 +18,8 @@ export const faqs = [
   {
     category: 'Product Range',
     categoryIcon: '📦',
-    question: 'Which attapulgite grades does Bentoclay Tech produce?',
-    summary: 'Bentoclay Tech processes six standardized powder and granule attapulgite grades at its Kardej, Bhavnagar works in Gujarat:',
+    question: 'Which attapulgite grades does Bento Clay Tech produce?',
+    summary: 'Bento Clay Tech processes six standardized powder and granule attapulgite grades at its Kardej, Bhavnagar works in Gujarat:',
     points: [
       { title: '1. Salt Gel Grade Powder', desc: 'Min 35 cps @ 600 rpm · Tighter screen residue (max 4.0%) and max 8.0% moisture for saline and brine drilling.' },
       { title: '2. API-13A Section 12 Grade', desc: 'Min 30 cps @ 600 rpm · Drilling grade manufactured to meet API Spec 13A Section 12 physical requirements.' },
@@ -33,7 +33,7 @@ export const faqs = [
   {
     category: 'Custom Manufacturing',
     categoryIcon: '🎨',
-    question: 'Can Bentoclay Tech customize particle sizing, moisture or mineral tone?',
+    question: 'Can Bento Clay Tech customize particle sizing, moisture or mineral tone?',
     summary: 'Subject to minimum batch review, our Bhavnagar processing lines can adjust mesh classification, moisture drying targets and mineral tone against buyer formulation requirements.',
     points: [
       { title: 'Standard Mineral Tones', desc: 'Natural off-white and light cream/tan fractions sorted before milling.' },
@@ -83,7 +83,7 @@ export const faqs = [
   {
     category: 'Shipping & Ports',
     categoryIcon: '🌐',
-    question: 'Which export ports and Incoterms does Bentoclay Tech support?',
+    question: 'Which export ports and Incoterms does Bento Clay Tech support?',
     summary: 'From our Kardej, Bhavnagar processing works in Gujarat, domestic orders move by truckload and export shipments are arranged from Mundra, Pipavav and Nhava Sheva ports on request.',
     points: [
       { title: 'Export Gateway Ports', desc: 'Export containers dispatched via Mundra, Pipavav and Nhava Sheva ports on request.' },
@@ -156,12 +156,24 @@ export const faqs = [
     category: 'Export Procurement',
     categoryIcon: '🚢',
     question: 'How do export buyers initiate an order from Kardej, Bhavnagar?',
-    summary: 'Bentoclay Tech manufactures all six attapulgite grades in Kardej, Bhavnagar, Gujarat, and arranges export shipments from Mundra, Pipavav and Nhava Sheva ports on request.',
+    summary: 'Bento Clay Tech manufactures all six attapulgite grades in Kardej, Bhavnagar, Gujarat, and arranges export shipments from Mundra, Pipavav and Nhava Sheva ports on request.',
     points: [
       { title: 'Manufacturing Location', desc: 'Processing and packing at our Kardej, Bhavnagar, Gujarat facility.' },
       { title: 'Export Port Gateways', desc: 'Shipments routed through Mundra, Pipavav and Nhava Sheva ports on request under FOB, CIF or CFR terms.' },
       { title: 'Direct Commercial Desk', desc: `Reach our sales desk via the RFQ form, ${PHONE} or ${EMAIL} with grade, quantity and destination port.` }
     ],
     tags: ['Kardej, Bhavnagar', 'Mundra / Pipavav / Nhava Sheva', 'FOB / CIF / CFR', 'Direct RFQ']
+  },
+  {
+    category: 'Delivery Coverage',
+    categoryIcon: '🌍',
+    question: 'Can Bento Clay Tech supply attapulgite to all states and cities in India?',
+    summary: 'We accept delivery enquiries from destinations across India and export enquiries worldwide. Manufacturing and packing are based at our Kardej, Bhavnagar, Gujarat works; freight, lead time, import requirements and commercial terms are confirmed for each destination.',
+    points: [
+      { title: 'Pan-India Delivery Quotes', desc: 'Share the destination city, state and PIN code so our team can confirm routing, freight and dispatch timing.' },
+      { title: 'Worldwide Export Enquiries', desc: 'Export feasibility, documentation and port routing are reviewed for each country and order.' },
+      { title: 'Verified Manufacturing Location', desc: 'Manufacturing and packing take place in Kardej, Bhavnagar, Gujarat; we do not claim branch offices in other cities.' }
+    ],
+    tags: ['India-Wide Supply', 'All States & Cities', 'Worldwide Export Enquiries', 'Destination-Based Freight']
   }
 ];

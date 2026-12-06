@@ -14,7 +14,7 @@ export default function GradeComparisonTable({ onSelectProduct }) {
             </h2>
           </div>
           <p>
-            Side-by-side technical parameters reproduced from published Bentoclay Tech product data sheets.
+            Side-by-side technical parameters reproduced from published Bento Clay Tech product data sheets.
           </p>
         </div>
 

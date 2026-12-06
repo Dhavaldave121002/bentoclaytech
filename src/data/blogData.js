@@ -9,7 +9,7 @@ export const blogArticles = [
     productId: "salt-gel",
     image: "/assets/product-images/Attapulgite Salt Gel Grade Powder.webp",
     imageAlt: "Bowl of Salt Gel attapulgite powder",
-    content: `[Bentoclay Tech Salt Gel Grade](/products/salt-gel-attapulgite-powder) is a high-viscosity [attapulgite clay powder](/products) processed for coastal, offshore and high-salinity [drilling fluid operations](/applications) where dissolved electrolytes prevent standard sodium bentonite from hydrating.
+    content: `[Bento Clay Tech Salt Gel Grade](/products/salt-gel-attapulgite-powder) is a high-viscosity [attapulgite clay powder](/products) processed for coastal, offshore and high-salinity [drilling fluid operations](/applications) where dissolved electrolytes prevent standard sodium bentonite from hydrating.
 
 ### Why Salt Gel Works Where Sodium Bentonite Flocculates
 In freshwater drilling muds, sodium bentonite relies on osmotic platelet swelling to build viscosity. When drilling fluids contact salt domes, rock salt formations or seawater containing dissolved salts (NaCl, CaCl2, MgCl2 or KCl), sodium bentonite platelets collapse and flocculate, dropping carrying viscosity.
@@ -45,7 +45,7 @@ Both Salt Gel and [API 13A Section 12 attapulgite powder](/products/api-13a-sect
     productId: "api-13a",
     image: "/assets/product-images/Attapulgite Powder API-13A Section 12 Grade.webp",
     imageAlt: "Bowl of API 13A Section 12 attapulgite powder",
-    content: `[API Specification 13A Section 12](/products/api-13a-section-12-attapulgite-powder) defines physical test limits for drilling-grade attapulgite in saltwater muds (distinct from Section 9, which specifies sodium bentonite). [Bentoclay Tech API 13A Section 12 Attapulgite Powder](/products/api-13a-section-12-attapulgite-powder) is manufactured at our [Kardej, Bhavnagar processing works](/about) to meet API Specification 13A Section 12 requirements and tested per API RP 13B-1. Note: describing this grade as meeting specification requirements does not imply an API Monogram license.
+    content: `[API Specification 13A Section 12](/products/api-13a-section-12-attapulgite-powder) defines physical test limits for drilling-grade attapulgite in saltwater muds (distinct from Section 9, which specifies sodium bentonite). [Bento Clay Tech API 13A Section 12 Attapulgite Powder](/products/api-13a-section-12-attapulgite-powder) is manufactured at our [Kardej, Bhavnagar processing works](/about) to meet API Specification 13A Section 12 requirements and tested per API RP 13B-1. Note: describing this grade as meeting specification requirements does not imply an API Monogram license.
 
 ### API Section 12 Requirements & Laboratory Testing
 Composite samples representing at most one day of production are evaluated in our laboratory:
@@ -75,7 +75,7 @@ Standard supply includes 25 kg HDPE bags with inner PE liners or 1 metric ton (M
     productId: "premium-325",
     image: "/assets/product-images/Attapulgite Premium 325 Powder.webp",
     imageAlt: "Bowl of Premium 325 attapulgite powder",
-    content: `In architectural paints, protective coatings, joint compounds and sealants, formulators need inorganic rheology control that suspends dense titanium dioxide and mineral extenders without increasing brushing drag or sagging. [Bentoclay Tech Premium 325 Mesh Attapulgite](/products/premium-325-attapulgite-powder) is micronised specifically for coatings and adhesive formulations.
+    content: `In architectural paints, protective coatings, joint compounds and sealants, formulators need inorganic rheology control that suspends dense titanium dioxide and mineral extenders without increasing brushing drag or sagging. [Bento Clay Tech Premium 325 Mesh Attapulgite](/products/premium-325-attapulgite-powder) is micronised specifically for coatings and adhesive formulations.
 
 ### Micronised Particle Control & Rheology Profile
 - **Sub-44 μm Fineness:** 325 mesh wet sieve cut of 98.5% maximum supports smooth film dispersion and low grind-gauge grit.
@@ -104,7 +104,7 @@ Processed at our [Bhavnagar facility](/about) with published oil absorption of 1
     productId: "flux-fine",
     image: "/assets/product-images/Attapulgite Flux Fine-200 (Foundry Flux) Powder.webp",
     imageAlt: "Bowl of Flux Fine-200 attapulgite foundry powder",
-    content: `Iron and steel foundries rely on refractory mould and core washes to prevent molten metal penetration and produce clean casting surfaces. Keeping dense zircon, graphite, olivine and silica fillers evenly suspended requires a reliable inorganic suspending binder. [Bentoclay Tech Flux Fine-200](/products/flux-fine-200-attapulgite-powder) is formulated for foundry wash and casting flux systems.
+    content: `Iron and steel foundries rely on refractory mould and core washes to prevent molten metal penetration and produce clean casting surfaces. Keeping dense zircon, graphite, olivine and silica fillers evenly suspended requires a reliable inorganic suspending binder. [Bento Clay Tech Flux Fine-200](/products/flux-fine-200-attapulgite-powder) is formulated for foundry wash and casting flux systems.
 
 ### Metallurgical & Suspension Parameters
 - **Swelling Index (Min 95 ml @ 1 hr / Min 85 ml @ 24 hrs):** Rapidly develops stable colloidal suspension so heavy refractory flours stay dispersed during dipping tank operation.
@@ -130,7 +130,7 @@ Manufactured at our [Kardej, Bhavnagar works](/about) with 200 mesh wet sizing (
     productId: "natural-powder",
     image: "/assets/product-images/Attapulgite Natural Powder.webp",
     imageAlt: "Bowl of natural attapulgite powder",
-    content: `Agrochemical formulators and fertilizer producers require chemically compatible mineral carriers that absorb liquid technical actives while remaining free-flowing in storage and spray equipment. [Bentoclay Tech Natural Attapulgite Powder](/products/attapulgite-natural-powder) is a natural 200 mesh (min 95% passing 75 μm) unmodified silicate grade processed in Bhavnagar.
+    content: `Agrochemical formulators and fertilizer producers require chemically compatible mineral carriers that absorb liquid technical actives while remaining free-flowing in storage and spray equipment. [Bento Clay Tech Natural Attapulgite Powder](/products/attapulgite-natural-powder) is a natural 200 mesh (min 95% passing 75 μm) unmodified silicate grade processed in Bhavnagar.
 
 ### Data-Sheet Characteristics & Agricultural Roles
 - **200 Mesh Particle Classification (Min 95% pass 75 μm):** Fine particle sizing disperses cleanly into agricultural spray tanks without blocking spray nozzles.
@@ -168,13 +168,13 @@ Available in standard 25 kg HDPE PE-lined bags, with 20 kg bags or 1000 kg bulk 
     slug: "inside-bentoclay-quality-manufacturing",
     title: "Attapulgite Processing and Quality Control in Bhavnagar",
     date: "July 15, 2026",
-    excerpt: "An inside look at attapulgite drying, milling, mesh classification, in-house Fann 35 rheology lab checks and export packaging at Bentoclay Tech in Kardej, Bhavnagar.",
+    excerpt: "An inside look at attapulgite drying, milling, mesh classification, in-house Fann 35 rheology lab checks and export packaging at Bento Clay Tech in Kardej, Bhavnagar.",
     category: "Company & Quality",
     badge: "Manufacturing & Quality",
     productId: null,
     image: "/assets/why-quality-lab.webp",
     imageAlt: "Attapulgite powder beside processing conveyors and storage silos",
-    content: `Operating from Kardej, Bhavnagar in Gujarat, [Bentoclay Tech](/about) processes [attapulgite (palygorskite) mineral grades](/products) tailored to drilling fluids, architectural paints, foundries, agrochemicals and industrial absorbents.
+    content: `Operating from Kardej, Bhavnagar in Gujarat, [Bento Clay Tech](/about) processes [attapulgite (palygorskite) mineral grades](/products) tailored to drilling fluids, architectural paints, foundries, agrochemicals and industrial absorbents.
 
 ### Attapulgite (Palygorskite): Composition, Structure, Properties and Processing
 Chemically classified as hydrated magnesium aluminium phyllosilicate ((Mg, Al)₅Si₈O₂₂(OH)₄, CAS 12174-11-7), attapulgite possesses an inverted tetrahedral chain structure that produces elongated lath crystals containing nanometre-scale zeolitic channels. Controlled attapulgite processing preserves those hollow crystal pores and needle aspect ratios while removing excess quarry water: thermal profiles must lower moisture accurately (6–8% for micronised coatings vs max 8.0% for high-viscosity Salt Gel) without over-calcining active dispersion sites, followed by precision impact milling and air classification to hit target 200 mesh or sub-44 μm 325 mesh cuts. Every grade from [API 13A Section 12 attapulgite powder](/products/api-13a-section-12-attapulgite-powder) to [Premium 325 mesh powder](/products/premium-325-attapulgite-powder) undergoes wet sieve and viscometer checks before bulk bagging. For tonnage pricing in metric tons (MT), [contact our Kardej processing plant](/contact#rfq).
@@ -192,13 +192,13 @@ Browse all [six attapulgite grades](/products) or [request technical documentati
     slug: "custom-shade-and-color-formulation",
     title: "Custom Attapulgite Mesh Cuts and Shade Formulation",
     date: "July 05, 2026",
-    excerpt: "How Bentoclay Tech reviews custom sieve cuts, moisture ranges, mineral shade matching and export bag configurations for industrial formulators.",
+    excerpt: "How Bento Clay Tech reviews custom sieve cuts, moisture ranges, mineral shade matching and export bag configurations for industrial formulators.",
     category: "Technical Guides",
     badge: "Custom Engineering",
     productId: null,
     image: "/assets/product-range.webp",
-    imageAlt: "Bentoclay Tech product range of attapulgite powders and granules",
-    content: `Different chemical, coatings, foundry and agricultural processes place distinct requirements on particle fineness, free moisture, suspension rheology and natural mineral colour tone. At [Bentoclay Tech](/about), custom parameter requests are reviewed directly with our Bhavnagar production team.
+    imageAlt: "Bento Clay Tech product range of attapulgite powders and granules",
+    content: `Different chemical, coatings, foundry and agricultural processes place distinct requirements on particle fineness, free moisture, suspension rheology and natural mineral colour tone. At [Bento Clay Tech](/about), custom parameter requests are reviewed directly with our Bhavnagar production team.
 
 ### Custom Processing Options Subject to Batch Review
 - **Sieve Cuts & Particle Sizing:** Classifier settings support coarse 100 mesh carriers, 200 mesh powders (such as [Natural Powder](/products/attapulgite-natural-powder) and [Flux Fine-200](/products/flux-fine-200-attapulgite-powder)), micronised 325 mesh coatings powder ([Premium 325](/products/premium-325-attapulgite-powder)) and screened 1–5 mm granules.

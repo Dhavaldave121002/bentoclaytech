@@ -58,8 +58,7 @@ export default function BentoclayHeroSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const timerRef = useRef(null);
-  const touchStartX = useRef(0);
-  const touchEndX = useRef(0);
+  const touchStart = useRef(null);
 
   const prefersReducedMotion = () =>
     typeof window !== 'undefined' &&
@@ -113,23 +112,36 @@ export default function BentoclayHeroSlider() {
     startAutoSlide();
   };
 
-  // Touch handlers for mobile swipe
+  const handlePointerEnter = (event) => {
+    if (event.pointerType === 'mouse') setIsHovered(true);
+  };
+
+  const handlePointerLeave = (event) => {
+    if (event.pointerType === 'mouse') setIsHovered(false);
+  };
+
   const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
+    const touch = e.changedTouches[0];
+    if (touch) {
+      touchStart.current = { x: touch.clientX, y: touch.clientY };
+    }
   };
 
-  const handleTouchMove = (e) => {
-    touchEndX.current = e.touches[0].clientX;
-  };
+  const handleTouchEnd = (e) => {
+    const start = touchStart.current;
+    const touch = e.changedTouches[0];
+    touchStart.current = null;
 
-  const handleTouchEnd = () => {
-    const diff = touchStartX.current - touchEndX.current;
-    if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        nextSlide();
-      } else {
-        prevSlide();
-      }
+    if (!start || !touch) return;
+
+    const diffX = start.x - touch.clientX;
+    const diffY = start.y - touch.clientY;
+    if (Math.abs(diffX) < 40 || Math.abs(diffX) <= Math.abs(diffY)) return;
+
+    if (diffX > 0) {
+      nextSlide();
+    } else {
+      prevSlide();
     }
   };
 
@@ -137,10 +149,9 @@ export default function BentoclayHeroSlider() {
     <section
       className="bentoclay-hero-banner-slider"
       aria-label="Bentoclay Featured Product Showcase"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
       onTouchStart={handleTouchStart}
-      onTouchMove={handleTouchMove}
       onTouchEnd={handleTouchEnd}
     >
       {/* Top Slide Progress Bar */}

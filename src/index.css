@@ -11554,6 +11554,10 @@ html.reveal-ready .reveal-fade:not(.is-revealed) {
 .value-grid article p,
 .callout-content p,
 .video-card-info p,
+.video-watch-tagline,
+.video-player-toolbar .toolbar-info > span,
+.video-main-copy .lead-paragraph,
+.highlight-item > span:last-child,
 .contact-card p,
 .product-card > p,
 .product-content > p,
@@ -12432,6 +12436,10 @@ summary:focus-visible,
   color: #c9b8ad;
 }
 
+.video-player-toolbar .toolbar-info > span {
+  display: block;
+}
+
 .video-player-toolbar .toolbar-actions {
   display: flex;
   gap: 10px;
@@ -12883,5 +12891,33 @@ summary:focus-visible,
   .video-details-grid {
     grid-template-columns: 1fr;
     gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .video-player-toolbar {
+    align-items: stretch;
+  }
+
+  .video-player-toolbar .toolbar-info,
+  .video-player-toolbar .toolbar-actions {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .video-player-toolbar .toolbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .video-player-toolbar .toolbar-actions > .btn {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
   }
 }

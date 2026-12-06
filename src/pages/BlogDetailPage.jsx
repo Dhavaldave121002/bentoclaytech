@@ -192,7 +192,7 @@ export default function BlogDetailPage() {
           <div style={{ marginTop: '50px', padding: '36px', background: '#fdfbf7', border: '1px solid #ebdccb', borderRadius: '12px', textAlign: 'center' }}>
             <h3 style={{ marginBottom: '12px', fontSize: '20px' }}>Looking for High-Performance Attapulgite?</h3>
             <p style={{ color: 'var(--muted)', marginBottom: '24px', maxWidth: '540px', margin: '0 auto 24px' }}>
-              Bentoclay Tech manufactures API 13A drilling clays, coatings thixotropes, foundry binders and absorbent granules in Bhavnagar, Gujarat.
+              Bento Clay Tech manufactures API 13A drilling clays, coatings thixotropes, foundry binders and absorbent granules in Bhavnagar, Gujarat.
             </p>
             <div style={{ display: 'flex', gap: '16px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <Link to="/products" className="btn btn-primary">Explore Products <span>→</span></Link>

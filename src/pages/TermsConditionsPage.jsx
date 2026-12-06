@@ -17,7 +17,7 @@ export default function TermsConditionsPage() {
           <span className="section-number">COMMERCIAL &amp; LEGAL</span>
           <h1>Terms and Conditions</h1>
           <p style={{ marginTop: '16px', maxWidth: '650px' }}>
-            General commercial terms governing product enquiries, quotations, published data-sheet compliance, container dispatch via {PORTS.join(', ')} ports on request, and quality claims for {BRAND_NAME} ({LEGAL_NAME}).
+            General commercial terms governing product enquiries, quotations, published data-sheet compliance, container dispatch via {PORTS.join(', ')} ports on request, and quality claims for {BRAND_NAME}.
           </p>
           <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 0' }}>
             <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quote for attapulgite mineral grades">
@@ -44,14 +44,14 @@ export default function TermsConditionsPage() {
               Company Profile &amp; Processing Works
             </strong>
             <p style={{ margin: 0, fontSize: '14px', color: 'var(--muted)' }}>
-              <strong>{BRAND_NAME} ({LEGAL_NAME})</strong> · {ADDRESS.full}.<br />
+              <strong>{LEGAL_NAME}</strong> · {ADDRESS.full}.<br />
               Email: <strong>{EMAIL}</strong> · WhatsApp / Phone: <strong>{PHONE}</strong>
             </p>
           </div>
 
           <h3>1. Scope of Agreement</h3>
           <p style={{ marginBottom: '24px' }}>
-            These General Terms and Conditions govern offers, proforma invoices, purchase orders, sales contracts, and shipments of Attapulgite (Palygorskite) powders, granules, and related mineral products entered into between {LEGAL_NAME} ({BRAND_NAME}) ("Manufacturer / Seller") and the purchasing entity ("Buyer / Client"). Differing buyer terms apply only when expressly agreed in writing by {BRAND_NAME}.
+            These General Terms and Conditions govern offers, proforma invoices, purchase orders, sales contracts, and shipments of Attapulgite (Palygorskite) powders, granules, and related mineral products entered into between {LEGAL_NAME} ("Manufacturer / Seller") and the purchasing entity ("Buyer / Client"). Differing buyer terms apply only when expressly agreed in writing by {BRAND_NAME}.
           </p>
           
           <h3 style={{ marginTop: '36px' }}>2. Product Specifications, Quality & Certificate of Analysis (COA)</h3>

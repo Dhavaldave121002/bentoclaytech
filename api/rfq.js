@@ -40,7 +40,7 @@ function buildOwnerEmailHtml(record) {
   const phoneLinks = normalizePhoneUrls(record.phone);
   return `
     <div style="font-family:Segoe UI,Arial,sans-serif;max-width:640px;margin:0 auto;color:#2c1d14;">
-      <h2 style="margin:0 0 12px;">New Bentoclay Tech RFQ — Lead Grade: ${escapeHtml(record.lead_grade)}</h2>
+      <h2 style="margin:0 0 12px;">New Bento Clay Tech RFQ — Lead Grade: ${escapeHtml(record.lead_grade)}</h2>
       <p style="margin:0 0 16px;color:#6c5749;">Submitted: ${escapeHtml(record.timestamp)} | Page: ${escapeHtml(record.pageUrl)}</p>
       <table style="width:100%;border-collapse:collapse;border:1px solid #e6d7c8;">
         <tbody>
@@ -165,7 +165,7 @@ export async function processRfqRequest({ body = {}, headers = {} }, { fetchFn =
 
   // (a) Send owner notification & buyer auto-reply via Resend when RESEND_API_KEY is configured
   if (env.RESEND_API_KEY) {
-    const fromEmail = env.RESEND_FROM_EMAIL || 'Bentoclay Tech <sales@bentoclayclaytech.com>';
+    const fromEmail = env.RESEND_FROM_EMAIL || 'Bento Clay Tech <sales@bentoclayclaytech.com>';
     try {
       const ownerRes = await fetchFn('https://api.resend.com/emails', {
         method: 'POST',
@@ -197,7 +197,7 @@ export async function processRfqRequest({ body = {}, headers = {} }, { fetchFn =
           from: fromEmail,
           to: [record.email],
           reply_to: ownerEmail,
-          subject: `Bentoclay Tech: Your RFQ & Data Sheet for ${record.product}`,
+          subject: `Bento Clay Tech: Your RFQ & Data Sheet for ${record.product}`,
           html: buildBuyerAutoReplyHtml(record, pdsUrl, replySla)
         })
       });
@@ -213,14 +213,20 @@ export async function processRfqRequest({ body = {}, headers = {} }, { fetchFn =
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           access_key: wfKey,
-          subject: `[${lead_grade}] Bentoclay Tech RFQ: ${record.product} - ${record.company}`,
-          from_name: 'Bentoclay Tech RFQ Form',
+          subject: `[${lead_grade}] Bento Clay Tech RFQ: ${record.product} - ${record.company}`,
+          from_name: 'Bento Clay Tech RFQ Form',
           replyto: record.email,
           ...record
         })
       });
-      ownerEmailStatus = wfRes.ok ? 'sent_web3forms' : `error_${wfRes.status}`;
-      autoReplyStatus = 'requires_resend_for_buyer_autoreply';
+      const wfResult = await wfRes.json().catch(() => ({}));
+      if (wfRes.ok && wfResult.success === true) {
+        ownerEmailStatus = 'sent_web3forms';
+        autoReplyStatus = 'requires_resend_for_buyer_autoreply';
+      } else {
+        ownerEmailStatus = wfRes.ok ? 'error_provider_rejected' : `error_${wfRes.status}`;
+        autoReplyStatus = 'not_sent';
+      }
     } catch {
       ownerEmailStatus = 'error_network';
     }

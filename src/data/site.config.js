@@ -1,6 +1,6 @@
 import { products } from './products.js';
 
-export const BRAND_NAME = 'Bentoclay Tech';
+export const BRAND_NAME = 'Bento Clay Tech';
 export const LEGAL_NAME = 'Bento Clay Tech';
 export const ALT_NAMES = ['Bento Clay Tech', 'Bentoclay', 'Bentoclaytech', 'Bentoclay Claytech'];
 
@@ -34,7 +34,7 @@ export const SECONDARY_EMAIL = 'bentoclayclaytech@gmail.com';
 export const EMAILS = [EMAIL, SECONDARY_EMAIL];
 
 export const SOCIALS = {
-  linkedinUrl: 'https://www.linkedin.com/in/bentoclayclaytech',
+  linkedinUrl: 'https://share.google/sBrC3QEc8p9uF1Kh7',
   twitterHandle: '@Bentoclay',
   twitterUrl: 'https://twitter.com/Bentoclay',
   sameAs: [
@@ -46,8 +46,8 @@ export const SOCIALS = {
 export const PORTS = ['Mundra', 'Pipavav', 'Nhava Sheva'];
 export const PORTS_NOTE = 'Export shipments from Mundra, Pipavav and Nhava Sheva ports on request.';
 
-// Section 6 & Rule 3: populated only after owner confirms active domestic states and export countries.
-export const COUNTRIES_SERVED = [];
+// Owner-confirmed coverage: India-wide supply and worldwide export enquiries.
+export const COUNTRIES_SERVED = ['India', 'Worldwide'];
 export const STATES_SERVED = [];
 
 export const CHEMICAL_NAME = 'Attapulgite (Palygorskite)';

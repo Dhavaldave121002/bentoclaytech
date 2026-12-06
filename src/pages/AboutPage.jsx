@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import {
   ADDRESS,
-  ALT_NAMES,
   BRAND_NAME,
   CHEMICAL_FORMULA,
-  LEGAL_NAME,
   getWhatsAppUrl
 } from '../data/site.config';
 
@@ -41,7 +39,7 @@ export default function AboutPage() {
             <span className="section-number">ABOUT {BRAND_NAME.toUpperCase()}</span>
             <h1>About {BRAND_NAME}</h1>
             <p>
-              <strong>{BRAND_NAME}</strong> (legally registered as {LEGAL_NAME}, also referred to as {ALT_NAMES.slice(1).join(', ')}) is an attapulgite (palygorskite) mineral manufacturer in {ADDRESS.short}, {ADDRESS.countryName}, processing <Link to="/products" className="seo-keyword-link">attapulgite powder and granule grades</Link> for drilling fluids, paints, foundry washes, agricultural carriers and spill absorbents.
+              <strong>{BRAND_NAME}</strong> is an attapulgite (palygorskite) mineral manufacturer in {ADDRESS.short}, {ADDRESS.countryName}, processing <Link to="/products" className="seo-keyword-link">attapulgite powder and granule grades</Link> for drilling fluids, paints, foundry washes, agricultural carriers and spill absorbents.
             </p>
             <div className="hero-cta-btns" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', margin: '20px 0 24px' }}>
               <Link to="/contact#rfq" className="btn btn-primary" title="Request commercial quotation for attapulgite grades">

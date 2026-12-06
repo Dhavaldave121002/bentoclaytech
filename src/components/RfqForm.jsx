@@ -202,8 +202,8 @@ export default function RfqForm({
         const directLinks = getDirectContactLinks(formData.phone);
         const wfBody = {
           access_key: FORM_CONFIG.accessKey,
-          subject: `[${leadGrade}] Bentoclay Tech RFQ: ${formData.product} (${formData.quantity} ${formData.unit}) - ${formData.company}`,
-          from_name: 'Bentoclay Tech RFQ Form',
+          subject: `[${leadGrade}] Bento Clay Tech RFQ: ${formData.product} (${formData.quantity} ${formData.unit}) - ${formData.company}`,
+          from_name: 'Bento Clay Tech RFQ Form',
           replyto: formData.email.trim(),
           lead_grade: leadGrade,
           name: formData.fullName.trim(),
@@ -226,13 +226,15 @@ export default function RfqForm({
           ...(directLinks.whatsappUrl ? { 'Click to WhatsApp': directLinks.whatsappUrl } : {})
         };
 
+        const wfFormData = new FormData();
+        Object.entries(wfBody).forEach(([name, value]) => {
+          wfFormData.append(name, String(value));
+        });
+
         const wfRes = await fetch(FORM_CONFIG.apiUrl, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(wfBody)
+          headers: { Accept: 'application/json' },
+          body: wfFormData
         });
         const wfResult = await wfRes.json().catch(() => ({}));
 
