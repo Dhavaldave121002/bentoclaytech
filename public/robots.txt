@@ -58,3 +58,6 @@ Allow: /
 
 # Canonical XML Sitemap
 Sitemap: https://bentoclayclaytech.com/sitemap.xml
+
+# Content usage signals
+Content-Signal: search=yes, ai-train=no

@@ -67,7 +67,46 @@
       "statusCode": 301
     }
   ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "destination": "/homepage.md"
+    },
+    {
+      "source": "/.well-known/mcp.json",
+      "destination": "/.well-known/mcp/server-card.json"
+    }
+  ],
   "headers": [
+    {
+      "source": "/homepage.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Vary",
+          "value": "Accept"
+        },
+        {
+          "key": "Link",
+          "value": "<https://bentoclayclaytech.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://bentoclayclaytech.com/homepage.md>; rel=\"alternate\"; type=\"text/markdown\""
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

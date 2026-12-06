@@ -1,0 +1,29 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "bentoclay-content",
+    "title": "Bento Clay Tech Content",
+    "version": "1.0.0"
+  },
+  "description": "Read-only MCP access to public company and product information published by Bento Clay Tech.",
+  "documentationUrl": "https://bentoclayclaytech.com/llms.txt",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/api/mcp"
+  },
+  "capabilities": {
+    "resources": {}
+  },
+  "instructions": "This server provides read-only public company and product information. It does not submit forms or perform actions on behalf of visitors.",
+  "resources": [
+    {
+      "name": "company_overview",
+      "title": "Bento Clay Tech company overview",
+      "uri": "bentoclay://company/overview",
+      "description": "Company identity, location, products, and contact details.",
+      "mimeType": "text/markdown"
+    }
+  ]
+}

@@ -48,7 +48,10 @@ const requiredDistFiles = [
   'sitemap.xml',
   'robots.txt',
   'llms.txt',
-  'llms-full.txt'
+  'llms-full.txt',
+  'homepage.md',
+  '.well-known/mcp/server-card.json',
+  'api/mcp.php'
 ];
 
 for (const rel of requiredDistFiles) {
@@ -124,6 +127,9 @@ try {
   if ($names -notcontains 'products.html') { throw 'ZIP missing products.html' }
   if ($names -notcontains 'products/api-13a-section-12-attapulgite-powder.html') { throw 'ZIP missing pre-rendered product page' }
   if ($names -notcontains 'sitemap.xml') { throw 'ZIP missing sitemap.xml' }
+  if ($names -notcontains 'homepage.md') { throw 'ZIP missing Markdown homepage' }
+  if ($names -notcontains '.well-known/mcp/server-card.json') { throw 'ZIP missing MCP server card' }
+  if ($names -notcontains 'api/mcp.php') { throw 'ZIP missing Hostinger MCP endpoint' }
   if ($names -contains 'products/index.html') { throw 'ZIP must not contain products/index.html' }
   $expectedRoutes = ConvertFrom-Json $env:BENTOCLAY_CANONICAL_ROUTE_FILES
   foreach ($route in $expectedRoutes) {

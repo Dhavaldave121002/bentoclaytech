@@ -272,8 +272,8 @@ function buildLlmsTxt() {
 
     lines.push('');
     lines.push(`### ${idx + 1}. ${p.name}`);
-    lines.push(`- URL: ${p.url}`);
-    lines.push(`- Data Sheet (PDF): ${p.pdsUrl}`);
+    lines.push(`- Product page: [${p.name}](${p.url})`);
+    lines.push(`- Data sheet: [Download PDF](${p.pdsUrl})`);
     lines.push(`- Summary: ${fullProd?.desc || ''}`);
     lines.push(`- Key Specifications: ${keySpecs}`);
     if (p.id === 'api-13a') {
@@ -285,12 +285,23 @@ function buildLlmsTxt() {
   });
 
   lines.push('');
-  lines.push('## Main Site Pages');
+  lines.push('## Key Pages');
   for (const route of CANONICAL_ROUTES) {
     if (route.startsWith('/products/') || route.startsWith('/blog/') || route.startsWith('/videos/')) continue;
     const meta = getRouteMeta(route);
-    lines.push(`- ${meta.h1}: ${getCanonicalUrl(route)}`);
+    lines.push(`- [${meta.h1}](${getCanonicalUrl(route)})`);
   }
+
+  lines.push('');
+  lines.push('## Product Pages');
+  for (const product of products) {
+    lines.push(`- [${product.name}](${getCanonicalUrl(`/products/${product.slug}`)})`);
+  }
+
+  lines.push('');
+  lines.push('## Additional Resources');
+  lines.push(`- [Complete factual reference](${SITE_CONFIG.BASE_URL}/llms-full.txt)`);
+  lines.push(`- [Homepage in Markdown](${SITE_CONFIG.BASE_URL}/homepage.md)`);
 
   lines.push('');
   return `${lines.join('\n')}`;

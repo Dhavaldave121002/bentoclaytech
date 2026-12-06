@@ -20,16 +20,35 @@ Options -Indexes
   RewriteCond %{REQUEST_URI} ^/(.+)/$
   RewriteRule ^ https://bentoclayclaytech.com/%1 [L,R=301]
 
+  # Serve Markdown to clients that explicitly request it.
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteRule ^$ homepage.md [L]
+
   # Redirect any root-level /PDS-*.pdf duplicate request to canonical /pds/ path
   RewriteRule ^(PDS-[^/]+\.pdf)$ https://bentoclayclaytech.com/pds/$1 [L,R=301]
 
   # Legacy /customize 301 redirect
   RewriteRule ^customize/?$ https://bentoclayclaytech.com/products/premium-325-attapulgite-powder [L,R=301]
 
+  # MCP discovery card aliases and read-only MCP endpoint.
+  RewriteRule ^\.well-known/mcp\.json$ .well-known/mcp/server-card.json [L]
+  RewriteRule ^api/mcp/?$ api/mcp.php [L]
+
   # Serve pre-rendered clean URLs without trailing slash
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME}.html -f
   RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+
+# Markdown content negotiation and discovery headers.
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+</IfModule>
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header merge Vary Accept
+    Header set Link "<https://bentoclayclaytech.com/llms.txt>; rel=\"describedby\"; type=\"text/plain\", <https://bentoclayclaytech.com/homepage.md>; rel=\"alternate\"; type=\"text/markdown\""
+  </Files>
 </IfModule>
 
 ErrorDocument 404 /404.html
@@ -50,7 +69,7 @@ ErrorDocument 404 /404.html
 
 # Enable Gzip Compression
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+  AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/xml text/css application/javascript application/json
 </IfModule>
 
 # Canonical Link HTTP header on Product Data Sheet PDFs
